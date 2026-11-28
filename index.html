@@ -507,7 +507,7 @@ footer.site-f::before{content:"";position:absolute;left:0;right:0;top:-29px;heig
 .pmgrid .pm h3{flex:1;justify-content:flex-start;align-items:center;min-height:0;margin:0;padding:18px 20px 20px;text-align:left;font-size:1.08rem;color:var(--ink)}
 .pmgrid .pm .more{padding:0 20px 20px;text-align:left;color:var(--sea-d)}
 .pmgrid .pm .more::after{content:"\00a0→";display:inline-block;transition:transform .25s}.pmgrid .pm:hover .more::after{transform:translateX(4px)}
-@media (max-width:420px){.pmgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pmgrid .pm h3{font-size:.88rem;padding:12px 12px 14px;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}.pmgrid .pm .more{padding:0 12px 14px;font-size:.84rem}}
+@media (max-width:420px){.pmgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pmgrid .pm h3{font-size:.88rem;padding:12px 10px 14px 12px;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal}.pmgrid .pm .more{padding:0 12px 14px;font-size:.84rem}}
 .aempty{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:560px;margin:8px auto 0;padding:44px 28px;text-align:center;background:var(--surface);border:1px dashed #c9d9dc;border-radius:22px}
 .album:not(:empty)+.aempty{display:none}
 .ai{display:grid;place-items:center;width:66px;height:66px;border-radius:20px;background:var(--sea);color:var(--sea-d)}.ai svg{width:32px;height:32px}
@@ -1098,6 +1098,10 @@ details.q .a p,details.q .a li{max-width:80ch}
 .view .post h1.ptitle{margin:12px 0 14px;text-wrap:pretty}
 .post .pmeta{gap:8px;margin:0 0 26px;font-weight:600;font-size:.92rem;color:var(--muted)}
 .post .pmeta svg{width:17px;height:17px;flex:none;color:var(--sea-d)}
+
+/* Πολυμέσα: λίγο μικρότερο εσωτερικό περιθώριο στους τίτλους των άλμπουμ στο κινητό, ώστε να χωράνε οι μεγάλες λέξεις */
+@media (max-width:700px){.pmgrid .pm h3{padding:14px 14px 16px}}
+@media (max-width:420px){.pmgrid .pm h3{padding:12px 10px 14px 12px}}
 </style>
 </head>
 <body>
@@ -1689,6 +1693,17 @@ var mq=window.matchMedia&&matchMedia('(max-width:900px)');if(mq&&mq.addEventList
 init();
 t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){if(!ready)return;var x=t.scrollLeft;if(x<setW-2)jump(x+setW);else if(x>=2*setW-2)jump(x-setW)},120)},{passive:true});
 })();
+</script>
+<script>
+/* Πολυμέσα: αν μια λέξη τίτλου άλμπουμ δεν χωράει, μικραίνουν λίγο όλοι οι τίτλοι μαζί (ίδιο μέγεθος παντού) αντί να κοπεί η λέξη με παύλα */
+(function(){var g=document.querySelector('#v-polymesa .pmgrid');if(!g)return;var cv=document.createElement('canvas').getContext('2d'),tk=0;
+function fit(){tk=0;var hs=[].slice.call(g.querySelectorAll('.pm h3'));if(!hs.length||!hs[0].offsetWidth)return;
+ hs.forEach(function(h){h.style.fontSize=''});var cs=getComputedStyle(hs[0]),base=parseFloat(cs.fontSize),k=1;
+ hs.forEach(function(h){var c=getComputedStyle(h),av=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);cv.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+  h.textContent.split(/\s+/).forEach(function(w){var ww=cv.measureText(w).width;if(ww>av&&ww>0)k=Math.min(k,av/ww)})});
+ if(k<1){var fs=Math.max(12,Math.floor(base*k*10)/10-.2);hs.forEach(function(h){h.style.fontSize=fs+'px';if(fs===12)h.style.overflowWrap='anywhere'})}}
+function req(){if(!tk){tk=1;requestAnimationFrame(fit)}}
+window.addEventListener('resize',req);document.addEventListener('viewshow',function(){setTimeout(fit,30)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);req();})();
 </script>
 </body>
 </html>
