@@ -1578,7 +1578,7 @@ function route(){var m=location.hash.match(/^#arthro-(\d+)$/),on=document.getEle
 document.addEventListener('viewshow',route);window.addEventListener('hashchange',route);route();
 })();
 /* Fade σε κάθε σκρολάρισμα: ένα στοιχείο κρύβεται όταν βγει εντελώς από την οθόνη και ξαναεμφανίζεται από το μηδέν όταν ξαναμπεί.
-   Σε κάθε αλλαγή σελίδας όλα ξεκινούν από την αρχή. Οι Εγγραφές εξαιρούνται. */
+   Σε κάθε αλλαγή σελίδας όλα ξεκινούν από την αρχή. Οι Εγγραφές και η σελίδα του άρθρου εξαιρούνται (το κείμενο φαίνεται αμέσως). */
 (function(){
 var H=document.documentElement,
 SEL='.hero2,.reel,.msg,.msg-mid,.nametxt,.side,section>.wrap>*,.ksplit>*,.ktext2>*,.kstats>*,.seasons>*,.tl>li,.fac>li,.kpts>li,.kblock>h2,.kblock>.ktext,.kblock>.kmedia,.k3row>*,.contact>*,.stf-row>*,.pmgrid>*,.album>*,.artgrid>*,.whygrid>*',
@@ -1587,7 +1587,7 @@ calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
 cur=null,els=[],groups=[],dirty=true,raf=0,M=48;
 function arr(q,r){return [].slice.call((r||document).querySelectorAll(q))}
 function collect(v){
- if(calm||v.id==='v-egrafes')return [];
+ if(calm||v.id==='v-egrafes'||v.id==='v-arthro')return [];
  var c=arr(SEL,v).concat(arr(FOOT)).filter(function(el){return !el.closest('.car')});
  return c.filter(function(el){return !c.some(function(o){return o!==el&&el.contains(o)})});
 }
