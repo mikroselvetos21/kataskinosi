@@ -716,6 +716,8 @@ html.mopen{overflow:hidden}html.mopen .top{z-index:1000}
 .pbody .pfig .th{display:flex;justify-content:center;width:100%;aspect-ratio:auto;border-radius:0;overflow:visible;background:none;cursor:zoom-in}
 .pbody .pfig .th img{width:auto;max-width:100%;height:auto;max-height:75vh;border-radius:16px;object-fit:contain;background:var(--line)}
 .pbody .pfig .th:hover img{transform:none}
+.pbody .pfig figcaption{max-width:62ch;margin:10px auto 0;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.5}
+.pbody .pfig figcaption a{color:var(--sea-d)}
 .pbody{color:var(--ink)}
 .view .pbody p,.pbody li{max-width:none;margin:0 0 16px;text-align:left;font-size:1.05rem;line-height:1.75}
 .pbody ul,.pbody ol{margin:0 0 16px;padding-left:1.4em}.pbody u{text-decoration:underline;text-underline-offset:3px}.pbody em{font-style:italic}.view .pbody li{margin:0 0 8px}
@@ -1510,7 +1512,7 @@ function sanitize(html){
  function walk(src,dst){[].slice.call(src.childNodes).forEach(function(n){
   if(n.nodeType===3){dst.appendChild(document.createTextNode(n.nodeValue));return}
   if(n.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|IMG|SVG|VIDEO|AUDIO|FORM|INPUT|BUTTON|TEXTAREA|SELECT)$/.test(n.tagName))return;
-  if(n.tagName==='FIGURE'){var ff=n.getAttribute('data-f')||'';if(/^[\w-]{1,60}$/.test(ff)){var fg=document.createElement('figure');fg.setAttribute('data-f',ff);dst.appendChild(fg)}return}
+  if(n.tagName==='FIGURE'){var ff=n.getAttribute('data-f')||'';if(/^[\w-]{1,60}$/.test(ff)){var fg=document.createElement('figure');fg.setAttribute('data-f',ff);var fc=n.querySelector('figcaption'),cp=fc?fc.textContent.replace(/[\s\u00a0]+/g,' ').trim().slice(0,200):'';if(cp){var fcap=document.createElement('figcaption');fcap.textContent=cp;fg.appendChild(fcap)}dst.appendChild(fg)}return}
   var tg=MAP[n.tagName];
   if(!tg){var st=n.getAttribute('style')||'',w=dst;
    if(/font-weight:\s*(bold|[6-9]00)/i.test(st)){var e1=document.createElement('strong');w.appendChild(e1);w=e1}
@@ -1588,7 +1590,7 @@ function article(id){
  if(P.length)h+='<div class="album pone" hidden>'+(cover?[cover]:[]).concat(inl,gal).map(th).join('')+'</div>';
  if(cover)h+='<img class="pcover" src="'+ph(cover)+'" alt="'+esc(cover.alt||'')+'">';
  var body=a.html!=null?sanitize(a.html):md(a.text);
- body=body.replace(/<figure data-f="([\w-]+)"><\/figure>/g,function(_,f){var p=IN[f]&&P.filter(function(x){return x.f===f})[0];return p?'<figure class="pfig"><button type="button" class="th" aria-label="Μεγέθυνση φωτογραφίας"><img src="'+ph(p)+'" data-full="'+ph(p)+'" alt="'+esc(p.alt||'')+'" loading="lazy" decoding="async"></button></figure>':''});
+ body=body.replace(/<figure data-f="([\w-]+)">(?:<figcaption>([\s\S]*?)<\/figcaption>)?<\/figure>/g,function(_,f,cp){var p=IN[f]&&P.filter(function(x){return x.f===f})[0];if(!p)return '';var al=cp?cp.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;'):esc(p.alt||'');return '<figure class="pfig"><button type="button" class="th" aria-label="Μεγέθυνση φωτογραφίας"><img src="'+ph(p)+'" data-full="'+ph(p)+'" alt="'+al+'" loading="lazy" decoding="async"></button>'+(cp?'<figcaption>'+cp+'</figcaption>':'')+'</figure>'});
  h+='<div class="pbody">'+body+'</div>';
  var V=vids(a);
  if(V.length)h+='<div class="pvideos">'+V.map(function(v,i){return vcred(v,v.yt?'<div class="pvideo" data-yt="'+v.yt+'"><button type="button" class="vgate'+(vpos(v)?' hasp':'')+'" aria-label="Αναπαραγωγή βίντεο'+(V.length>1?' '+(i+1):'')+'">'+vpos(v)+'<span class="vp">'+PLAY+'</span><b>Αναπαραγωγή βίντεο</b><small>Το βίντεο φορτώνει από το YouTube μόλις το πατήσετε.</small></button></div>'
