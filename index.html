@@ -746,6 +746,13 @@ html.mopen{overflow:hidden}html.mopen .top{z-index:1000}
 .vgate.hasp .vp{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%)}
 .vgate.hasp:hover .vp,.vgate.hasp:focus-visible .vp{transform:translate(-50%,-50%) scale(1.08)}
 .vgate.hasp b,.vgate.hasp small{z-index:2}
+/* Πηγή κάτω από το βίντεο: μικρό πλαίσιο, κολλημένο στο βίντεο */
+.pvf{margin:0}
+.pvf .pvideo{border-radius:20px 20px 0 0}
+.vcred{display:flex;align-items:center;gap:8px;margin:0;padding:9px 16px;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;background:#FDF8F0;color:var(--muted);font-size:.86rem;line-height:1.4}
+.vcred svg{flex:none;width:17px;height:17px;color:var(--sea-d)}
+.vcred b{color:var(--ink);font-weight:700}
+.vcred a{color:var(--sea-d);font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-word}
 .vgate .vp{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.96);color:var(--sea-d);box-shadow:0 10px 28px rgba(0,0,0,.32);transition:transform .2s ease}
 .vgate:hover .vp,.vgate:focus-visible .vp{transform:scale(1.08)}
 .vgate:focus-visible{outline:3px solid #fff;outline-offset:-6px}
@@ -1468,10 +1475,15 @@ var PIN='<span class="artpin" title="Καρφιτσωμένο"><svg viewBox="0 0
 function vpos(v){if(v.p)return '<img src="'+ph(v.p)+'" alt="" loading="lazy" decoding="async">';
  if(v.yt)return '<img src="https://i.ytimg.com/vi/'+v.yt+'/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth&&this.naturalWidth<=120)this.onerror()" onerror="this.onerror=this.onload=null;this.src=\'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg\'">';
  if(v.m)return '<video class="vprev" src="'+esc(v.m)+'#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>';return ''}
-function vids(a){return (a.videos||[]).map(function(v){var P=v&&typeof v==='object'&&v.p&&/^[\w-]{1,60}$/.test(v.p.f||'')?v.p:null,y=typeof v==='string'?v:(v&&typeof v.y==='string'?v.y:null);
- if(y!=null)return /^[A-Za-z0-9_-]{11}$/.test(y)?{yt:y,p:P}:null;
- if(v&&typeof v.m==='string'&&/^https?:\/\//i.test(v.m)){try{var y=new URL(v.m);if(/^https?:$/.test(y.protocol)&&/\.(mp4|m4v|webm)$/i.test(y.pathname))return {m:y.href,p:P}}catch(e){}}
- if(v&&typeof v.u==='string'&&/^https?:\/\//i.test(v.u)){try{var x=new URL(v.u);if(x.protocol==='https:'||x.protocol==='http:')return {u:x.href,s:x.hostname.replace(/^www\./,''),p:P}}catch(e){}}return null}).filter(Boolean)}
+/* Πηγή βίντεο: ό,τι γράφτηκε στη Διαχείριση· για βίντεο από άλλο site, αν δεν γράφτηκε τίποτα, το όνομα του site */
+var VSRC={'pemptousia.tv':'Πεμπτουσία','pemptousia.gr':'Πεμπτουσία','argolikeseidhseis.gr':'Αργολικές Ειδήσεις','ert.gr':'ΕΡΤ','ertnews.gr':'ΕΡΤ','ecclesia.gr':'Εκκλησία της Ελλάδος'};
+function vsrc(s){return VSRC[s]||s}
+function vcred(v,html){var n=v.c||(v.u?vsrc(v.s):'');if(!n)return html;var l=v.u||(v.yt?'https://www.youtube.com/watch?v='+v.yt:'');
+ return '<figure class="pvf">'+html+'<figcaption class="vcred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="m17 10 4-2.5v9L17 14"/></svg>Πηγή: '+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">'+esc(n)+' ↗</a>':'<b>'+esc(n)+'</b>')+'</figcaption></figure>'}
+function vids(a){return (a.videos||[]).map(function(v){var C=v&&typeof v==='object'&&typeof v.c==='string'?v.c.trim().slice(0,80):'',P=v&&typeof v==='object'&&v.p&&/^[\w-]{1,60}$/.test(v.p.f||'')?v.p:null,y=typeof v==='string'?v:(v&&typeof v.y==='string'?v.y:null);
+ if(y!=null)return /^[A-Za-z0-9_-]{11}$/.test(y)?{yt:y,p:P,c:C}:null;
+ if(v&&typeof v.m==='string'&&/^https?:\/\//i.test(v.m)){try{var y=new URL(v.m);if(/^https?:$/.test(y.protocol)&&/\.(mp4|m4v|webm)$/i.test(y.pathname))return {m:y.href,p:P,c:C}}catch(e){}}
+ if(v&&typeof v.u==='string'&&/^https?:\/\//i.test(v.u)){try{var x=new URL(v.u);if(x.protocol==='https:'||x.protocol==='http:')return {u:x.href,s:x.hostname.replace(/^www\./,''),p:P,c:C}}catch(e){}}return null}).filter(Boolean)}
 var PAGE=9,shown=PAGE,filt='Όλα',T0=document.title,bar=null,more=null;
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ph(p,t){return 'photos/'+encodeURIComponent(p.f)+(t?'_t':'')+'.'+(p.x||'webp')}
@@ -1579,9 +1591,9 @@ function article(id){
  body=body.replace(/<figure data-f="([\w-]+)"><\/figure>/g,function(_,f){var p=IN[f]&&P.filter(function(x){return x.f===f})[0];return p?'<figure class="pfig"><button type="button" class="th" aria-label="Μεγέθυνση φωτογραφίας"><img src="'+ph(p)+'" data-full="'+ph(p)+'" alt="'+esc(p.alt||'')+'" loading="lazy" decoding="async"></button></figure>':''});
  h+='<div class="pbody">'+body+'</div>';
  var V=vids(a);
- if(V.length)h+='<div class="pvideos">'+V.map(function(v,i){return v.yt?'<div class="pvideo" data-yt="'+v.yt+'"><button type="button" class="vgate'+(vpos(v)?' hasp':'')+'" aria-label="Αναπαραγωγή βίντεο'+(V.length>1?' '+(i+1):'')+'">'+vpos(v)+'<span class="vp">'+PLAY+'</span><b>Αναπαραγωγή βίντεο</b><small>Το βίντεο φορτώνει από το YouTube μόλις το πατήσετε.</small></button></div>'
+ if(V.length)h+='<div class="pvideos">'+V.map(function(v,i){return vcred(v,v.yt?'<div class="pvideo" data-yt="'+v.yt+'"><button type="button" class="vgate'+(vpos(v)?' hasp':'')+'" aria-label="Αναπαραγωγή βίντεο'+(V.length>1?' '+(i+1):'')+'">'+vpos(v)+'<span class="vp">'+PLAY+'</span><b>Αναπαραγωγή βίντεο</b><small>Το βίντεο φορτώνει από το YouTube μόλις το πατήσετε.</small></button></div>'
   :v.m?'<div class="pvideo" data-mp4="'+esc(v.m)+'"><button type="button" class="vgate'+(vpos(v)?' hasp':'')+'" aria-label="Αναπαραγωγή βίντεο'+(V.length>1?' '+(i+1):'')+'">'+vpos(v)+'<span class="vp">'+PLAY+'</span><b>Αναπαραγωγή βίντεο</b></button></div>'
-  :'<div class="pvideo"><a class="vgate vext'+(vpos(v)?' hasp':'')+'" href="'+esc(v.u)+'" target="_blank" rel="noopener">'+vpos(v)+'<span class="vp">'+PLAY+'</span><b>Δείτε το βίντεο ↗</b><small>Ανοίγει σε νέα καρτέλα, στη σελίδα '+esc(v.s)+'</small></a></div>'}).join('')+'</div>';
+  :'<div class="pvideo"><a class="vgate vext'+(vpos(v)?' hasp':'')+'" href="'+esc(v.u)+'" target="_blank" rel="noopener">'+vpos(v)+'<span class="vp">'+PLAY+'</span><b>Δείτε το βίντεο ↗</b><small>Ανοίγει σε νέα καρτέλα, στη σελίδα '+esc(vsrc(v.s))+'</small></a></div>')}).join('')+'</div>';
  if(gal.length)h+='<h3 class="pgal-h">Φωτογραφίες</h3><div class="album">'+gal.map(th).join('')+'</div>';
  if((a.files||[]).length)h+='<div class="pfiles">'+a.files.map(function(f){return '<a class="docbtn" href="files/'+encodeURIComponent(f.f)+'" target="_blank" rel="noopener" download="'+esc(f.n)+'.pdf">'+DL+esc(f.n)+' (PDF)</a>'}).join('')+'</div>';
  h+=shareBox(a);
