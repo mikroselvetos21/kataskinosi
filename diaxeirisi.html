@@ -79,6 +79,7 @@ textarea{min-height:240px;resize:vertical;line-height:1.6}
 .vrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}
 .vrow img,.vrow .vext,.vrow video{width:96px;height:54px;object-fit:cover;border-radius:8px;background:var(--line);display:block}
 .vrow .vpb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vrow input.vc{margin-top:8px;padding:8px 11px;font-size:.92rem}
 .vrow .vext{display:grid;place-items:center;font-size:1.4rem}
 .vrow a{color:var(--sea);font-weight:600;word-break:break-all}
 .fi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -243,7 +244,7 @@ details.how ol{margin:10px 0 0;padding-left:1.3em}details.how li{margin:0 0 6px}
    <div class="files" id="flist"></div></div>
   <div class="f"><label class="l" for="fV">Βίντεο (YouTube, δικό σας mp4 ή σύνδεσμος από άλλο site)</label>
    <div class="vin"><input type="url" id="fV" inputmode="url" autocomplete="off" placeholder="Επικολλήστε εδώ τον σύνδεσμο του βίντεο"><button type="button" class="btn sm" id="fVadd">Προσθήκη</button></div>
-   <p class="help"><b>YouTube:</b> «Κοινοποίηση» → «Αντιγραφή συνδέσμου». Το βίντεο παίζει μέσα στη σελίδα· πρέπει να είναι «Δημόσιο» ή «Μη καταχωρισμένο». <b>Δικό σας βίντεο</b> ανεβασμένο στο WordPress της Μητρόπολης: επικολλήστε τη «Διεύθυνση URL αρχείου» (τελειώνει σε .mp4)· παίζει μέσα στη σελίδα. <b>Άλλο site</b> (π.χ. PemptousiaTV): αντιγράψτε τη διεύθυνση της σελίδας του βίντεο· στο άρθρο θα εμφανίζεται κουμπί που την ανοίγει σε νέα καρτέλα. <b>Προεπισκόπηση:</b> για YouTube και αρχεία βίντεο μπαίνει αυτόματα· για άλλο site ανεβάστε μια εικόνα με το «Δική μου εικόνα». Μπορείτε πάντα να βάλετε δική σας εικόνα.</p>
+   <p class="help"><b>YouTube:</b> «Κοινοποίηση» → «Αντιγραφή συνδέσμου». Το βίντεο παίζει μέσα στη σελίδα· πρέπει να είναι «Δημόσιο» ή «Μη καταχωρισμένο». <b>Δικό σας βίντεο</b> ανεβασμένο στο WordPress της Μητρόπολης: επικολλήστε τη «Διεύθυνση URL αρχείου» (τελειώνει σε .mp4)· παίζει μέσα στη σελίδα. <b>Άλλο site</b> (π.χ. PemptousiaTV): αντιγράψτε τη διεύθυνση της σελίδας του βίντεο· στο άρθρο θα εμφανίζεται κουμπί που την ανοίγει σε νέα καρτέλα. <b>Προεπισκόπηση:</b> για YouTube και αρχεία βίντεο μπαίνει αυτόματα· για άλλο site ανεβάστε μια εικόνα με το «Δική μου εικόνα». Μπορείτε πάντα να βάλετε δική σας εικόνα. <b>Πηγή:</b> για βίντεο που δεν είναι δικό μας γράψτε από πού είναι (π.χ. Πεμπτουσία, Αργολικές Ειδήσεις)· φαίνεται σε μικρό πλαίσιο κάτω από το βίντεο. Αν το αφήσετε κενό, δεν φαίνεται πηγή (εκτός από βίντεο άλλου site, όπου φαίνεται το όνομα του site).</p>
    <p id="verr" class="err" role="alert"></p>
    <div class="files" id="vlist"></div></div>
   <p id="ederr" class="err" role="alert"></p>
@@ -564,8 +565,16 @@ function vidParse(u){var id=ytId(u);if(id)return id;return vidFile(u)||extLink(u
    p = εικόνα προεπισκόπησης (φωτογραφία στον φάκελο photos/). Χωρίς p: YouTube δείχνει την εικόνα του YouTube, το αρχείο ένα καρέ του. */
 function vYt(v){return typeof v==='string'?v:(v&&v.y)||''}
 function vKey(v){var y=vYt(v);return y?'y:'+y:v.m?'m:'+v.m:'u:'+v.u}
-function vSetP(i,p){var v=draft.videos[i],y=vYt(v);v=y?{y:y,p:v.p}:Object.assign({},v);if(p)v.p=p;else delete v.p;draft.videos[i]=v.y&&!v.p?v.y:v}
-function drawVideos(){$('#vlist').innerHTML=(draft.videos||[]).map(function(v,i){var y=vYt(v),P=typeof v==='object'&&v.p,rm='<button type="button" class="btn sm danger" data-vrm="'+i+'">Αφαίρεση</button>',th,link,info,pv;
+function vNorm(v){if(v&&typeof v==='object'){if(!v.p)delete v.p;if(!v.c)delete v.c;if(v.y&&!v.p&&!v.c)return v.y}return v}
+function vObj(v){var y=vYt(v);return y?{y:y,p:v.p,c:v.c}:Object.assign({},v)}
+function vSetP(i,p){var v=vObj(draft.videos[i]);v.p=p||null;draft.videos[i]=vNorm(v)}
+function vSetC(i,c){var v=vObj(draft.videos[i]);v.c=c;draft.videos[i]=vNorm(v)}
+/* Πηγή βίντεο: γνωστά sites με το όνομά τους */
+var VSRC={'pemptousia.tv':'Πεμπτουσία','pemptousia.gr':'Πεμπτουσία','argolikeseidhseis.gr':'Αργολικές Ειδήσεις','ert.gr':'ΕΡΤ','ertnews.gr':'ΕΡΤ','ecclesia.gr':'Εκκλησία της Ελλάδος'};
+function autoCredit(v){var d=draft,k=vKey(v);function put(n){if(draft!==d||!n)return;var j=d.videos.map(vKey).indexOf(k);if(j<0||(typeof d.videos[j]==='object'&&d.videos[j].c))return;vSetC(j,n);dDirty=true;drawVideos();checkVideos()}
+ if(v.u){put(VSRC[v.s]||v.s);return}
+ var y=vYt(v);if(y)fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+y)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.author_name)put(String(j.author_name).slice(0,80))}).catch(function(){})}
+function drawVideos(){var fa=document.activeElement,fi=fa&&fa.getAttribute?fa.getAttribute('data-vc'):null,fs=fi!=null?fa.selectionStart:0;$('#vlist').innerHTML=(draft.videos||[]).map(function(v,i){var y=vYt(v),P=typeof v==='object'&&v.p,rm='<button type="button" class="btn sm danger" data-vrm="'+i+'">Αφαίρεση</button>',th,link,info,pv;
  if(P)th='<img src="'+src(P,1)+'" alt="">';
  else if(y)th='<img src="https://i.ytimg.com/vi/'+y+'/mqdefault.jpg" alt="" onerror="this.style.visibility=\'hidden\'">';
  else if(v.m)th='<video src="'+esc(v.m)+'#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>';
@@ -575,7 +584,7 @@ function drawVideos(){$('#vlist').innerHTML=(draft.videos||[]).map(function(v,i)
  else{link='<a href="'+esc(v.u)+'" target="_blank" rel="noopener">'+esc(v.s)+' ↗</a>';info='Άλλο site · στο άρθρο θα ανοίγει τη σελίδα του βίντεο σε νέα καρτέλα'}
  var own=P&&!P.a;
  pv=own?'Προεπισκόπηση: η δική σας εικόνα.':(y||v.m)?'Προεπισκόπηση: αυτόματη, '+(y?'η εικόνα του βίντεο από το YouTube.':'ένα καρέ από το βίντεο.'):'<b style="color:#9a3412">Χωρίς εικόνα προεπισκόπησης.</b> Ανεβάστε ένα στιγμιότυπο από το βίντεο (π.χ. φωτογραφία της οθόνης).';
- return '<div class="vrow"'+(v.m?' data-vchk="'+i+'"':'')+'>'+th+'<div>'+link+'<small class="hint" style="display:block">'+info+'</small><small class="hint" style="display:block">'+pv+'</small><div class="vpb"><label class="btn sm">'+(own?'Αλλαγή εικόνας':'Δική μου εικόνα')+'<input type="file" accept="image/*" hidden data-vp="'+i+'"></label>'+(own?'<button type="button" class="btn sm" data-vpx="'+i+'">'+((y||v.m)?'Επαναφορά αυτόματης':'Χωρίς εικόνα')+'</button>':'')+'</div></div>'+rm+'</div>'}).join('')}
+ return '<div class="vrow"'+(v.m?' data-vchk="'+i+'"':'')+'>'+th+'<div>'+link+'<small class="hint" style="display:block">'+info+'</small><small class="hint" style="display:block">'+pv+'</small><input type="text" class="vc" data-vc="'+i+'" maxlength="80" value="'+esc(typeof v==='object'&&v.c||'')+'" placeholder="'+(v.u?'Πηγή, π.χ. '+esc(VSRC[v.s]||v.s):'Πηγή (αν το βίντεο δεν είναι δικό μας)')+'" aria-label="Πηγή του βίντεο"><div class="vpb"><label class="btn sm">'+(own?'Αλλαγή εικόνας':'Δική μου εικόνα')+'<input type="file" accept="image/*" hidden data-vp="'+i+'"></label>'+(own?'<button type="button" class="btn sm" data-vpx="'+i+'">'+((y||v.m)?'Επαναφορά αυτόματης':'Χωρίς εικόνα')+'</button>':'')+'</div></div>'+rm+'</div>'}).join('');if(fi!=null){var nf=$('#vlist [data-vc="'+fi+'"]');if(nf){nf.focus();try{nf.setSelectionRange(fs,fs)}catch(e){}}}}
 /* Αυτόματη εικόνα: για YouTube αντιγράφουμε την εικόνα του βίντεο, για αρχείο κρατάμε ένα καρέ.
    Αν ο server δεν το επιτρέπει, το site δείχνει μόνο του την εικόνα του YouTube / το πρώτο καρέ. */
 function ytThumb(y){function one(n){return fetch('https://i.ytimg.com/vi/'+y+'/'+n+'.jpg',{mode:'cors',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return bitmap(b).then(function(m){if(m.width<=120)throw 0;
@@ -597,11 +606,12 @@ function checkVideos(){[].forEach.call(document.querySelectorAll('#vlist [data-v
  setTimeout(function(){fin('Δεν ήταν δυνατός ο έλεγχος τώρα (αργή σύνδεση;). Ελέγξτε το βίντεο στο site μετά τη δημοσίευση.',false)},20000);el.src=v.m})}
 function addVideo(){var u=$('#fV').value.trim();$('#verr').textContent='';if(!u)return true;var v=vidParse(u);
  if(!v){var yt=false;try{yt=isYT(new URL(u).hostname)}catch(e){}$('#verr').textContent=yt?'Αυτός ο σύνδεσμος του YouTube δεν δείχνει σε ένα συγκεκριμένο βίντεο (μάλλον είναι κανάλι ή λίστα). Ανοίξτε το βίντεο και πατήστε «Κοινοποίηση» → «Αντιγραφή συνδέσμου».':'Αυτό δεν είναι σωστός σύνδεσμος. Αντιγράψτε ολόκληρη τη διεύθυνση (ξεκινά με https://) από τη σελίδα του βίντεο.';$('#fV').focus();return false}
- var k=vKey(v),isNew=!draft.videos.some(function(x){return vKey(x)===k});if(isNew)draft.videos.push(v);$('#fV').value='';dDirty=true;drawVideos();checkVideos();if(isNew)autoPoster(v);return true}
+ var k=vKey(v),isNew=!draft.videos.some(function(x){return vKey(x)===k});if(isNew)draft.videos.push(v);$('#fV').value='';dDirty=true;drawVideos();checkVideos();if(isNew){autoPoster(v);autoCredit(v)}return true}
 $('#fVadd').addEventListener('click',addVideo);
 $('#fV').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addVideo()}});
 $('#vlist').addEventListener('click',function(e){var b=e.target.closest('[data-vrm]');if(b){draft.videos.splice(+b.dataset.vrm,1);dDirty=true;drawVideos();checkVideos();return}
  var x=e.target.closest('[data-vpx]');if(x){var i=+x.dataset.vpx,v=draft.videos[i];vSetP(i,null);dDirty=true;drawVideos();checkVideos();if(vYt(v)||v.m)autoPoster(draft.videos[i])}});
+$('#vlist').addEventListener('input',function(e){var i=e.target.getAttribute('data-vc');if(i==null)return;vSetC(+i,e.target.value);dDirty=true});
 /* Δική σας εικόνα προεπισκόπησης για ένα βίντεο */
 $('#vlist').addEventListener('change',function(e){var i=e.target.getAttribute('data-vp');if(i==null)return;var f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!draft)return;
  var d=draft,k=vKey(d.videos[+i]);busy++;stats();
@@ -612,7 +622,7 @@ $('#flist').addEventListener('click',function(e){var b=e.target.closest('[data-f
 $('#fF').addEventListener('change',function(){var bad=[];[].slice.call(this.files||[]).forEach(function(f){if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){bad.push(f.name);return}if(f.size>20*1048576&&!confirm('Το «'+f.name+'» είναι πολύ μεγάλο ('+kb(f.size)+') και θα αργεί να κατέβει από το κινητό. Να προστεθεί;'))return;var id=rid()+'.pdf';newPdf[id]=f;draft.files.push({f:id,n:f.name.replace(/\.pdf$/i,'').replace(/[_]+/g,' ')});dDirty=true});this.value='';drawFiles();if(bad.length)alert('Μόνο αρχεία PDF μπορούν να επισυναφθούν. Παραλείφθηκαν: '+bad.join(', '))});
 $('#edit').addEventListener('submit',function(e){e.preventDefault();if(busy)return;if(!addVideo()){$('#ederr').textContent='Διορθώστε τον σύνδεσμο του βίντεο ή σβήστε τον.';return}
  var t=$('#fT').value.trim(),d=$('#fD').value;if(!t){$('#ederr').textContent='Συμπληρώστε τίτλο.';$('#fT').focus();return}if(!d){$('#ederr').textContent='Συμπληρώστε ημερομηνία.';return}
- draft.title=t;draft.date=d;draft.html=sanitize(ED.innerHTML);inlSave();delete draft.text;draft.type=($('input[name=ty]:checked')||{}).value||'Νέα';draft.album=$('#fA').value;if($('#fPin').checked)draft.pin=1;else delete draft.pin;if(!(draft.videos||[]).length)delete draft.videos;
+ draft.title=t;draft.date=d;draft.html=sanitize(ED.innerHTML);inlSave();delete draft.text;draft.type=($('input[name=ty]:checked')||{}).value||'Νέα';draft.album=$('#fA').value;if($('#fPin').checked)draft.pin=1;else delete draft.pin;draft.videos=(draft.videos||[]).map(function(v){if(v&&typeof v==='object'&&v.c!=null){v=vObj(v);v.c=String(v.c).trim().slice(0,80);v=vNorm(v)}return v});if(!draft.videos.length)delete draft.videos;
  draft.files=draft.files.filter(function(f){f.n=(f.n||'').trim()||'Αρχείο';return true});
  draft.photos.forEach(function(p,i){p.alt=t+(draft.photos.length>1?' – φωτογραφία '+(i+1):'')});
  if(editing){var i=C.articles.indexOf(editing);C.articles[i]=draft}else{var id=Math.floor(Date.now()/1000);while(C.articles.some(function(a){return a.id===id}))id++;draft.id=id;C.articles.push(draft)}
