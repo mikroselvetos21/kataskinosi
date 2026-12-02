@@ -443,7 +443,7 @@ function renderArts(){
  var D=L.filter(function(a){return a.dr}),P2=L.filter(function(a){return !a.dr});
  box.innerHTML=(D.length?'<h3 class="lgrp">Πρόχειρα <small>· δεν φαίνονται στο site</small></h3>'+D.map(itemH).join('')+(P2.length?'<h3 class="lgrp">Στο site</h3>':''):'')+P2.map(itemH).join('');
 }
-function itemH(a){var p=(a.photos||[])[0],s=p&&src(p,1);return '<div class="item'+(a.dr?' isdr':'')+'"><div class="im">'+(s?'<img src="'+s+'" alt="">':'')+'</div><div><b>'+esc(a.title)+'</b><small>'+(a.dr?'<span class="tag dr">📝 Πρόχειρο</span>':'')+(a.pin?'<span class="tag pin">📌 Καρφιτσωμένο</span>':'')+'<span class="tag '+esc(a.type)+'">'+esc(a.type)+'</span>'+esc(fmt(a.date))+' · '+(a.photos||[]).length+' φωτ.'+((a.files||[]).length?' · '+a.files.length+' PDF':'')+((a.videos||[]).length?' · '+a.videos.length+' βίντεο':'')+(a.album?' · άλμπουμ: '+esc(ALB[a.album]):'')+'</small></div><div class="acts">'+(MODE==='gh'&&!a.dr&&C0&&C0.articles.some(function(x){return x.id===a.id&&!x.dr})?'<button type="button" class="btn sm" data-sh="'+a.id+'" title="Σύνδεσμος για Viber, Messenger, email">Κοινοποίηση</button> ':'')+'<button type="button" class="btn sm" data-ed="'+a.id+'">Επεξεργασία</button></div></div>'}
+function itemH(a){var p=(a.photos||[])[0],s=p&&src(p,1);return '<div class="item'+(a.dr?' isdr':'')+'"><div class="im">'+(s?'<img src="'+s+'" alt="">':'')+'</div><div><b>'+esc(a.title)+'</b><small>'+(a.dr?'<span class="tag dr">📝 Πρόχειρο</span>':'')+(a.pin?'<span class="tag pin">📌 Καρφιτσωμένο</span>':'')+'<span class="tag '+esc(a.type)+'">'+esc(a.type)+'</span>'+esc(fmt(a.date))+' · '+(a.photos||[]).length+' φωτ.'+((a.files||[]).length?' · '+a.files.length+' PDF':'')+((a.videos||[]).length?' · '+a.videos.length+' βίντεο':'')+(a.album?' · άλμπουμ: '+esc(ALB[a.album]):'')+'</small></div><div class="acts">'+'<button type="button" class="btn sm" data-ed="'+a.id+'">Επεξεργασία</button></div></div>'}
 function renderAlbs(){
  $('#albList').innerHTML=Object.keys(ALB).map(function(k){
   var own=(C.albums[k]||[]),fromA=[];C.articles.forEach(function(a){if(a.album===k)(a.photos||[]).forEach(function(p){fromA.push({p:p,t:a.title+(a.dr?' (πρόχειρο)':'')})})});
@@ -483,7 +483,7 @@ function openEd(a){
  document.querySelectorAll('input[name=ty]').forEach(function(r){r.checked=r.value===draft.type});$('#fPin').checked=!!draft.pin;$('#fDr').checked=!!draft.dr;
  
  $('#del').hidden=!a;$('#ederr').textContent='';$('#tab-arts').hidden=true;$('#tab-albs').hidden=true;$('#donebox').hidden=true;$('#edit').hidden=false;
- dDirty=false;drawPhotos();drawFiles();drawVideos();checkVideos();stats();window.scrollTo(0,0);$('#fT').focus();pushEd();
+ dDirty=false;drawPhotos();drawFiles();drawVideos();checkVideos();stats();window.scrollTo(0,0);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();pushEd();
 }
 /* Φωτογραφίες μέσα στο κείμενο: στο κείμενο αποθηκεύονται ως <figure data-f="ΚΩΔΙΚΟΣ"></figure>,
    ενώ η ίδια η φωτογραφία είναι στη λίστα photos της ανάρτησης (μετά τις κανονικές). */
