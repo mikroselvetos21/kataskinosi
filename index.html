@@ -1160,19 +1160,21 @@ details.q .a p,details.q .a li{max-width:80ch}
 .regalert .rbtn2 svg{width:17px;height:17px}
 @media (max-width:640px){.regalert.ok{flex-wrap:wrap}.regalert .rbtn2{width:100%;justify-content:center}}
 .view .per .prd-f.has{color:var(--ink);font-weight:800}
-.prd-full{margin-left:auto;padding:3px 9px;border-radius:999px;background:#fff1ef;color:#a3261c;font-size:.74rem;font-weight:800;white-space:nowrap}
+.view .per .prd-st{display:flex;align-items:center;gap:8px;margin:0;padding:11px 18px;background:#b3261e;color:#fff;font-weight:800;font-size:.95rem;line-height:1.3}
+.prd-st svg{width:18px;height:18px;flex:none}
+.per.full .prd-b,.per.full .prd-f{opacity:.55}
+.per.full .prd-h{filter:saturate(.55)}
+.pfull{padding:5px 12px;border-radius:999px;background:#b3261e;color:#fff;font-weight:800;font-size:.84rem;line-height:1.2}
 /* ===== Λωρίδα ανακοίνωσης (από τη Διαχείριση → Ανακοίνωση) ===== */
 .annbar{position:relative;z-index:21;background:#fff3c4;border-bottom:1px solid #f3dc87;color:var(--ink)}
-.annbar .ain{display:flex;align-items:center;justify-content:center;gap:10px 14px;max-width:1160px;margin:0 auto;padding:10px 52px 10px 20px;font-size:.95rem;line-height:1.45;text-align:center}
+.annbar .ain{display:flex;align-items:center;justify-content:center;gap:10px 14px;max-width:1160px;margin:0 auto;padding:10px 20px;font-size:.95rem;line-height:1.45;text-align:center}
 .annbar .aic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#16323a}
 .annbar .aic svg{width:16px;height:16px}
 .annbar b{font-weight:800}
 .annbar a.alk{flex:none;color:#0a4a61;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .annbar a.alk:hover{color:var(--sea-d)}
-.annbar .ax{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#5c4a00;font-size:1.1rem;cursor:pointer}
-.annbar .ax:hover{background:rgba(0,0,0,.06)}
-.annbar .ax:focus-visible,.annbar a.alk:focus-visible{outline:3px solid var(--sea-d);outline-offset:2px}
-@media (max-width:640px){.annbar .ain{flex-wrap:wrap;justify-content:flex-start;text-align:left;padding:10px 48px 10px 16px;font-size:.9rem}.annbar .aic{display:none}}
+.annbar a.alk:focus-visible{outline:3px solid var(--sea-d);outline-offset:2px}
+@media (max-width:640px){.annbar .ain{flex-wrap:wrap;justify-content:flex-start;text-align:left;padding:10px 16px;font-size:.9rem}.annbar .aic{display:none}}
 @media print{.annbar{display:none}}
 </style>
 </head>
@@ -1822,6 +1824,7 @@ var ICO={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
  ann:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>'};
 
 /* ---- Εγγραφές ---- */
@@ -1848,7 +1851,7 @@ if(R&&typeof R==='object'){
   if(a&&b&&b>=a)txt=a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?a.getDate()+' – '+day(b):day(a)+' – '+day(b);
   else if(a)txt='από '+day(a);
   if(txt){f.className='prd-f has';f.innerHTML=ICO.cal+'<span>'+esc(txt)+'</span>'}
-  if(p.f)f.insertAdjacentHTML('beforeend','<span class="prd-full">Συμπληρώθηκε</span>')});
+  if(p.f){li.classList.add('full');var hd=li.querySelector('.prd-h');if(hd)hd.insertAdjacentHTML('afterend','<p class="prd-st">'+ICO.full+'Η περίοδος συμπληρώθηκε</p>');var cv=li.querySelector('.pfront');if(cv)cv.insertAdjacentHTML('beforeend','<span class="pfull">Συμπληρώθηκε</span>')}});
 }
 
 /* ---- Λωρίδα ανακοίνωσης ---- */
@@ -1856,16 +1859,14 @@ var N=C.ann;
 if(N&&typeof N==='object'&&N.on&&String(N.t||'').trim()){
  var to=dd(N.to);
  if(!(to&&today()>to)){
-  var t=String(N.t).trim().slice(0,240),lk=String(N.h||'').trim(),key='a'+(function(x){var h=0;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return h})(t+'|'+lk),seen=null;
-  try{seen=localStorage.getItem('thavor-ann')}catch(e){}
-  if(seen!==key){
+  var t=String(N.t).trim().slice(0,240),lk=String(N.h||'').trim();
+  {
    var inner=/^#[\w-]+$/.test(lk),ext=okUrl(lk),lab=esc(String(N.l||'').trim().slice(0,40)||'Δείτε περισσότερα');
    var bar=document.createElement('div');bar.className='annbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','Ανακοίνωση');
    bar.innerHTML='<div class="ain"><span class="aic">'+ICO.ann+'</span><span><b>'+esc(t)+'</b></span>'+
     (inner?'<a class="alk" href="'+lk+'" data-go>'+lab+' →</a>':ext?'<a class="alk" href="'+esc(lk)+'" target="_blank" rel="noopener">'+lab+' ↗</a>':'')+
-    '</div><button type="button" class="ax" aria-label="Κλείσιμο ανακοίνωσης">✕</button>';
+    '</div>';
    var top=document.querySelector('.top');if(top)top.parentNode.insertBefore(bar,top);
-   bar.querySelector('.ax').addEventListener('click',function(){try{localStorage.setItem('thavor-ann',key)}catch(e){}bar.parentNode.removeChild(bar)});
   }
  }
 }
