@@ -539,6 +539,29 @@ textarea.txin{min-height:0}
 .how b{color:var(--ink);font-size:.95rem}
 .hn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sea);color:#fff;font-size:.8rem;font-weight:800;margin-bottom:4px}
 .navrow{margin:0 0 10px}
+.hsrch{margin:16px 0 10px}
+.hsrch input{padding:14px 16px 14px 46px;font-size:1rem;border-color:#b9cfd3;box-shadow:0 2px 10px rgba(16,52,60,.06)}
+.hsrch input:focus{outline:3px solid var(--sun);outline-offset:1px}
+.hres{border:1px solid var(--line);border-radius:20px;background:#fff;padding:6px 6px 10px;margin:0 0 18px}
+.hres[hidden],.tiles[hidden],#home .how[hidden]{display:none}
+.hrg{margin:12px 12px 4px;font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.hrg small{font-weight:700;background:#eef4f5;border-radius:999px;padding:1px 7px;margin-left:4px}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:12px;font:inherit;cursor:pointer;color:var(--ink)}
+.hr:hover,.hr:focus-visible{background:#eef6f7;outline:none}
+.hr:focus-visible{box-shadow:inset 0 0 0 2px var(--sea)}
+.hrt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hrt b{font-weight:700;overflow-wrap:anywhere}
+.hr.tx .hrt b{font-weight:500;font-size:.95rem}
+.hrt small{color:var(--muted);font-size:.84rem}
+.hsn{font-size:.88rem;color:var(--ink);opacity:.85}
+.hra{color:var(--muted);font-size:1.3rem;line-height:1}
+.hres mark{background:#ffe892;color:inherit;border-radius:3px;padding:0 1px}
+.hmore{margin:2px 12px 4px;border:0;background:none;color:var(--sea);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;padding:6px 0}
+.hmore:hover{text-decoration:underline}
+.hempty{margin:10px 12px 4px;color:var(--muted)}
+.hflash{animation:hfl 1.8s ease-out}
+@keyframes hfl{0%,35%{box-shadow:0 0 0 4px var(--sun)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+
 .hback{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--ink)}
 .hback:hover{border-color:var(--sea)}
 @media (max-width:700px){.tiles{grid-template-columns:1fr;gap:10px}.tile{padding:14px;grid-template-columns:44px minmax(0,1fr) 14px;gap:12px}.ti{width:44px;height:44px;border-radius:14px}.ti svg{width:22px;height:22px}.how{grid-template-columns:1fr;gap:6px}.how>div{grid-template-columns:24px minmax(0,1fr);column-gap:10px;padding:10px 12px}.how .hn{grid-row:1/3;margin:2px 0 0}}
@@ -592,7 +615,9 @@ textarea.txin{min-height:0}
 <section id="app" hidden>
  <div id="home">
   <h2 class="hh">Τι θέλετε να κάνετε;</h2>
-  <p class="hint hlead">Διαλέξτε μία εργασία. Μέσα σε κάθε ενότητα όλα είναι κλειστά· ανοίγετε μόνο ό,τι θέλετε να αλλάξετε.</p>
+  <div class="srch hsrch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hq" placeholder="Αναζήτηση, π.χ. όροι, τηλέφωνο, ημερομηνίες, τίτλος άρθρου" aria-label="Αναζήτηση σε όλη τη Διαχείριση" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
+  <div id="hres" class="hres" hidden aria-live="polite"></div>
+  <p class="hint hlead">Γράψτε τι ψάχνετε ή διαλέξτε μία εργασία. Μέσα σε κάθε ενότητα όλα είναι κλειστά· ανοίγετε μόνο ό,τι θέλετε να αλλάξετε.</p>
   <div class="tiles"><button type="button" class="tile" data-home="arts"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span><span class="tt"><b>Άρθρα</b><span class="td">Νέα είδηση, ανακοίνωση ή άρθρο· ή αλλαγή σε παλιά ανάρτηση</span><span class="chip" id="hs-arts"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="albs"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span><span class="tt"><b>Άλμπουμ</b><span class="td">Φωτογραφίες στα άλμπουμ, λεζάντες, νέο άλμπουμ</span><span class="chip" id="hs-albs"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile g" data-home="reg"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="tt"><b>Εγγραφές</b><span class="td">Αιτήσεις, ημερομηνίες περιόδων, υπεύθυνοι, έντυπο ιατρού, όροι</span><span class="chip" id="hs-reg"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="staff"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.1A5 5 0 0 1 21 19"/></svg></span><span class="tt"><b>Στελέχη</b><span class="td">Ονόματα και φωτογραφίες του Αρχηγείου, πού πηγαίνουν τα μηνύματα της φόρμας</span><span class="chip" id="hs-staff"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="txt"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tt"><b>Κείμενα</b><span class="td">Πατάτε πάνω σε ένα κείμενο του site και το διορθώνετε</span><span class="chip" id="hs-txt"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile y" data-home="ann"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><span class="tt"><b>Ανακοίνωση</b><span class="td">Κίτρινη λωρίδα πάνω σε όλες τις σελίδες, για κάτι σημαντικό</span><span class="chip" id="hs-ann"></span></span><span class="tarr" aria-hidden="true">›</span></button></div>
   <div class="how" aria-label="Πώς λειτουργεί"><div><span class="hn">1</span><b>Κάνετε τις αλλαγές</b><span>Σε όποια ενότητα χρειάζεται. Μπορείτε σε πολλές μαζί.</span></div><div><span class="hn">2</span><b>«Δημοσίευση στο site»</b><span>Το κίτρινο κουμπί κάτω δεξιά. Ως τότε τίποτα δεν αλλάζει στο site.</span></div><div><span class="hn">3</span><b>Σε 1–2 λεπτά</b><span>Οι αλλαγές φαίνονται στο site, για όλους.</span></div></div>
  </div>
@@ -1414,10 +1439,80 @@ $('#albNew').addEventListener('click',function(){var L=albCur(),mx=6;L.concat(al
  var k='pm-'+(mx+1);L.push({k:k,n:'Νέο άλμπουμ'});albSave(L);var inp=document.querySelector('[data-an="'+k+'"]');if(inp){inp.focus();inp.select()}});
 
 /* ---------- Αρχική οθόνη: «Τι θέλετε να κάνετε;» ---------- */
-function showHome(){if(draft)return;$('#home').hidden=false;$('#navrow').hidden=true;$('#tabsnav').hidden=true;['arts','albs','reg','staff','txt','ann'].forEach(function(k){$('#tab-'+k).hidden=true});$('#donebox').hidden=true;homeUpd();window.scrollTo(0,0)}
+function showHome(){if(draft)return;hsClear();$('#home').hidden=false;$('#navrow').hidden=true;$('#tabsnav').hidden=true;['arts','albs','reg','staff','txt','ann'].forEach(function(k){$('#tab-'+k).hidden=true});$('#donebox').hidden=true;homeUpd();window.scrollTo(0,0)}
 function showTab(k){$('#home').hidden=true;$('#navrow').hidden=false;$('#tabsnav').hidden=true;var b=document.querySelector('.tabs [data-tab="'+k+'"]');if(b)b.click();window.scrollTo(0,0)}
 $('#home').addEventListener('click',function(e){var t=e.target.closest('[data-home]');if(t)showTab(t.getAttribute('data-home'))});
 $('#goHome').addEventListener('click',showHome);
+/* ---------- Αναζήτηση στην αρχική ---------- */
+var HR=[],hMore={};
+function hFlash(el){if(!el)return;el.scrollIntoView({block:'center'});el.classList.remove('hflash');void el.offsetWidth;el.classList.add('hflash');setTimeout(function(){el.classList.remove('hflash')},1800)}
+function hSec(tab,sel){return function(){showTab(tab);var d=document.querySelector(sel);if(!d)return;if(d.tagName==='DETAILS')d.open=true;setTimeout(function(){hFlash(d)},60)}}
+function hTab(tab){return function(){showTab(tab)}}
+function hArt(a){return function(){showTab('arts');openEd(a)}}
+function hAlb(k){return function(){showTab('albs');openAlb=k;renderAlbs();setTimeout(function(){var b=document.querySelector('[data-albopen="'+k+'"]');hFlash(b&&b.closest('.card'))},60)}}
+function hTxt(k){return function(){showTab('txt');var n=0;(function w(){var F=$('#txF'),ok=false;try{ok=F&&txURL&&F.contentWindow.location.href.indexOf(txURL)===0&&F.contentDocument.readyState==='complete'&&F.contentDocument.querySelector('[data-t="'+k+'"]')}catch(e){}
+ if(ok){txGo(k);setTimeout(function(){window.__txOpen(k)},450)}else if(++n<80)setTimeout(w,100)})()}}
+function hTitle(sel){var d=document.querySelector(sel),h=d&&d.querySelector('summary h3');return h?h.textContent.trim():''}
+var HSEC=[
+ ['Νέα ανάρτηση','Άρθρα','νέο άρθρο είδηση ανακοίνωση γράψω γράφω προσθήκη καινούργιο',function(){showTab('arts');$('#newArt').click()}],
+ ['Όλες οι αναρτήσεις','Άρθρα','άρθρα αναρτήσεις νέα λίστα επεξεργασία αλλαγή διόρθωση πρόχειρο πρόχειρα προγραμματισμός προγραμματισμένα καρφίτσωμα καρφιτσωμένο',hTab('arts')],
+ ['Άλμπουμ φωτογραφιών','Άλμπουμ','φωτογραφίες εικόνες λεζάντες πολυμέσα',hTab('albs')],
+ ['#albMgr','Άλμπουμ · νέο, όνομα, σειρά, διαγραφή','νέο άλμπουμ όνομα μετονομασία σειρά διαγραφή',hSec('albs','#albMgr')],
+ ['#tab-reg>details:nth-of-type(1)','Εγγραφές','αιτήσεις αίτηση φόρμα σύνδεσμος link άνοιγμα κλείσιμο εγγραφών προθεσμία λήξη χρονιά έτος',hSec('reg','#tab-reg>details:nth-of-type(1)')],
+ ['#tab-reg>details:nth-of-type(2)','Εγγραφές','ημερομηνίες περίοδοι περίοδος συμπληρώθηκε γεμάτη πλήρης τάξεις τάξη φύλο αγόρια κορίτσια',hSec('reg','#tab-reg>details:nth-of-type(2)')],
+ ['#tab-reg>details:nth-of-type(3)','Εγγραφές','τηλέφωνα τηλέφωνο κινητό επικοινωνία υπεύθυνοι υπεύθυνες',hSec('reg','#tab-reg>details:nth-of-type(3)')],
+ ['#tab-reg>details:nth-of-type(4)','Εγγραφές','ιατρική βεβαίωση γιατρός ιατρός έντυπο pdf',hSec('reg','#tab-reg>details:nth-of-type(4)')],
+ ['#tab-reg>details:nth-of-type(5)','Εγγραφές','όροι κανονισμός κανόνες προϋποθέσεις',hSec('reg','#tab-reg>details:nth-of-type(5)')],
+ ['#tab-staff>details:nth-of-type(1)','Στελέχη','αρχηγός υπαρχηγός πνευματικός στελέχη ονόματα φωτογραφίες',hSec('staff','#tab-staff>details:nth-of-type(1)')],
+ ['#tab-staff>details:nth-of-type(2)','Στελέχη','email mail ηλεκτρονικό ταχυδρομείο μηνύματα φόρμα επικοινωνία',hSec('staff','#tab-staff>details:nth-of-type(2)')],
+ ['Κείμενα σελίδων','Κείμενα','κείμενο κείμενα διόρθωση λάθος ορθογραφικό τίτλος παράγραφος σελίδα',hTab('txt')],
+ ['#tab-ann>details','Ανακοίνωση','ανακοίνωση λωρίδα κίτρινη ειδοποίηση μήνυμα σημαντικό',hSec('ann','#tab-ann>details')],
+ ['Ενημέρωση σχεδίου (νέο index.html)','Κάτω κάτω σε κάθε ενότητα','σχέδιο index html αρχείο ενημέρωση',function(){showTab('arts');setTimeout(function(){hFlash($('#tplbox'))},60)}]
+];
+function hIdx(){var I=[];
+ HSEC.forEach(function(e){var t=e[0].charAt(0)==='#'?hTitle(e[0]):e[0];if(t)I.push({g:0,t:t,s:e[1],k:e[2],go:e[3]})});
+ if((C.trash||[]).length)I.push({g:0,t:'Κάδος',s:'Άρθρα · διαγραμμένες αναρτήσεις',k:'διαγραφή διαγραμμένα σβησμένα επαναφορά',go:function(){showTab('arts');trashOpen=true;renderArts();setTimeout(function(){hFlash(document.querySelector('.trash'))},60)}});
+ C.articles.forEach(function(a){I.push({g:1,t:a.title||'(χωρίς τίτλο)',s:(a.type||'')+' · '+fmt(a.date)+(a.dr?' · πρόχειρο':atFut(a)?' · προγραμματισμένο':''),k:(a.dr?'πρόχειρο ':'')+(atFut(a)?'προγραμματισμένο ':''),b:tPlain(a.html||a.text||''),go:hArt(a)})});
+ Object.keys(ALB).forEach(function(k){var L=C.albums[k]||[];I.push({g:2,t:ALB[k],s:'Άλμπουμ · '+albN(L.length),k:'άλμπουμ',go:hAlb(k)});
+  L.forEach(function(p){if(p.c)I.push({g:2,t:p.c,s:'Λεζάντα στο άλμπουμ «'+ALB[k]+'»',k:'λεζάντα',go:hAlb(k)})})});
+ try{var R=staffRoles(),S=staffCur();S.forEach(function(o,i){if(o.n)I.push({g:3,t:o.n,s:'Αρχηγείο · '+(R[i]||''),k:'',go:hSec('staff','#tab-staff>details:nth-of-type(1)')})})}catch(e){}
+ try{var c=regCur().c||{};[['g','κορίτσια'],['b','αγόρια']].forEach(function(x){(c[x[0]]||[]).forEach(function(o){if(o&&(o.n||o.t))I.push({g:3,t:(o.n||'')+(o.t?' · '+o.t:''),s:'Υπεύθυνοι εγγραφών ('+x[1]+')',k:String(o.t||'').replace(/\s/g,''),go:hSec('reg','#tab-reg>details:nth-of-type(3)')})})})}catch(e){}
+ var M=C.mail||{};[['b','αγοριών'],['g','κοριτσιών']].forEach(function(x){if(M[x[0]])I.push({g:3,t:M[x[0]],s:'Email Αρχηγείου '+x[1],k:'',go:hSec('staff','#tab-staff>details:nth-of-type(2)')})});
+ if(C.ann&&C.ann.t)I.push({g:3,t:C.ann.t,s:'Λωρίδα ανακοίνωσης',k:'',go:hSec('ann','#tab-ann>details')});
+ if(indexText.indexOf('data-tt=')>=0)[].forEach.call(idoc().querySelectorAll('[data-t]'),function(el){var k=el.getAttribute('data-t'),tt=el.getAttribute('data-tt'),v=C.txt&&C.txt[k]!=null?C.txt[k]:tGet(el,tt),p=tPlain(v);if(p.length<3)return;
+  I.push({g:4,t:p,s:hWhere(el,k),k:'',go:hTxt(k),tx:1})});
+ return I}
+function hWhere(el,k){var pg=PAGES[k.split('.')[0]]||'',v=el.closest('.view')||el.closest('footer'),sec='';
+ if(v){var hs=[].filter.call(v.querySelectorAll('h2,h3'),function(h){return h!==el&&!h.contains(el)&&(h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)});if(hs.length)sec=hs[hs.length-1].textContent.trim()}
+ return 'Κείμενο · '+pg+(sec&&sec!==pg?' · '+sec:'')}
+function hMark(t,Q){t=String(t);var n=nz(t);if(n.length!==t.length)return esc(t);var m=new Array(t.length);Q.forEach(function(q){var i=n.indexOf(q);while(i>=0){for(var j=i;j<i+q.length;j++)m[j]=1;i=n.indexOf(q,i+q.length)}});
+ var o='',on=false;for(var i=0;i<t.length;i++){if(!!m[i]!==on){o+=on?'</mark>':'<mark>';on=!on}o+=esc(t.charAt(i))}return o+(on?'</mark>':'')}
+function hSnip(t,Q,L){t=String(t);if(t.length<=L)return t;var n=nz(t),i=-1;Q.forEach(function(q){var j=n.indexOf(q);if(j>=0&&(i<0||j<i))i=j});if(i<0)i=0;
+ var a=Math.max(0,i-Math.round(L/3));if(a>0){var sp=t.indexOf(' ',a);if(sp>=0&&sp<i)a=sp+1}var b=Math.min(t.length,a+L);if(b<t.length){var sp2=t.lastIndexOf(' ',b);if(sp2>i)b=sp2}
+ return (a>0?'…':'')+t.slice(a,b)+(b<t.length?'…':'')}
+var HG=['Ενότητες','Αναρτήσεις','Άλμπουμ','Πρόσωπα και στοιχεία','Κείμενα του site'],HCAP=[5,5,4,4,6];
+function hsRun(){var raw=$('#hq').value.trim(),Q=nz(raw).split(/\s+/).filter(Boolean),box=$('#hres'),T=$('#home .tiles'),H=$('#home .how:not(details)');HR=[];
+ if(nz(raw).replace(/\s/g,'').length<2){box.hidden=true;box.innerHTML='';T.hidden=false;if(H)H.hidden=false;return}
+ var G=[[],[],[],[],[]];
+ hIdx().forEach(function(e){var tn=nz(e.t),hay=tn+' '+nz(e.s)+' '+nz(e.k)+' '+nz(e.b||'');if(!Q.every(function(q){return hay.indexOf(q)>=0}))return;
+  var sc=Q.every(function(q){return tn.indexOf(q)>=0})?(tn.indexOf(Q[0])===0||tn.indexOf(' '+Q[0])>=0?0:1):Q.every(function(q){return (tn+' '+nz(e.s)).indexOf(q)>=0})?2:Q.every(function(q){return (tn+' '+nz(e.s)+' '+nz(e.k)).indexOf(q)>=0})?3:4;
+  e.sc=sc;G[e.g].push(e)});
+ var h='',tot=0;
+ G.forEach(function(L,g){if(!L.length)return;L.sort(function(a,b){return a.sc-b.sc});tot+=L.length;var cap=hMore[g]?L.length:HCAP[g];
+  h+='<h3 class="hrg">'+HG[g]+' <small>'+L.length+'</small></h3>'+L.slice(0,cap).map(function(e){HR.push(e);var i=HR.length-1,bt=e.tx?hSnip(e.t,Q,150):e.t.length>110?hSnip(e.t,Q,110):e.t;
+   var sub=e.b&&e.sc===4&&!Q.every(function(q){return nz(e.t+' '+e.s+' '+e.k).indexOf(q)>=0})?'<span class="hsn">'+hMark(hSnip(e.b,Q,120),Q)+'</span>':'';
+   return '<button type="button" class="hr'+(e.tx?' tx':'')+'" data-hr="'+i+'"><span class="hrt"><b>'+hMark(bt,Q)+'</b>'+sub+'<small>'+esc(e.s)+'</small></span><span class="hra" aria-hidden="true">›</span></button>'}).join('')+
+   (L.length>cap?'<button type="button" class="hmore" data-hmore="'+g+'">Εμφάνιση και των υπόλοιπων '+(L.length-cap)+'</button>':'')});
+ if(!tot){box.innerHTML='<p class="hempty">Δεν βρέθηκε κάτι για «'+esc(raw)+'». Δοκιμάστε άλλη λέξη, ή διαλέξτε από τα παρακάτω.</p>';box.hidden=false;T.hidden=false;if(H)H.hidden=false;return}
+ box.innerHTML=h;box.hidden=false;T.hidden=true;if(H)H.hidden=true}
+function hsClear(){var q=$('#hq');if(!q)return;q.value='';hMore={};hsRun()}
+$('#hq').addEventListener('input',function(){hMore={};hsRun()});
+$('#hq').addEventListener('keydown',function(e){if(e.key==='Escape'){hsClear()}else if(e.key==='Enter'){e.preventDefault();var b=$('#hres .hr');if(b)b.click()}else if(e.key==='ArrowDown'){var b2=$('#hres .hr');if(b2){e.preventDefault();b2.focus()}}});
+$('#hres').addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var L=[].slice.call(document.querySelectorAll('#hres .hr')),i=L.indexOf(document.activeElement);if(i<0)return;e.preventDefault();
+ if(e.key==='ArrowDown'){if(L[i+1])L[i+1].focus()}else{if(i>0)L[i-1].focus();else $('#hq').focus()}});
+$('#hres').addEventListener('click',function(e){var m=e.target.closest('[data-hmore]');if(m){hMore[m.dataset.hmore]=1;hsRun();return}
+ var b=e.target.closest('[data-hr]');if(!b)return;var it=HR[+b.dataset.hr];if(it){it.go()}});
+
 function chip(k,t,c){var e=$('#hs-'+k);if(!e)return;e.textContent=t;e.className='chip'+(c?' '+c:'')}
 function homeUpd(){if(!$('#home')||$('#home').hidden)return;try{
  var n=C.articles.length,nd=C.articles.filter(function(a){return a.dr}).length,ns=C.articles.filter(function(a){return !a.dr&&atFut(a)}).length;
