@@ -2,9 +2,6 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com https://i.ytimg.com; font-src 'self' blob: data: https://raw.githubusercontent.com; media-src 'self' blob: data: https:; connect-src 'self' blob: data: https://api.github.com https://raw.githubusercontent.com https://www.youtube.com https://i.ytimg.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<style id="afs">html{display:none!important}</style><script>if(window.self===window.top){var _a=document.getElementById("afs");_a.parentNode.removeChild(_a)}else{try{window.top.location=window.self.location.href}catch(e){}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Διαχείριση περιεχομένου · Κατασκήνωση «ΘΑΒΩΡ»</title>
@@ -914,10 +911,6 @@ $('#fT').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDef
 /* Ενημέρωση σχεδίου: νέο index.html, με τις τρέχουσες αναρτήσεις */
 $('#tpl').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;f.text().then(function(t){
  if(t.indexOf(TAG_OPEN)<0||t.indexOf('id="v-nea"')<0){alert('Αυτό το αρχείο δεν είναι index.html του site της Κατασκήνωσης.');return}
- var hs=function(x){var o={};String(x).replace(/\bhttps?:\/\/([a-z0-9.-]+)/gi,function(_,h){o[h.toLowerCase()]=1});return o},H0=hs(indexText),H1=hs(t),nw=Object.keys(H1).filter(function(h){return !H0[h]});
- var sus=/thavor_gh|api\.github\.com|github_pat_/i.test(t);
- if(sus){alert('Αυτό το αρχείο περιέχει κώδικα που προσπαθεί να διαβάσει το κλειδί πρόσβασης ή να μιλήσει απευθείας με το GitHub. Δεν φορτώθηκε.\n\nΜη χρησιμοποιήσετε αυτό το αρχείο και ενημερώστε τον υπεύθυνο του site.');return}
- if(nw.length&&!confirm('Προσοχή: το νέο σχέδιο συνδέεται με διευθύνσεις που δεν υπήρχαν πριν:\n\n'+nw.slice(0,12).join('\n')+'\n\nΣυνεχίστε μόνο αν το αρχείο σάς το έστειλε κάποιος που εμπιστεύεστε. Να φορτωθεί;'))return;
  indexText=t;tplNew=true;dirty++;stats();var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Το νέο σχέδιο φορτώθηκε.</b><p style="margin:6px 0 0">Οι αναρτήσεις σας διατηρούνται. Πατήστε «'+SAVE_LBL[MODE]+'» για να εφαρμοστεί.</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})})});
 
 /* ---------- Φόρμα ανάρτησης ---------- */
@@ -1209,7 +1202,7 @@ var TRASH_DAYS=30;
 function trashLeft(t){var d=String(t.d||'').split('-'),then=new Date(+d[0],+d[1]-1,+d[2]),n=new Date(),now=new Date(n.getFullYear(),n.getMonth(),n.getDate());return TRASH_DAYS-Math.round((now-then)/864e5)}
 function purgeTrash(){if(!C.trash)return;var k=C.trash.filter(function(t){return t&&t.a&&trashLeft(t)>0});if(k.length!==C.trash.length)C.trash=k;if(!C.trash.length)delete C.trash}
 function trashH(){var T=C.trash||[];if(!T.length)return '';
- return '<details class="trash"'+(trashOpen?' open':'')+'><summary>🗑 Κάδος ('+T.length+')</summary><div class="tin"><p class="hint">Διαγραμμένες αναρτήσεις. Δεν φαίνονται στο site. Σβήνονται οριστικά μόνες τους μετά από '+TRASH_DAYS+' ημέρες.</p><p class="hint">Αν μια ανάρτηση διαγράφηκε επειδή δεν έπρεπε να δημοσιευτεί (π.χ. φωτογραφία παιδιού χωρίς συναίνεση), πατήστε <b>«Οριστική διαγραφή»</b> και μετά «Δημοσίευση στο site», ώστε να σβηστούν αμέσως και οι φωτογραφίες της.</p>'+
+ return '<details class="trash"'+(trashOpen?' open':'')+'><summary>🗑 Κάδος ('+T.length+')</summary><div class="tin"><p class="hint">Διαγραμμένες αναρτήσεις. Δεν φαίνονται στο site. Σβήνονται οριστικά μόνες τους μετά από '+TRASH_DAYS+' ημέρες.</p>'+
   T.map(function(t,i){var a=t.a,p=(a.photos||[])[0],s=p&&src(p,1),left=Math.max(0,trashLeft(t));return '<div class="item"><div class="im">'+(s?'<img src="'+s+'" alt="">':'')+'</div><div><b>'+esc(a.title)+'</b><small><span class="tag '+esc(a.type)+'">'+esc(a.type)+'</span>Διαγράφηκε '+esc(fmt(t.d))+' · '+(left===1?'σβήνεται οριστικά σε 1 ημέρα':left?'σβήνεται οριστικά σε '+left+' ημέρες':'σβήνεται οριστικά στην επόμενη δημοσίευση')+'</small></div><div class="acts"><button type="button" class="btn sm" data-trr="'+i+'">Επαναφορά</button><button type="button" class="btn sm danger" data-trx="'+i+'">Οριστική διαγραφή</button></div></div>'}).join('')+'</div></details>'}
 var trashOpen=false;
 document.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('trash'))trashOpen=e.target.open},true);
@@ -1300,9 +1293,9 @@ var _tDefT=null,_tDef='';
 function termsDef(){if(_tDefT===indexText)return _tDef;_tDefT=indexText;var mb=idoc().querySelector('#terms .mbody');if(!mb){_tDef='';return _tDef}var x=mb.cloneNode(true);
  [].forEach.call(x.querySelectorAll('.maccept'),function(m){var b=m.querySelector('b'),p=m.querySelector('p'),q=document.createElement('blockquote');q.innerHTML='<strong>'+esc(b?b.textContent:'')+'</strong><br>'+esc(p?p.textContent:m.textContent);m.parentNode.replaceChild(q,m)});
  _tDef=sanitize(x.innerHTML);return _tDef}
-function drawTerms(){var E=$('#tEd');if(document.activeElement===E)return;E.innerHTML=C.terms?sanitize(C.terms):termsDef();$('#tReset').hidden=!C.terms}
+function drawTerms(){var E=$('#tEd');if(document.activeElement===E)return;E.innerHTML=C.terms||termsDef();$('#tReset').hidden=!C.terms}
 function termsCommit(){var E=$('#tEd'),v=sanitize(E.innerHTML),d=termsDef();setKey('terms',v,v===d||!v.replace(/<[^>]+>/g,'').trim());$('#tReset').hidden=!C.terms;if(RG)regShow()}
-$('#tEd').addEventListener('blur',function(){termsCommit();if(!$('#tEd').contains(document.activeElement))$('#tEd').innerHTML=C.terms?sanitize(C.terms):termsDef()});
+$('#tEd').addEventListener('blur',function(){termsCommit();if(!$('#tEd').contains(document.activeElement))$('#tEd').innerHTML=C.terms||termsDef()});
 $('#tBar').addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault()});
 $('#tBar').addEventListener('click',function(e){var b=e.target.closest('[data-tc]');if(!b)return;var E=$('#tEd');if(!E.contains(document.getSelection().anchorNode))E.focus();var c=b.dataset.tc;
  if(c==='b')document.execCommand('bold');else if(c==='ul')document.execCommand('insertUnorderedList');else document.execCommand('formatBlock',false,c);termsCommit()});
@@ -1396,13 +1389,13 @@ function txWhere(k){var D=$('#txF').contentDocument,el=D&&(D.querySelector('.vie
  if(el){var v=el.closest('.view')||el.closest('footer');if(v){var hs=[].filter.call(v.querySelectorAll('h2,h3'),function(h){return h!==el&&!h.contains(el)&&(h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)});if(hs.length)sec=hs[hs.length-1].textContent.trim()}}
  return pg+(sec&&sec!==pg?' · '+sec:'')}
 function txItem(h){return '<div class="txli"><div class="txe" contenteditable="true" role="textbox" aria-label="Στοιχείο λίστας">'+h+'</div><button type="button" data-txm="-1" aria-label="Πιο πάνω" title="Πιο πάνω">↑</button><button type="button" data-txm="1" aria-label="Πιο κάτω" title="Πιο κάτω">↓</button><button type="button" class="x" data-txx aria-label="Αφαίρεση" title="Αφαίρεση">✕</button></div>'}
-window.__txOpen=function(k){var o=tOrig(k);if(!o)return;var cur=C.txt&&C.txt[k]!=null?C.txt[k]:o.v;if(o.tt==='l'&&!Array.isArray(cur))cur=o.v;if(o.tt!=='l'&&typeof cur!=='string')cur=o.v;TX={k:k,tt:o.tt,o:o.v,ret:document.activeElement};
+window.__txOpen=function(k){var o=tOrig(k);if(!o)return;var cur=C.txt&&C.txt[k]!=null?C.txt[k]:o.v;TX={k:k,tt:o.tt,o:o.v,ret:document.activeElement};
  $('#txdT').textContent=o.tt==='l'?'Αλλαγή λίστας':o.tt==='t'?'Αλλαγή τίτλου':'Αλλαγή κειμένου';$('#txdW').textContent=txWhere(k);$('#txdE').textContent='';
  $('#txdTools').hidden=o.tt==='t';$('#txdR').hidden=!(C.txt&&C.txt[k]!=null);
  var F=$('#txdF');
  if(o.tt==='t'){F.innerHTML=cur.length>70?'<textarea id="txdI" rows="3" class="txin"></textarea>':'<input type="text" id="txdI" class="txin">';$('#txdI').value=cur}
- else if(o.tt==='h'){F.innerHTML='<div class="txe big" id="txdI" contenteditable="true" role="textbox" aria-multiline="true">'+nIn(cur)+'</div>'}
- else{F.innerHTML='<div class="txl" id="txdL">'+cur.map(function(h){return txItem(nIn(h))}).join('')+'</div><button type="button" class="btn sm" id="txdAdd">+ Προσθήκη στοιχείου</button>'}
+ else if(o.tt==='h'){F.innerHTML='<div class="txe big" id="txdI" contenteditable="true" role="textbox" aria-multiline="true">'+cur+'</div>'}
+ else{F.innerHTML='<div class="txl" id="txdL">'+cur.map(txItem).join('')+'</div><button type="button" class="btn sm" id="txdAdd">+ Προσθήκη στοιχείου</button>'}
  $('#txd').hidden=false;document.body.style.overflow='hidden';var f=F.querySelector('input,textarea,[contenteditable]');if(f)f.focus()};
 function txClose(){$('#txd').hidden=true;document.body.style.overflow='';TX=null}
 function txVal(){if(TX.tt==='t')return $('#txdI').value.replace(/\s+/g,' ').trim();if(TX.tt==='h')return nIn($('#txdI').innerHTML);return [].map.call(document.querySelectorAll('#txdL .txe'),function(e){return nIn(e.innerHTML)}).filter(function(h){return h.replace(/<[^>]+>/g,'').trim()})}
@@ -1625,16 +1618,12 @@ function sealImg(){return sealP||(sealP=new Promise(function(res){var i=new Imag
 function shareImg(blob){return Promise.all([bitmap(blob),sealImg()]).then(function(r){var b=r[0],sl=r[1],W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),k=Math.max(W/b.width,H/b.height),w=b.width*k,h=b.height*k;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(b,(W-w)/2,(H-h)/2,w,h);
  if(sl){x.save();x.shadowColor='rgba(0,0,0,.32)';x.shadowBlur=18;x.shadowOffsetY=5;x.drawImage(sl,34,34,150,150);x.restore()}
  return new Promise(function(res){c.toBlob(function(bl){res(bl)},'image/jpeg',.82)})})}
-/* Σελίδα κοινοποίησης για προγραμματισμένη ανάρτηση: γενικά στοιχεία του site, ώστε να μη φαίνεται τίποτα πριν την ώρα της. Γράφεται κανονικά στην επόμενη δημοσίευση μετά την ώρα αυτή. */
-function cardSoon(a,B){var url=B+'nea/'+a.id+'.html',back='../#arthro-'+a.id,T='Κατασκήνωση Ι.Μ. Αργολίδος ΘΑΒΩΡ';
- return '<!DOCTYPE html>\n<html lang="el"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n<title>'+T+'</title>\n<link rel="canonical" href="'+esc(url)+'">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="el_GR">\n<meta property="og:site_name" content="'+T+'">\n<meta property="og:title" content="'+T+'">\n<meta property="og:url" content="'+esc(url)+'">\n<meta property="og:image" content="'+esc(B+'og-image.jpg')+'">\n<meta name="twitter:card" content="summary_large_image">\n'+
- '<scr'+'ipt>location.replace('+JSON.stringify(back)+')<\/script>\n</head><body><p><a href="'+esc(back)+'">Η Κατασκήνωση «ΘΑΒΩΡ»</a></p></body></html>\n'}
 function cards(have,B){var up=[],keep={'sitemap.xml':1},te=new TextEncoder();
- var jobs=C.articles.map(function(a){if(a.dr||atFut(a))return null;var P=(a.photos||[])[0],jp='nea/'+a.id+'.jpg';keep['nea/'+a.id+'.html']=1;
+ var jobs=C.articles.map(function(a){if(a.dr)return null;var P=(a.photos||[])[0],jp='nea/'+a.id+'.jpg';keep['nea/'+a.id+'.html']=1;
   if(!P){if(a.og)delete a.og;return null}keep[jp]=1;if(have[jp]&&a.og===ogKey(P))return null;
   return function(){return photoBlob(P,have).then(shareImg).then(function(bl){if(!bl)return;a.og=ogKey(P);up.push({path:jp,get:function(){return bytes(bl)}})}).catch(function(){if(a.og!==ogKey(P))delete a.og})}}).filter(Boolean);
  return jobs.reduce(function(pr,j){return pr.then(j)},Promise.resolve()).then(function(){
-  var files=C.articles.filter(function(a){return !a.dr}).map(function(a){return {path:'nea/'+a.id+'.html',u:te.encode(atFut(a)?cardSoon(a,B):card(a,B))}});files.push({path:'sitemap.xml',u:te.encode(sitemap(B))});
+  var files=C.articles.filter(function(a){return !a.dr}).map(function(a){return {path:'nea/'+a.id+'.html',u:te.encode(card(a,B))}});files.push({path:'sitemap.xml',u:te.encode(sitemap(B))});
   return Promise.all(files.map(function(f){return gitSha(f.u).then(function(sh){if(!sh||have[f.path]!==sh)up.push({path:f.path,get:function(){return Promise.resolve(f.u)}})})}))})
  .then(function(){return {up:up,keep:keep}})}
 function shareUrl(a){return siteBase()+'nea/'+a.id+'.html'}
