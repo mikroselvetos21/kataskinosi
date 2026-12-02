@@ -868,7 +868,7 @@ $('#artList').addEventListener('click',function(e){
  C.trash.splice(i,1);if(!C.trash.length)delete C.trash;dirty++;renderAll()});
 
 /* ---------- Εγγραφές: κατάσταση αιτήσεων και ημερομηνίες περιόδων (C.reg) ---------- */
-function perInfo(){var L=[],re=/<li class="per (g|b)">[\s\S]*?<span class="pname">([^<]+)<\/span>[\s\S]*?<small>από<\/small><b>([^<]+)<\/b>[\s\S]*?<small>έως<\/small><b>([^<]+)<\/b>/g,m;
+function perInfo(){var L=[],re=/<li class="per (g|b)">[\s\S]*?(?:<span class="pname">|<h4>)([^<]+)<[\s\S]*?<small>από<\/small><b>([^<]+)<\/b>[\s\S]*?<small>έως<\/small><b>([^<]+)<\/b>/g,m;
  while((m=re.exec(indexText)))L.push({sx:m[1],n:m[2],a:m[3],b:m[4]});
  return L.length?L:[{sx:'g',n:'Α΄ Περίοδος',a:'Δ΄ Δημοτικού',b:'Α΄ Γυμνασίου'},{sx:'b',n:'Β΄ Περίοδος',a:'Δ΄ Δημοτικού',b:'Α΄ Γυμνασίου'},{sx:'b',n:'Γ΄ Περίοδος',a:'Β΄ Γυμνασίου',b:'Β΄ Λυκείου'},{sx:'g',n:'Δ΄ Περίοδος',a:'Β΄ Γυμνασίου',b:'Β΄ Λυκείου'}]}
 function regBase(){var m=indexText.match(/data-regy>(\d{4})</)||indexText.match(/συμμετοχής \((\d{4})\)/);return {y:m?m[1]:String(new Date().getFullYear()+1),st:'soon'}}
