@@ -2,6 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Κατασκήνωση Ι.Μ. Αργολίδος ΘΑΒΩΡ</title>
 <!-- Εμφάνιση όταν ο σύνδεσμος μοιράζεται (Viber, WhatsApp, Messenger, Facebook) και στο Google.
@@ -1556,7 +1557,7 @@ function vids(a){return (a.videos||[]).map(function(v){var C=v&&typeof v==='obje
  if(v&&typeof v.u==='string'&&/^https?:\/\//i.test(v.u)){try{var x=new URL(v.u);if(x.protocol==='https:'||x.protocol==='http:')return {u:x.href,s:x.hostname.replace(/^www\./,''),p:P,c:C}}catch(e){}}return null}).filter(Boolean)}
 var PAGE=9,shown=PAGE,filt='Όλα',T0=window.__T0||document.title,bar=null,more=null;
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function ph(p,t){return 'photos/'+encodeURIComponent(p.f)+(t?'_t':'')+'.'+(p.x||'webp')}
+function ph(p,t){return 'photos/'+encodeURIComponent(p.f)+(t?'_t':'')+'.'+(/^(webp|jpe?g|png)$/.test(p.x)?p.x:'webp')}
 function fmt(d){try{var x=d.split('-');return new Intl.DateTimeFormat('el-GR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(+x[0],+x[1]-1,+x[2]))}catch(e){return d}}
 function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+\.[\w.-]+\w)/g,'<a href="mailto:$1">$1</a>')}
 function md(t){return String(t||'').replace(/\r/g,'').split(/\n\s*\n/).map(function(b){b=b.trim();if(!b)return '';var L=b.split('\n');if(L.every(function(l){return /^\s*[-•]\s+/.test(l)}))return '<ul>'+L.map(function(l){return '<li>'+inl(l.replace(/^\s*[-•]\s+/,''))+'</li>'}).join('')+'</ul>';if(/^##\s+/.test(b))return '<h3>'+inl(b.replace(/^##\s+/,''))+'</h3>';return '<p>'+L.map(inl).join('<br>')+'</p>'}).join('')}
@@ -1616,7 +1617,7 @@ function exh(h){var d=new DOMParser().parseFromString(h||'','text/html'),P=[].sl
 function ex(t){var bl=String(t||'').replace(/\r/g,'').split(/\n\s*\n/),pp=bl.filter(function(b){b=b.trim();return b&&!/^##\s/.test(b)&&!b.split('\n').every(function(l){return /^\s*[-•]\s+/.test(l)})});var x=(pp.length?pp:bl).join(' ').replace(/\*\*/g,'').replace(/^##\s+/gm,'').replace(/^\s*[-•]\s+/gm,'').replace(/\s+/g,' ').trim();if(x.length>170){x=x.slice(0,170);x=x.slice(0,x.lastIndexOf(' ')>100?x.lastIndexOf(' '):170).replace(/[,.;:·\s]+$/,'')+'…'}return x}
 function tcls(t){return t==='Ανακοίνωση'?' t-an':t==='Άρθρο'?' t-ar':''}
 function th(p){return '<button type="button" class="th"><img src="'+ph(p,1)+'" data-full="'+ph(p)+'" alt="'+esc(p.c||p.alt||'')+'"'+(p.c?' data-cap="'+esc(p.c)+'"':'')+' loading="lazy" decoding="async"></button>'}
-function card(a){var p=(a.photos||[])[0],X=a.html!=null?exh(a.html):a.text;return '<article class="artcard live'+(a.pin?' pinned':'')+'" data-type="'+esc(a.type)+'"><div class="artimg">'+(p?'<img src="'+ph(p,1)+'" alt="" loading="lazy" decoding="async">':PIC)+'<span class="arttag">'+esc(a.type)+'</span>'+(a.pin?PIN:'')+(vids(a).length?'<span class="vbadge" role="img" aria-label="Με βίντεο" title="Με βίντεο">'+PLAY+'</span>':'')+'</div><div class="artbody"><p class="artdate">'+CAL+esc(fmt(a.date))+'</p><h3><a class="artlnk" href="#arthro-'+a.id+'" data-go>'+esc(a.title)+'</a></h3><p class="arttext">'+esc(ex(X))+'</p></div></article>'}
+function card(a){var p=(a.photos||[])[0],X=a.html!=null?exh(a.html):a.text;return '<article class="artcard live'+(a.pin?' pinned':'')+'" data-type="'+esc(a.type)+'"><div class="artimg">'+(p?'<img src="'+ph(p,1)+'" alt="" loading="lazy" decoding="async">':PIC)+'<span class="arttag">'+esc(a.type)+'</span>'+(a.pin?PIN:'')+(vids(a).length?'<span class="vbadge" role="img" aria-label="Με βίντεο" title="Με βίντεο">'+PLAY+'</span>':'')+'</div><div class="artbody"><p class="artdate">'+CAL+esc(fmt(a.date))+'</p><h3><a class="artlnk" href="#arthro-'+esc(a.id)+'" data-go>'+esc(a.title)+'</a></h3><p class="arttext">'+esc(ex(X))+'</p></div></article>'}
 function news(){
  if(!A.length)return; /* χωρίς άρθρα μένουν οι ενδεικτικές κάρτες */
  var list=A.filter(function(a){return filt==='Όλα'||a.type===filt});
@@ -1638,7 +1639,7 @@ function news(){
 function shareURL(id){return location.href.split('#')[0].replace(/[^\/]*$/,'')+'nea/'+encodeURIComponent(id)+'.html'}
 function shareBox(a){var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
  u=shareURL(a.id),t=a.title||document.title,ut=encodeURIComponent(t+' '+u);
- if(navigator.share)return '<div class="pshare"><button type="button" class="rbtn ghostd" data-share="'+a.id+'">'+SV+'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Κοινοποίηση</button><span class="pshare-m" role="status" aria-live="polite"></span></div>';
+ if(navigator.share)return '<div class="pshare"><button type="button" class="rbtn ghostd" data-share="'+esc(a.id)+'">'+SV+'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Κοινοποίηση</button><span class="pshare-m" role="status" aria-live="polite"></span></div>';
  function o(href,ic,lab,ext){return '<a class="shbtn" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+SV+ic+'</svg>'+lab+'</a>'}
  return '<div class="pshare"><span class="pshare-l">Κοινοποιήστε το:</span><div class="shopts">'
   +o('viber://forward?text='+ut,'<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>','Viber')
