@@ -351,6 +351,8 @@ footer.site-f::before{content:"";position:absolute;left:0;right:0;top:-29px;heig
 .rdot.on i{animation:rfill 6s linear forwards}
 .reel.paused .rdot.on i{animation-play-state:paused}
 .reel.still .rdot.on i{animation:none;width:100%}
+/* Η τρέχουσα φωτογραφία: η γραμμή της λίγο πιο φωτεινή (ίδιο πάχος) */
+.rdot.on::before{background:rgba(255,255,255,.72)}
 @keyframes rfill{from{width:0}to{width:100%}}
 .rbtns{display:flex;gap:10px;margin-left:auto}
 .rb{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(6,28,34,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -1172,7 +1174,7 @@ details.q .a p,details.q .a li{max-width:80ch}
 <section class="namesec" id="a-thavor"><div class="name3"><div class="nametxt"><h2>Γιατί Κατασκήνωση «ΘΑΒΩΡ»;</h2><p>Η ονομασία «Θαβώρ» αντλεί την έμπνευσή της από το ευλογημένο Όρος της Μεταμορφώσεως του Σωτήρος, συμβολίζοντας το πνευματικό φως, την εσωτερική αλλαγή και την ανάταση της ψυχής.</p><p>Στην κατασκήνωση της Ιεράς Μητροπόλεως Αργολίδος, στο Όρος Φαρμακά, το «Θαβώρ» γίνεται ένας ζωντανός χώρος συνάντησης της νεολαίας με την πίστη, τη φύση και την αυθεντική συντροφικότητα.</p><p>Όπως στο ιστορικό βουνό οι Μαθητές βίωσαν την αποκάλυψη της Αλήθειας, έτσι και οι μικροί μας κατασκηνωτές καλούνται να ανακαλύψουν τα ταλέντα τους, να θωρακίσουν το ήθος τους και να μεταμορφώσουν την καθημερινότητά τους μέσα από τη χαρά, το παιχνίδι και την ομαδική ζωή.</p></div><div class="sidewrap"><div class="sidecar" id="sidecar" role="group" aria-label="Φωτογραφίες της Κατασκήνωσης" tabindex="0"><div class="side s1" role="img" aria-label="Τα γήπεδα της Κατασκήνωσης"></div><div class="side s2" role="img" aria-label="Ηλιοβασίλεμα στο Όρος Φαρμακάς"></div><div class="side s3" role="img" aria-label="Η Κατασκήνωση από ψηλά"></div><div class="side s4" role="img" aria-label="Παιχνίδι στα γήπεδα"></div></div><button type="button" class="rarrow l" data-car="sidecar" data-dir="-1" aria-label="Προηγούμενη φωτογραφία">‹</button><button type="button" class="rarrow r" data-car="sidecar" data-dir="1" aria-label="Επόμενη φωτογραφία">›</button></div></div></section>
 <section id="a-nea" class="hnsec"><div class="wrap"><h2>Τα Νέα μας</h2><p class="slead">Ανακοινώσεις, ειδήσεις και άρθρα της Κατασκήνωσης</p><div class="artgrid hnews"></div><p class="hnall"><a class="rbtn ghostd" href="#nea" data-go>Όλα τα νέα →</a></p></div></section>
 </div>
-<div class="view" id="v-epikoinonia"><div class="hero2"><div class="hbg" aria-hidden="true"></div><div class="hin"><h1>Επικοινωνία</h1><p class="hsub">Είμαστε εδώ για κάθε απορία σας</p></div></div><div class="page-h"><div class="wrap"><h1>Επικοινωνία</h1></div></div><section><div class="wrap"><div class="regcontacts"><div class="rccard"><h3><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.1A5 5 0 0 1 21 19"/></svg></span>Υπεύθυνες κοριτσιών</h3><ul><li><a class="rcp" href="tel:+306946696608" aria-label="Κλήση: Χριστίνα Ματθαίου, 694 669 6608"><span class="rcn">Χριστίνα Ματθαίου</span><span class="rcnum">694 669 6608</span></a></li><li><a class="rcp" href="tel:+306976893543" aria-label="Κλήση: Δήμητρα Κρουστάλη, 697 689 3543"><span class="rcn">Δήμητρα Κρουστάλη</span><span class="rcnum">697 689 3543</span></a></li></ul></div><div class="rccard"><h3><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.1A5 5 0 0 1 21 19"/></svg></span>Υπεύθυνοι αγοριών</h3><ul><li><a class="rcp" href="tel:+306949415485" aria-label="Κλήση: π. Αντώνιος Φιλιππής, 694 941 5485"><span class="rcn">π. Αντώνιος Φιλιππής</span><span class="rcnum">694 941 5485</span></a></li><li><a class="rcp" href="tel:+306951913725" aria-label="Κλήση: Ορέστης Παπακωνσταντίνου, 695 191 3725"><span class="rcn">Ορέστης Παπακωνσταντίνου</span><span class="rcnum">695 191 3725</span></a></li></ul></div></div><div class="contact">
+<div class="view" id="v-epikoinonia"><div class="hero2"><div class="hbg" aria-hidden="true"></div><div class="hin"><h1>Επικοινωνία</h1><p class="hsub">Είμαστε εδώ για κάθε απορία σας</p></div></div><div class="page-h"><div class="wrap"><h1>Επικοινωνία</h1></div></div><section><div class="wrap"><div class="contact">
 <div class="cmap"><h3>Η τοποθεσία στον χάρτη</h3><p class="csub">Όρος Φαρμακάς · πρόσβαση μέσω Γυμνού Αργολίδος</p><div class="mapbox" data-map="https://www.google.com/maps?q=37.772687,22.522268&amp;z=15&amp;output=embed"><div class="mapgate"><span class="mg-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><b>Όρος Φαρμακάς · 1.050 μ.</b><button type="button" class="btn mg-btn">Εμφάνιση χάρτη</button><small>Ο χάρτης φορτώνεται από τους Χάρτες Google μόνο αν πατήσετε το κουμπί.</small></div></div><p class="mapbtn" style="text-align:center;margin:18px 0 0;max-width:none"><a class="btn" href="https://maps.app.goo.gl/PXmfQs3LCPNyDZnA8" target="_blank" rel="noopener">Άνοιγμα στους Χάρτες Google</a></p></div>
 <div class="cform"><div class="chead"><h3>Στείλτε μας μήνυμα</h3></div>
 <form id="cf" novalidate>
@@ -1415,6 +1417,7 @@ slides.forEach(function(sl,i){
  sl.setAttribute('aria-roledescription','slide');sl.setAttribute('aria-label',(i+1)+' από '+n);
  var fc=sl.querySelector('figcaption'),c=document.createElement('div');c.className='cap';if(fc)c.innerHTML=fc.innerHTML;caps.appendChild(c);cs.push(c);
  var d=document.createElement('button');d.type='button';d.className='rdot';d.setAttribute('aria-label','Φωτογραφία '+(i+1)+' από '+n);d.innerHTML='<i></i>';
+ var ttl=fc&&fc.querySelector('.ct');if(ttl)d.title=ttl.textContent;
  d.addEventListener('click',function(){go(i)});
  d.querySelector('i').addEventListener('animationend',function(){if(i===cur)go(cur+1)});
  box.appendChild(d);dots.push(d);
@@ -1428,12 +1431,11 @@ function go(i){
  void box.offsetWidth;if(dots[cur])dots[cur].classList.add('on');
 }
 function sync(){
- R.classList.toggle('paused',stopped||hover||focus||away);R.classList.toggle('still',stopped);
+ R.classList.toggle('paused',stopped||focus||away);R.classList.toggle('still',stopped);
  caps.setAttribute('aria-live',stopped?'polite':'off');
 }
 R.addEventListener('click',function(e){var b=e.target.closest('[data-rv]');if(b)go(cur+Number(b.getAttribute('data-rv')))});
-R.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hover=true;sync()}});
-R.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hover=false;sync()}});
+/* Το ποντίκι πάνω στη φωτογραφία ΔΕΝ σταματά την εναλλαγή */
 R.addEventListener('focusin',function(e){var t=e.target;try{focus=t.matches(':focus-visible')}catch(x){focus=false}sync()});
 R.addEventListener('focusout',function(){focus=false;sync()});
 R.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
