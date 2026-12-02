@@ -313,7 +313,9 @@ form .f.last{margin-bottom:0}
 .prow .pd label{display:grid;gap:3px;font-size:.8rem;font-weight:700;color:var(--muted)}
 .prow .pd input{padding:8px 10px}
 .prow .chk{white-space:nowrap}
-.prow .chk input{width:18px;height:18px;accent-color:#a3261c}
+.prow .chk input{width:18px;height:18px;accent-color:#b3261e}
+.prow:has([data-pf]:checked){background:#fdf1f0;border-color:#efc3bf}
+.prow:has([data-pf]:checked) .chk{color:#b3261e;font-weight:800}
 .prow .perr{grid-column:1/-1;margin:0;font-size:.84rem}
 .prow .perr:empty{display:none}
 @media (max-width:720px){.prow{grid-template-columns:1fr}.prow .chk{justify-self:start}}
@@ -403,9 +405,9 @@ form .f.last{margin-bottom:0}
 
  <div id="tab-ann" class="setf" hidden>
   <div class="row"><h2>Ανακοίνωση</h2></div>
-  <p class="hint tabi">Μια λεπτή κίτρινη λωρίδα πάνω από το μενού, σε όλες τις σελίδες του site. Για κάτι σημαντικό και σύντομο, π.χ. «Άνοιξαν οι εγγραφές» ή «Αλλαγή ώρας αναχώρησης».</p>
-  <section class="sec"><div class="sech"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></span><div><h3>Λωρίδα ανακοίνωσης</h3><p>Ο επισκέπτης μπορεί να την κλείσει με το ✕</p></div><button type="button" class="info" aria-label="Πώς λειτουργεί η ανακοίνωση" aria-controls="tip-ann" aria-expanded="false">i</button></div>
-   <div class="tip" id="tip-ann" hidden><p>Όταν κάποιος κλείσει τη λωρίδα με το ✕, δεν την ξαναβλέπει. Αν αλλάξετε το κείμενο, εμφανίζεται ξανά σε όλους.</p><p>Για να σταματήσει να φαίνεται, βγάλτε το τικ «Εμφάνιση» ή βάλτε ημερομηνία στο «Να σβήσει μόνη της».</p><button type="button" class="tx" aria-label="Κλείσιμο">✕</button></div>
+  <p class="hint tabi">Μια λεπτή κίτρινη λωρίδα πάνω από το μενού, σε όλες τις σελίδες του site, που ο επισκέπτης δεν μπορεί να κλείσει. Για κάτι πολύ σημαντικό και σύντομο, π.χ. «Άνοιξαν οι εγγραφές» ή «Αλλαγή ώρας αναχώρησης».</p>
+  <section class="sec"><div class="sech"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></span><div><h3>Λωρίδα ανακοίνωσης</h3><p>Φαίνεται σε όλους, σε κάθε σελίδα, μέχρι να τη σβήσετε</p></div><button type="button" class="info" aria-label="Πώς λειτουργεί η ανακοίνωση" aria-controls="tip-ann" aria-expanded="false">i</button></div>
+   <div class="tip" id="tip-ann" hidden><p>Η λωρίδα φαίνεται πάντα σε όλους τους επισκέπτες και δεν κλείνει. Γι' αυτό κρατήστε τη για κάτι πραγματικά σημαντικό.</p><p>Για να σταματήσει να φαίνεται, βγάλτε το τικ «Εμφάνιση» ή βάλτε ημερομηνία στο «Να σβήσει μόνη της».</p><button type="button" class="tx" aria-label="Κλείσιμο">✕</button></div>
    <div class="f"><label class="pinopt"><input type="checkbox" id="aOn"><span><b>Εμφάνιση στο site</b><small>Χωρίς τικ, η ανακοίνωση μένει αποθηκευμένη εδώ αλλά δεν φαίνεται.</small></span></label></div>
    <div class="f"><label class="l" for="aT">Κείμενο</label><textarea id="aT" class="sm" maxlength="240" rows="2" placeholder="π.χ. Άνοιξαν οι εγγραφές για το καλοκαίρι 2027!"></textarea><small class="cnt" id="aCnt"></small></div>
    <div class="two"><div class="f"><label class="l" for="aH">Σύνδεσμος <small class="opt">(προαιρετικό)</small></label><select id="aH"></select><input type="url" id="aU" inputmode="url" placeholder="https://…" spellcheck="false" hidden aria-label="Διεύθυνση συνδέσμου"><p class="err sm" id="aUe"></p></div>
