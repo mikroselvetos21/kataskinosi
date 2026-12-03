@@ -537,6 +537,25 @@ textarea.txin{min-height:0}
 .chip:empty{display:none}
 .chip.warn{background:#fff1ef;color:#a3261c}.chip.ok{background:#e5f3ea;color:#1f5e3b}.chip.on{background:#fff3c4;color:#6b4f00}
 .tile .chip{display:none!important}
+/* λεπτή μπάρα δημοσίευσης */
+.savebar{flex-wrap:nowrap;gap:10px;padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+.savebar #chg{flex:1 1 auto;min-width:0;flex-basis:auto;font-size:.88rem;font-weight:500;line-height:1.3;opacity:.85}
+.savebar #chg b{font-weight:800}
+.savebar.hot #chg{opacity:1}
+.savebar .btn{min-height:36px;padding:6px 16px;font-size:.9rem;white-space:nowrap;flex:none}
+.savebar .undoall,.savebar .undoall+.btn{margin-left:0}
+.savebar .undoall,.savebar #save{gap:0}
+.savebar .chm{display:none}
+.savebar .btn .chx{white-space:pre}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (max-width:700px){
+ .savebar{gap:8px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .savebar #chg{flex-basis:auto;font-size:.8rem}
+ .savebar .chx{display:none}
+ .savebar .chm{display:inline}
+ .savebar .btn{min-height:36px;padding:6px 12px;font-size:.85rem}
+}
+
 /* δύο στήλες: ίδιο ύψος πεδίων */
 .two>.f{margin-bottom:0!important;align-content:start}
 .two{margin:0 0 18px}
@@ -936,7 +955,7 @@ details.imgg .imgl{margin-top:8px}
  <div class="adhead"><div><b id="keysT">Κλειδιά πρόσβασης</b><small>Πότε λήγει το κλειδί κάθε εθελοντή</small></div><button type="button" class="adx" id="keysX" aria-label="Κλείσιμο">✕</button></div>
  <div class="adbody" id="keysB"></div></div></div>
 <div id="undo" class="undo" hidden role="status"><span></span><button type="button">Αναίρεση</button></div>
-<div class="savebar" id="savebar" hidden><span id="chg">Δεν υπάρχουν αλλαγές</span><button type="button" class="btn sm undoall" id="undoAll" hidden>Αναίρεση όλων</button><button type="button" class="btn sun" id="save" disabled>Αποθήκευση του site (ZIP)</button></div>
+<div class="savebar" id="savebar" hidden><span id="chg">Δεν υπάρχουν αλλαγές</span><button type="button" class="btn sm undoall" id="undoAll" hidden aria-label="Αναίρεση όλων">Αναίρεση<span class="chx"> όλων</span></button><button type="button" class="btn sun" id="save" disabled>Αποθήκευση του site (ZIP)</button></div>
 
 <script>
 (function(){
@@ -971,7 +990,7 @@ function useIndex(t){
  var i=t.indexOf(TAG_OPEN);if(i<0){$('#openerr').textContent='Αυτό το index.html είναι παλαιότερη έκδοση και δεν συνεργάζεται με το εργαλείο. Ανεβάστε πρώτα το πιο πρόσφατο index.html.';return false}
  var j=t.indexOf('<\/script>',i);try{C=JSON.parse(t.slice(i+TAG_OPEN.length,j))}catch(e){$('#openerr').textContent='Το περιεχόμενο του index.html δεν διαβάστηκε σωστά.';return false}
  C.articles=C.articles||[];C.albums=C.albums||{};C0=clone(C);indexText=t;tplNew=false;return true}
-function start(m){MODE=m;$('#open').hidden=true;$('#app').hidden=false;$('#savebar').hidden=false;$('#save').textContent=SAVE_LBL[m];$('#logout').hidden=m!=='gh';renderAll();showHome();try{kInit()}catch(e){}}
+function start(m){MODE=m;$('#open').hidden=true;$('#app').hidden=false;$('#savebar').hidden=false;$('#save').innerHTML=m==='gh'?'Δημοσίευση<span class="chx"> στο site</span>':'Αποθήκευση<span class="chx"> του site (ZIP)</span>';$('#save').setAttribute('aria-label',SAVE_LBL[m]);$('#logout').hidden=m!=='gh';renderAll();showHome();try{kInit()}catch(e){}}
 
 /* ---------- GitHub ---------- */
 function b64(u8){var s='',C2=0x8000;for(var i=0;i<u8.length;i+=C2)s+=String.fromCharCode.apply(null,u8.subarray(i,i+C2));return btoa(s)}
@@ -1012,7 +1031,7 @@ function sorted(){return C.articles.slice().sort(function(a,b){return (b.pin?1:0
 function renderAll(){albSync();renderArts();renderAlbs();if($('#albMgr'))drawAlbMgr();if(!$('#tab-reg').hidden)drawReg();if(!$('#tab-staff').hidden)drawStaff();if(!$('#tab-txt').hidden)txOpenTab();if(!$('#tab-ann').hidden)drawAnn();stats()}
 function stats(){if(dirty&&!busy&&C&&C0&&!realDirty())dirty=0;var ua=$('#undoAll');if(ua)ua.hidden=!(dirty&&!draft&&!busy);if(MODE){$('#savebar').hidden=!!draft;$('#tplbox').hidden=!!draft}var n=C.articles.length,ph=0;C.articles.forEach(function(a){ph+=(a.photos||[]).length});Object.keys(C.albums).forEach(function(k){ph+=(C.albums[k]||[]).length});
  var nd=C.articles.filter(function(a){return a.dr}).length;$('#stats').textContent=n+(n===1?' ανάρτηση':' αναρτήσεις')+(nd?' ('+nd+(nd===1?' πρόχειρο)':' πρόχειρα)'):'')+' · '+ph+(ph===1?' φωτογραφία':' φωτογραφίες');
- $('#chg').textContent=busy?'Επεξεργασία φωτογραφιών… περιμένετε':draft&&dirty?'Αποθηκεύστε ή ακυρώστε πρώτα την ανάρτηση που γράφετε':dirty?(MODE==='gh'?'Αλλαγές που δεν έχουν δημοσιευτεί: ':'Αλλαγές που δεν έχουν αποθηκευτεί: ')+dirty:'Δεν υπάρχουν αλλαγές';$('#save').disabled=!dirty||busy>0||!!draft;
+ $('#chg').innerHTML=busy?'<span class="chx">Επεξεργασία φωτογραφιών… περιμένετε</span><span class="chm">Περιμένετε…</span>':draft&&dirty?'<span class="chx">Αποθηκεύστε ή ακυρώστε πρώτα την ανάρτηση</span><span class="chm">Αποθηκεύστε πρώτα την ανάρτηση</span>':dirty?'<b>'+(+dirty)+'</b>'+(dirty===1?' αλλαγή':' αλλαγές')+'<span class="chx">'+(MODE==='gh'?' για δημοσίευση':' για αποθήκευση')+'</span>':'Δεν υπάρχουν αλλαγές';$('#savebar').classList.toggle('hot',!!dirty&&!busy&&!draft);$('#save').disabled=!dirty||busy>0||!!draft;
  var sb=$('#edit button[type=submit]');if(sb){sb.disabled=busy>0;sb.textContent=busy>0?'Περιμένετε…':'Αποθήκευση'}homeUpd();mUpd()}
 /* Αναζήτηση χωρίς τόνους και κεφαλαία (π.χ. «εγγραφες» βρίσκει «Εγγραφές») */
 function nz(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s.replace(/ς/g,'σ')}
