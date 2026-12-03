@@ -600,6 +600,27 @@ details.imgg .imgl{margin-top:8px}
 .sdesc textarea{width:100%;margin-top:6px}
 .sord{display:inline-flex;gap:6px;flex-wrap:wrap}
 #sList>button[data-sa="add"]{margin-top:10px}
+
+.keysb{position:relative}
+.keysb .kdot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#d93025;border:2px solid #fff}
+.keysb .kdot[hidden]{display:none}
+.savebar .undoall{margin-left:auto;background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.savebar .undoall[hidden]{display:none}
+.savebar .undoall+.btn{margin-left:10px}
+.kme{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfdfd}
+.kme .fl input{max-width:360px}
+.kme .btn{margin-top:10px}
+.kok{margin-left:10px;color:#1f8a55;font-weight:700}
+.klist{display:grid;gap:8px}
+.krow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-left-width:5px;border-radius:12px;background:#fff}
+.krow b{display:block}
+.krow span{font-size:.88rem;color:var(--muted)}
+.krow.ok{border-left-color:#2e9e62}.krow.soon{border-left-color:#e0a800}.krow.warn{border-left-color:#e8710a}.krow.bad{border-left-color:#d93025}
+.krow.warn span,.krow.bad span{color:#b3261e;font-weight:700}
+.kme1{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#eef4f5;font-size:.75rem;color:var(--sea)}
+.khow{margin:14px 0 0}.khow summary{cursor:pointer;font-weight:700;color:var(--sea)}.khow ol{margin:8px 0 0;padding-left:1.2em;line-height:1.55}
+#keyWarn{margin:0 0 12px}
+@media (max-width:700px){.savebar #chg{flex-basis:100%}.savebar .undoall{margin-left:0}.savebar .undoall+.btn{margin-left:auto}}
 .note{background:#fff6d6;border:1px solid #f1d98a;border-radius:12px;padding:10px 14px;margin:0 0 12px}.note[hidden]{display:none}
 .imgl{display:grid;gap:12px}
 .imgc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
@@ -667,7 +688,7 @@ details.imgg .imgl{margin-top:8px}
 </style>
 </head>
 <body>
-<header class="top"><div><b>Διαχείριση περιεχομένου</b><span>Κατασκήνωση «ΘΑΒΩΡ»</span></div><div class="who"><span id="stats"></span><button type="button" class="btn sm" id="logout" hidden>Αποσύνδεση</button></div></header>
+<header class="top"><div><b>Διαχείριση περιεχομένου</b><span>Κατασκήνωση «ΘΑΒΩΡ»</span></div><div class="who"><span id="stats"></span><button type="button" class="btn sm keysb" id="keysBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Κλειδιά<i class="kdot" hidden></i></button><button type="button" class="btn sm" id="logout" hidden>Αποσύνδεση</button></div></header>
 <main>
 <div id="inst" class="inst" hidden><div class="it"><img src="diaxeirisi-192.png" alt=""><div><b>Βάλτε τη Διαχείριση στο κινητό σας</b><span id="instTxt">Θα ανοίγει από την οθόνη σας σαν εφαρμογή, σε πλήρη οθόνη.</span></div></div><div class="ib"><button type="button" class="btn sm primary" id="instGo" hidden>Εγκατάσταση</button><button type="button" class="btn sm" id="instX" aria-label="Να μην εμφανιστεί ξανά">Όχι, ευχαριστώ</button></div></div>
 
@@ -697,6 +718,7 @@ details.imgg .imgl{margin-top:8px}
   <h2 class="hh">Τι θέλετε να κάνετε;</h2>
   <div class="srch hsrch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hq" placeholder="Αναζήτηση, π.χ. όροι, τηλέφωνο, ημερομηνίες, τίτλος άρθρου" aria-label="Αναζήτηση σε όλη τη Διαχείριση" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
   <div id="hres" class="hres" hidden aria-live="polite"></div>
+  <p class="note" id="keyWarn" hidden></p>
   <p class="hint hlead">Γράψτε τι ψάχνετε ή διαλέξτε μία εργασία. Μέσα σε κάθε ενότητα όλα είναι κλειστά· ανοίγετε μόνο ό,τι θέλετε να αλλάξετε.</p>
   <div class="tiles"><button type="button" class="tile" data-home="arts"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span><span class="tt"><b>Άρθρα</b><span class="td">Νέα είδηση, ανακοίνωση ή άρθρο· ή αλλαγή σε παλιά ανάρτηση</span><span class="chip" id="hs-arts"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="albs"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span><span class="tt"><b>Άλμπουμ</b><span class="td">Φωτογραφίες στα άλμπουμ, λεζάντες, νέο άλμπουμ</span><span class="chip" id="hs-albs"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile g" data-home="reg"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="tt"><b>Εγγραφές</b><span class="td">Αιτήσεις, ημερομηνίες περιόδων, υπεύθυνοι, έντυπο ιατρού, όροι</span><span class="chip" id="hs-reg"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="staff"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.1A5 5 0 0 1 21 19"/></svg></span><span class="tt"><b>Στελέχη</b><span class="td">Αρχηγείο (άτομα, ρόλοι, ονόματα, φωτογραφίες), πού πηγαίνουν τα μηνύματα της φόρμας</span><span class="chip" id="hs-staff"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="txt"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tt"><b>Κείμενα</b><span class="td">Κάθε κείμενο του site, μενού και φράσεις, νέες παράγραφοι και ενότητες, GDPR</span><span class="chip" id="hs-txt"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="img"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg></span><span class="tt"><b>Βασικές φωτογραφίες</b><span class="td">Οι φωτογραφίες κάθε σελίδας: αρχική, Κατασκήνωση, Στελέχη, φόντο, Εγγραφές</span><span class="chip" id="hs-img"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile y" data-home="ann"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><span class="tt"><b>Ανακοίνωση</b><span class="td">Κίτρινη λωρίδα πάνω σε όλες τις σελίδες, για κάτι σημαντικό</span><span class="chip" id="hs-ann"></span></span><span class="tarr" aria-hidden="true">›</span></button></div>
   <div class="how" aria-label="Πώς λειτουργεί"><div><span class="hn">1</span><b>Κάνετε τις αλλαγές</b><span>Σε όποια ενότητα χρειάζεται. Μπορείτε σε πολλές μαζί.</span></div><div><span class="hn">2</span><b>«Δημοσίευση στο site»</b><span>Το κίτρινο κουμπί κάτω δεξιά. Ως τότε τίποτα δεν αλλάζει στο site.</span></div><div><span class="hn">3</span><b>Σε 1–2 λεπτά</b><span>Οι αλλαγές φαίνονται στο site, για όλους.</span></div></div>
@@ -828,8 +850,11 @@ details.imgg .imgl{margin-top:8px}
   <div class="txacts"><button type="button" class="btn primary" id="txdOk">Εφαρμογή</button><button type="button" class="btn" id="txdNo">Ακύρωση</button><button type="button" class="btn sm txrst" id="txdR" hidden>Επαναφορά στο αρχικό</button></div>
   <p class="hint txnote">Η αλλαγή φαίνεται αμέσως εδώ· στο site περνά με «Δημοσίευση στο site».</p>
  </div></div></div>
+<div id="keysD" class="albd" hidden role="dialog" aria-modal="true" aria-labelledby="keysT"><div class="adbox txbox">
+ <div class="adhead"><div><b id="keysT">Κλειδιά πρόσβασης</b><small>Πότε λήγει το κλειδί κάθε εθελοντή</small></div><button type="button" class="adx" id="keysX" aria-label="Κλείσιμο">✕</button></div>
+ <div class="adbody" id="keysB"></div></div></div>
 <div id="undo" class="undo" hidden role="status"><span></span><button type="button">Αναίρεση</button></div>
-<div class="savebar" id="savebar" hidden><span id="chg">Δεν υπάρχουν αλλαγές</span><button type="button" class="btn sun" id="save" disabled>Αποθήκευση του site (ZIP)</button></div>
+<div class="savebar" id="savebar" hidden><span id="chg">Δεν υπάρχουν αλλαγές</span><button type="button" class="btn sm undoall" id="undoAll" hidden>Αναίρεση όλων</button><button type="button" class="btn sun" id="save" disabled>Αποθήκευση του site (ZIP)</button></div>
 
 <script>
 (function(){
@@ -837,7 +862,7 @@ details.imgg .imgl{margin-top:8px}
 var ALB0={'pm-1':'Προπαρασκευαστικές συναντήσεις στελεχών','pm-2':'Κατασκηνωτικές περίοδοι','pm-3':'Αθλήματα','pm-4':'Ψυχαγωγία και παιχνίδια','pm-5':'Μυστηριακή ζωή','pm-6':'Η Κατασκήνωση'},ALB=Object.assign({},ALB0);
 var TAG_OPEN='<script type="application/json" id="site-content">';
 var $=function(s,r){return (r||document).querySelector(s)};
-var MODE='',GH=null,files={},root='',indexText='',C=null,C0=null,tplNew=false,newImg={},newPdf={},urls={},dirty=0,editing=null,draft=null,dDirty=false,busy=0;
+var indexText0='',MODE='',GH=null,files={},root='',indexText='',C=null,C0=null,tplNew=false,newImg={},newPdf={},urls={},dirty=0,editing=null,draft=null,dDirty=false,busy=0;
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var SAVE_LBL={gh:'Δημοσίευση στο site',local:'Αποθήκευση του site (ZIP)'};
 
@@ -864,7 +889,7 @@ function useIndex(t){
  var i=t.indexOf(TAG_OPEN);if(i<0){$('#openerr').textContent='Αυτό το index.html είναι παλαιότερη έκδοση και δεν συνεργάζεται με το εργαλείο. Ανεβάστε πρώτα το πιο πρόσφατο index.html.';return false}
  var j=t.indexOf('<\/script>',i);try{C=JSON.parse(t.slice(i+TAG_OPEN.length,j))}catch(e){$('#openerr').textContent='Το περιεχόμενο του index.html δεν διαβάστηκε σωστά.';return false}
  C.articles=C.articles||[];C.albums=C.albums||{};C0=clone(C);indexText=t;tplNew=false;return true}
-function start(m){MODE=m;$('#open').hidden=true;$('#app').hidden=false;$('#savebar').hidden=false;$('#save').textContent=SAVE_LBL[m];$('#logout').hidden=m!=='gh';renderAll();showHome()}
+function start(m){MODE=m;$('#open').hidden=true;$('#app').hidden=false;$('#savebar').hidden=false;$('#save').textContent=SAVE_LBL[m];$('#logout').hidden=m!=='gh';renderAll();showHome();try{kInit()}catch(e){}}
 
 /* ---------- GitHub ---------- */
 function b64(u8){var s='',C2=0x8000;for(var i=0;i<u8.length;i+=C2)s+=String.fromCharCode.apply(null,u8.subarray(i,i+C2));return btoa(s)}
@@ -903,7 +928,7 @@ function proc(file,alt,mx){
 /* ---------- Λίστες ---------- */
 function sorted(){return C.articles.slice().sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||(a.date<b.date?1:a.date>b.date?-1:b.id-a.id)})}
 function renderAll(){albSync();renderArts();renderAlbs();if($('#albMgr'))drawAlbMgr();if(!$('#tab-reg').hidden)drawReg();if(!$('#tab-staff').hidden)drawStaff();if(!$('#tab-txt').hidden)txOpenTab();if(!$('#tab-ann').hidden)drawAnn();stats()}
-function stats(){if(MODE){$('#savebar').hidden=!!draft;$('#tplbox').hidden=!!draft}var n=C.articles.length,ph=0;C.articles.forEach(function(a){ph+=(a.photos||[]).length});Object.keys(C.albums).forEach(function(k){ph+=(C.albums[k]||[]).length});
+function stats(){if(dirty&&!busy&&C&&C0&&!realDirty())dirty=0;var ua=$('#undoAll');if(ua)ua.hidden=!(dirty&&!draft&&!busy);if(MODE){$('#savebar').hidden=!!draft;$('#tplbox').hidden=!!draft}var n=C.articles.length,ph=0;C.articles.forEach(function(a){ph+=(a.photos||[]).length});Object.keys(C.albums).forEach(function(k){ph+=(C.albums[k]||[]).length});
  var nd=C.articles.filter(function(a){return a.dr}).length;$('#stats').textContent=n+(n===1?' ανάρτηση':' αναρτήσεις')+(nd?' ('+nd+(nd===1?' πρόχειρο)':' πρόχειρα)'):'')+' · '+ph+(ph===1?' φωτογραφία':' φωτογραφίες');
  $('#chg').textContent=busy?'Επεξεργασία φωτογραφιών… περιμένετε':draft&&dirty?'Αποθηκεύστε ή ακυρώστε πρώτα την ανάρτηση που γράφετε':dirty?(MODE==='gh'?'Αλλαγές που δεν έχουν δημοσιευτεί: ':'Αλλαγές που δεν έχουν αποθηκευτεί: ')+dirty:'Δεν υπάρχουν αλλαγές';$('#save').disabled=!dirty||busy>0||!!draft;
  var sb=$('#edit button[type=submit]');if(sb){sb.disabled=busy>0;sb.textContent=busy>0?'Περιμένετε…':'Αποθήκευση'}homeUpd();mUpd()}
@@ -1006,7 +1031,7 @@ $('#tpl').addEventListener('change',function(){var f=this.files&&this.files[0];t
  var sus=/thavor_gh|api\.github\.com|github_pat_/i.test(t);
  if(sus){alert('Αυτό το αρχείο περιέχει κώδικα που προσπαθεί να διαβάσει το κλειδί πρόσβασης ή να μιλήσει απευθείας με το GitHub. Δεν φορτώθηκε.\n\nΜη χρησιμοποιήσετε αυτό το αρχείο και ενημερώστε τον υπεύθυνο του site.');return}
  if(nw.length&&!confirm('Προσοχή: το νέο σχέδιο συνδέεται με διευθύνσεις που δεν υπήρχαν πριν:\n\n'+nw.slice(0,12).join('\n')+'\n\nΣυνεχίστε μόνο αν το αρχείο σάς το έστειλε κάποιος που εμπιστεύεστε. Να φορτωθεί;'))return;
- indexText=t;tplNew=true;dirty++;stats();var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Το νέο σχέδιο φορτώθηκε.</b><p style="margin:6px 0 0">Οι αναρτήσεις σας διατηρούνται. Πατήστε «'+SAVE_LBL[MODE]+'» για να εφαρμοστεί.</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})})});
+ if(!tplNew)indexText0=indexText;indexText=t;tplNew=true;dirty++;stats();var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Το νέο σχέδιο φορτώθηκε.</b><p style="margin:6px 0 0">Οι αναρτήσεις σας διατηρούνται. Πατήστε «'+SAVE_LBL[MODE]+'» για να εφαρμοστεί.</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})})});
 
 /* ---------- Φόρμα ανάρτησης ---------- */
 function openEd(a){
@@ -1689,6 +1714,55 @@ $('#hres').addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!
  if(e.key==='ArrowDown'){if(L[i+1])L[i+1].focus()}else{if(i>0)L[i-1].focus();else $('#hq').focus()}});
 $('#hres').addEventListener('click',function(e){var m=e.target.closest('[data-hmore]');if(m){hMore[m.dataset.hmore]=1;hsRun();return}
  var b=e.target.closest('[data-hr]');if(!b)return;var it=HR[+b.dataset.hr];if(it){it.go()}});
+/* ===================== Αναίρεση όλων ===================== */
+function cNorm(o){if(Array.isArray(o))return o.map(cNorm);if(o&&typeof o==='object'){var r={};Object.keys(o).sort().forEach(function(k){var v=cNorm(o[k]);if(v==null||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))return;r[k]=v});return r}return o}
+function realDirty(){return !!tplNew||JSON.stringify(cNorm(C))!==JSON.stringify(cNorm(C0))}
+$('#undoAll').addEventListener('click',function(){if(draft||busy)return;
+ if(!confirm('Να ακυρωθούν όλες οι αλλαγές που δεν έχουν δημοσιευτεί;\n\nΤο site δεν αλλάζει· η Διαχείριση γυρίζει σε ό,τι είναι τώρα δημοσιευμένο.'))return;
+ C=clone(C0);if(tplNew){indexText=indexText0;tplNew=false}dirty=0;undoS=null;$('#undo').hidden=true;try{if(albDlg)albClose()}catch(e){}
+ renderAll();if(!$('#tab-img').hidden)drawImg();stats();homeUpd();
+ var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Όλες οι αλλαγές ακυρώθηκαν.</b><p style="margin:6px 0 0">Η Διαχείριση δείχνει ξανά ό,τι είναι δημοσιευμένο στο site.</p>'});
+/* ===================== Κλειδιά πρόσβασης =====================
+   Λίστα στο αρχείο diaxeirisi-kleidia.json του repository: {v:1,k:[{id,n,e,a}]}.
+   Δεν αποθηκεύεται ποτέ το κλειδί· μόνο ένα αναγνωριστικό (8 χαρακτήρες από το SHA-256 του), όνομα και ημερομηνία λήξης. */
+var KF='diaxeirisi-kleidia.json',KR={v:1,k:[]},KSHA=null,KID='',KEXP='',KLOAD=false;
+function kDays(e){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e||'');if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
+function kText(e){var n=kDays(e);if(n==null)return 'χωρίς ημερομηνία λήξης';return n<0?'έληξε στις '+dl1(e):n===0?'λήγει σήμερα':'λήγει '+dl1(e)+' · σε '+n+(n===1?' ημέρα':' ημέρες')}
+function kCls(e){var n=kDays(e);return n==null?'':n<0?'bad':n<=30?'warn':n<=60?'soon':'ok'}
+function kDec(b){try{var bin=atob(String(b||'').replace(/\s/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}catch(e){return ''}}
+function kClean(o){var L=o&&Array.isArray(o.k)?o.k:[];return {v:1,k:L.filter(function(x){return x&&/^[0-9a-f]{8}$/.test(x.id||'')}).slice(0,40).map(function(x){return {id:x.id,n:String(x.n||'').slice(0,60),e:/^\d{4}-\d{2}-\d{2}$/.test(x.e||'')?x.e:'',a:/^\d{4}-\d{2}-\d{2}$/.test(x.a||'')?x.a:''}})}}
+function kInit(){if(MODE!=='gh'||!GH)return;$('#keysBtn').hidden=false;
+ var enc=new TextEncoder().encode(GH.tok);(crypto.subtle?crypto.subtle.digest('SHA-256',enc).then(function(h){KID=[].map.call(new Uint8Array(h).slice(0,4),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}):Promise.resolve())
+ .then(function(){return fetch('https://api.github.com/repos/'+GH.repo,{headers:{'Authorization':'Bearer '+GH.tok,'Accept':'application/vnd.github+json'},cache:'no-store'}).then(function(r){var h=r.headers.get('github-authentication-token-expiration')||'';var m=/^(\d{4}-\d{2}-\d{2})/.exec(h);if(m)KEXP=m[1]}).catch(function(){})})
+ .then(function(){return api('contents/'+KF+'?ref='+GH.branch).then(function(r){KSHA=r.sha;try{KR=kClean(JSON.parse(kDec(r.content)))}catch(e){KR={v:1,k:[]}}},function(e){if(e.status!==404)throw e;KSHA=null;KR={v:1,k:[]}})})
+ .then(function(){KLOAD=true;var me=kMe();if(me&&KEXP&&me.e!==KEXP){me.e=KEXP;kSave(true)}kWarn()}).catch(function(){KLOAD=true;kWarn()})}
+function kMe(){return KR.k.filter(function(x){return x.id===KID})[0]||null}
+function kWarn(){var bad=KR.k.filter(function(x){var n=kDays(x.e);return n!=null&&n<=30}),me=kMe(),ne=KEXP&&!me?kDays(KEXP):null;
+ var L=bad.map(function(x){return '«'+esc(x.n||'χωρίς όνομα')+'» '+esc(kText(x.e))+(x.id===KID?' (αυτό που χρησιμοποιείτε τώρα)':'')});if(ne!=null&&ne<=30)L.unshift('Το κλειδί που χρησιμοποιείτε τώρα '+esc(kText(KEXP)));
+ var w=$('#keyWarn');if(L.length){w.innerHTML='<b>Κλειδιά πρόσβασης:</b> '+L.join(' · ')+'. Φτιάξτε νέο κλειδί πριν λήξει, από το κουμπί «Κλειδιά» επάνω δεξιά.';w.hidden=false}else w.hidden=true;
+ $('#keysBtn .kdot').hidden=!L.length}
+function kSave(quiet){var body={message:'Κλειδιά πρόσβασης: ενημέρωση λίστας (χωρίς τα ίδια τα κλειδιά)',content:b64(new TextEncoder().encode(JSON.stringify(KR,null,1)+'\n')),branch:GH.branch};if(KSHA)body.sha=KSHA;
+ return api('contents/'+KF,{method:'PUT',body:body}).then(function(r){KSHA=r.content&&r.content.sha;var pr=r.commit&&r.commit.parents&&r.commit.parents[0]&&r.commit.parents[0].sha;if(r.commit&&r.commit.sha&&pr&&pr===GH.head)GH.head=r.commit.sha;kWarn();if(!quiet)kDraw('Αποθηκεύτηκε.')},function(e){kWarn();if(!quiet)kDraw('',e.status===409||e.status===422?'Κάποιος άλλος άλλαξε τη λίστα στο μεταξύ. Κλείστε και ανοίξτε ξανά το παράθυρο.':ghErr(e))})}
+function kDraw(ok,err){var me=kMe(),B=$('#keysB'),L=KR.k.slice().sort(function(a,b){return (a.e||'9')<(b.e||'9')?-1:1});
+ var h='<p class="hint" style="margin-top:0">Κάθε εθελοντής συνδέεται με το δικό του κλειδί. Εδώ φαίνεται πότε λήγει το καθένα, για να φτιάχνετε νέο εγκαίρως. <b>Τα ίδια τα κλειδιά δεν αποθηκεύονται εδώ</b>, μόνο ένα όνομα και η ημερομηνία λήξης.</p>';
+ h+='<div class="kme"><b>Το κλειδί με το οποίο συνδεθήκατε</b>'+(KID?'':'<p class="err sm">Ο browser δεν επιτρέπει την αναγνώριση του κλειδιού.</p>')+
+  '<label class="fl">Όνομα του κλειδιού<input type="text" id="kN" maxlength="60" placeholder="π.χ. Κλειδί Γιάννη (κινητό)" value="'+esc(me?me.n:'')+'"></label>'+
+  '<label class="fl">Ημερομηνία λήξης<input type="date" id="kE" value="'+esc((me&&me.e)||KEXP||'')+'"></label>'+
+  '<p class="hint">'+(KEXP?'Η ημερομηνία ήρθε αυτόματα από το GitHub.':'Τη βλέπετε στο GitHub, στη λίστα με τα κλειδιά σας (σύνδεσμος πιο κάτω), δίπλα στο όνομα του κλειδιού («Expires on …»).')+'</p>'+
+  '<button type="button" class="btn sun" id="kSaveB"'+(KID?'':' disabled')+'>'+(me?'Αποθήκευση':'Προσθήκη στη λίστα')+'</button>'+(ok?'<span class="kok">'+esc(ok)+'</span>':'')+(err?'<p class="err sm">'+esc(err)+'</p>':'')+'</div>';
+ h+='<h4 class="phg">Όλα τα κλειδιά'+(L.length?' ('+L.length+')':'')+'</h4>'+(L.length?'<div class="klist">'+L.map(function(x){return '<div class="krow '+kCls(x.e)+'"><div><b>'+esc(x.n||'χωρίς όνομα')+(x.id===KID?' <span class="kme1">αυτό</span>':'')+'</b><span>'+esc(kText(x.e))+'</span></div><button type="button" class="btn sm danger" data-kdel="'+x.id+'" title="Αφαίρεση από τη λίστα">✕</button></div>'}).join('')+'</div>':'<p class="hint">Η λίστα είναι άδεια. Προσθέστε το κλειδί σας από πάνω· κάθε εθελοντής προσθέτει το δικό του την πρώτη φορά που συνδέεται.</p>');
+ h+='<details class="khow"><summary>Πώς φτιάχνω νέο κλειδί όταν λήγει</summary><ol><li>Στο GitHub ανοίξτε τη <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">δημιουργία νέου κλειδιού ↗</a>.</li><li>Δώστε όνομα (το ίδιο με τη λίστα εδώ) και λήξη έως 1 χρόνο.</li><li>Στο «Repository access» διαλέξτε μόνο αυτό το repository και στα «Permissions» το <b>Contents: Read and write</b>.</li><li>Αντιγράψτε το νέο κλειδί, πατήστε «Αποσύνδεση» εδώ και συνδεθείτε με το νέο. Προσθέστε το στη λίστα και σβήστε το παλιό.</li></ol></details>'+
+  '<p class="hint"><a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Όλα τα κλειδιά σας στο GitHub ↗</a> · Η λίστα φυλάγεται στο αρχείο '+KF+' του site και είναι δημόσια ορατή· γράφετε μόνο ένα απλό όνομα.</p>';
+ B.innerHTML=h}
+$('#keysBtn').addEventListener('click',function(){if(!KLOAD){$('#keysB').innerHTML='<p class="hint">Φόρτωση…</p>'}else kDraw();$('#keysD').hidden=false;document.body.style.overflow='hidden';if(!KLOAD)var t=setInterval(function(){if(KLOAD){clearInterval(t);kDraw()}},200)});
+function kClose(){$('#keysD').hidden=true;document.body.style.overflow=''}
+$('#keysX').addEventListener('click',kClose);$('#keysD').addEventListener('click',function(e){if(e.target===$('#keysD'))kClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#keysD').hidden)kClose()});
+$('#keysB').addEventListener('click',function(e){
+ if(e.target.closest('#kSaveB')){var n=$('#kN').value.replace(/\s+/g,' ').trim(),d=$('#kE').value;if(!n){kDraw('','Δώστε ένα όνομα στο κλειδί.');return}
+  var me=kMe();if(me){me.n=n;me.e=d}else KR.k.push({id:KID,n:n,e:d,a:today()});e.target.disabled=true;e.target.textContent='Αποθήκευση…';kSave();return}
+ var x=e.target.closest('[data-kdel]');if(x){var it=KR.k.filter(function(y){return y.id===x.dataset.kdel})[0];if(!it||!confirm('Αφαίρεση του «'+(it.n||'χωρίς όνομα')+'» από τη λίστα;\n\nΤο ίδιο το κλειδί δεν ακυρώνεται· αυτό γίνεται μόνο από το GitHub.'))return;KR.k=KR.k.filter(function(y){return y!==it});kSave()}});
+
 /* ===================== Επεκτάσεις: φράσεις, παράγραφοι, ενότητες, GDPR, Αρχηγείο ===================== */
 var PHG=[['Μενού και κεφαλίδα',['ui.nav.arxiki','ui.nav.kat','ui.nav.steleh','ui.nav.polymesa','ui.nav.nea','ui.nav.epikoinonia','ui.nav.egrafes','ui.lcap','ui.metbar','ui.mcap','ui.mback']],
  ['Λωρίδα cookies',['ui.ck.t','ui.ck.h','ui.ck.yes','ui.ck.no']],
