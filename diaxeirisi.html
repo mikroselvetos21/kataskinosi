@@ -537,6 +537,15 @@ textarea.txin{min-height:0}
 .chip:empty{display:none}
 .chip.warn{background:#fff1ef;color:#a3261c}.chip.ok{background:#e5f3ea;color:#1f5e3b}.chip.on{background:#fff3c4;color:#6b4f00}
 .tile .chip{display:none!important}
+/* κουμπί «Δείτε το site» */
+.hhrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 6px}
+.hhrow .hh{margin:4px 0}
+.sitebtn{display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border:2px solid var(--sea);border-radius:999px;background:#fff;color:var(--sea);font-weight:700;text-decoration:none;white-space:nowrap}
+.sitebtn svg{width:20px;height:20px;flex:0 0 auto}
+.sitebtn:hover{background:var(--sea);color:#fff}
+.sitebtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (max-width:520px){.hhrow{flex-direction:column;align-items:stretch}.sitebtn{justify-content:center}}
+
 /* Νέες σελίδες */
 .pgc{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 10px;overflow:hidden}
 .pgc.on{border-color:var(--sea);box-shadow:0 4px 16px rgba(11,106,138,.08)}
@@ -771,7 +780,7 @@ details.imgg .imgl{margin-top:8px}
 
 <section id="app" hidden>
  <div id="home">
-  <h2 class="hh">Τι θέλετε να κάνετε;</h2>
+  <div class="hhrow"><h2 class="hh">Τι θέλετε να κάνετε;</h2><a class="btn sitebtn" id="siteLink" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><span>Δείτε το site</span><span aria-hidden="true">↗</span></a></div>
   <div class="srch hsrch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hq" placeholder="Αναζήτηση, π.χ. όροι, τηλέφωνο, ημερομηνίες, τίτλος άρθρου" aria-label="Αναζήτηση σε όλη τη Διαχείριση" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
   <div id="hres" class="hres" hidden aria-live="polite"></div>
   <p class="note" id="keyWarn" hidden></p>
@@ -1782,6 +1791,11 @@ $('#hres').addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!
  if(e.key==='ArrowDown'){if(L[i+1])L[i+1].focus()}else{if(i>0)L[i-1].focus();else $('#hq').focus()}});
 $('#hres').addEventListener('click',function(e){var m=e.target.closest('[data-hmore]');if(m){hMore[m.dataset.hmore]=1;hsRun();return}
  var b=e.target.closest('[data-hr]');if(!b)return;var it=HR[+b.dataset.hr];if(it){it.go()}});
+/* κουμπί «Δείτε το site»: πάντα στη διεύθυνση του site (ή στη δική του διεύθυνση, αν έχει) */
+function siteLinkSet(){var a=$('#siteLink');if(!a)return;var u=siteBase();a.hidden=!u;if(u)a.href=u}
+(function(){var _ra=renderAll;renderAll=function(){var r=_ra.apply(this,arguments);try{siteLinkSet()}catch(e){}return r}})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#siteLink');if(!a)return;var u=siteBase();if(!u){e.preventDefault();return}a.href=u});
+
 /* Ομαδάρχες: μια παλιά μεμονωμένη φωτογραφία ({f,…}) γίνεται η πρώτη της συλλογής ({L:[…]}) */
 function omadNorm(){[C,C0].forEach(function(X){var o=X&&X.img&&X.img.omad;if(o&&o.f&&!o.L){var p={f:o.f,x:o.x||'webp'};if(o.w)p.w=o.w;if(o.h)p.h=o.h;if(o.alt)p.alt=o.alt;X.img.omad={L:[p]}}})}
 (function(){var _d=drawImg;drawImg=function(){try{omadNorm()}catch(e){}return _d.apply(this,arguments)}})();
