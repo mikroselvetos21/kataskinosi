@@ -537,6 +537,22 @@ textarea.txin{min-height:0}
 .chip:empty{display:none}
 .chip.warn{background:#fff1ef;color:#a3261c}.chip.ok{background:#e5f3ea;color:#1f5e3b}.chip.on{background:#fff3c4;color:#6b4f00}
 .tile .chip{display:none!important}
+/* Κλειδιά: πιο λιτό παράθυρο */
+.kme{margin:0 0 14px}
+.kme .kfrm{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:10px}
+.kme .kfrm .fl{flex:1 1 200px;margin:0}
+.kme .kfrm .fl input{max-width:none;width:100%}
+.kme .kfrm .btn{margin-top:0}
+.kme .hint{margin:8px 0 0}
+p.kok{margin:0 0 12px;color:#1f8a55;font-weight:700}
+.krow.mine{background:#fbfdfd}
+.krow b span.kme1{color:var(--sea);font-weight:700;font-size:.75rem}
+.kact{display:flex;gap:6px;flex:0 0 auto}
+@media (max-width:700px){.kme .kfrm .btn{flex:1 1 auto}}
+.kadd{margin-top:12px}
+.kclaim{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--muted)}
+.kclaim select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+
 /* «Νομικά κείμενα»: σύνδεσμος από τις Εγγραφές */
 .sec.golegal{padding:0;overflow:hidden}
 .golegal>button.sech{display:flex;width:100%;margin:0;padding:16px clamp(16px,2.6vw,22px);border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:inherit}
@@ -715,7 +731,7 @@ details.imgg .imgl{margin-top:8px}
   <details class="how"><summary>Πώς φτιάχνω κλειδί πρόσβασης; (μία φορά)</summary><ol>
    <li>Συνδεθείτε στο <b>github.com</b> με τον λογαριασμό του site.</li>
    <li>Πατήστε εδώ: <a class="btn sm" href="https://github.com/settings/personal-access-tokens/new?name=Diaxeirisi%20Kataskinosis&description=Kataskinosi%20THAVOR%20-%20dimosieusi%20anartiseon&expires_in=366&contents=write" target="_blank" rel="noopener">Δημιουργία κλειδιού στο GitHub ↗</a> Ανοίγει έτοιμη η φόρμα, με όνομα, διάρκεια ενός έτους και το σωστό δικαίωμα ήδη συμπληρωμένα.</li>
-   <li>Στο <b>Repository access</b> διαλέξτε «Only select repositories» και μετά το <b>kataskinosi</b>. Αυτό είναι το μόνο που επιλέγετε μόνοι σας.</li>
+   <li>Στο <b>Repository access</b> διαλέξτε «Only select repositories» και μετά το <b>kataskinosi</b> (όχι το «Public repositories», που είναι επιλεγμένο από μόνο του). Ελέγξτε ότι στα <b>Permissions</b> υπάρχει «Contents: Read and write».</li>
    <li>Πατήστε <b>Generate token</b> στο τέλος της σελίδας (και ξανά «Generate token» αν ζητηθεί επιβεβαίωση).</li>
    <li>Αντιγράψτε το κλειδί (ξεκινά με github_pat_) και επικολλήστε το εδώ. Το GitHub το δείχνει μόνο μία φορά.</li>
   </ol><p class="hint" style="margin:8px 0 0">Το κλειδί ανοίγει μόνο το repository του site και τίποτα άλλο στον λογαριασμό σας. Για κάθε εθελοντή φτιάχνεται ξεχωριστό κλειδί, με το όνομά του, ώστε να μπορεί να ακυρωθεί μόνο το δικό του αν χρειαστεί.</p></details>
@@ -1835,7 +1851,7 @@ function kDays(e){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e||'');if(!m)return nul
 function kText(e){var n=kDays(e);if(n==null)return 'χωρίς ημερομηνία λήξης';return n<0?'έληξε στις '+dl1(e):n===0?'λήγει σήμερα':'λήγει '+dl1(e)+' · σε '+n+(n===1?' ημέρα':' ημέρες')}
 function kCls(e){var n=kDays(e);return n==null?'':n<0?'bad':n<=30?'warn':n<=60?'soon':'ok'}
 function kDec(b){try{var bin=atob(String(b||'').replace(/\s/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}catch(e){return ''}}
-function kClean(o){var L=o&&Array.isArray(o.k)?o.k:[];return {v:1,k:L.filter(function(x){return x&&/^[0-9a-f]{8}$/.test(x.id||'')}).slice(0,40).map(function(x){return {id:x.id,n:String(x.n||'').slice(0,60),e:/^\d{4}-\d{2}-\d{2}$/.test(x.e||'')?x.e:'',a:/^\d{4}-\d{2}-\d{2}$/.test(x.a||'')?x.a:''}})}}
+function kClean(o){var L=o&&Array.isArray(o.k)?o.k:[];return {v:1,k:L.filter(function(x){return x&&/^[0-9a-f]{8}$/.test(x.id||'')}).slice(0,40).map(function(x){return {id:x.id,n:String(x.n||'').slice(0,60),e:/^\d{4}-\d{2}-\d{2}$/.test(x.e||'')?x.e:'',a:/^\d{4}-\d{2}-\d{2}$/.test(x.a||'')?x.a:'',m:x.m?1:undefined}})}}
 function kInit(){if(MODE!=='gh'||!GH)return;$('#keysBtn').hidden=false;
  var enc=new TextEncoder().encode(GH.tok);(crypto.subtle?crypto.subtle.digest('SHA-256',enc).then(function(h){KID=[].map.call(new Uint8Array(h).slice(0,4),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}):Promise.resolve())
  .then(function(){return fetch('https://api.github.com/repos/'+GH.repo,{headers:{'Authorization':'Bearer '+GH.tok,'Accept':'application/vnd.github+json'},cache:'no-store'}).then(function(r){var h=r.headers.get('github-authentication-token-expiration')||'';var m=/^(\d{4}-\d{2}-\d{2})/.exec(h);if(m)KEXP=m[1]}).catch(function(){})})
@@ -1844,23 +1860,51 @@ function kInit(){if(MODE!=='gh'||!GH)return;$('#keysBtn').hidden=false;
 function kMe(){return KR.k.filter(function(x){return x.id===KID})[0]||null}
 function kWarn(){var bad=KR.k.filter(function(x){var n=kDays(x.e);return n!=null&&n<=30}),me=kMe(),ne=KEXP&&!me?kDays(KEXP):null;
  var L=bad.map(function(x){return '«'+esc(x.n||'χωρίς όνομα')+'» '+esc(kText(x.e))+(x.id===KID?' (αυτό που χρησιμοποιείτε τώρα)':'')});if(ne!=null&&ne<=30)L.unshift('Το κλειδί που χρησιμοποιείτε τώρα '+esc(kText(KEXP)));
- var w=$('#keyWarn');if(L.length){w.innerHTML='<b>Κλειδιά πρόσβασης:</b> '+L.join(' · ')+'. Φτιάξτε νέο κλειδί πριν λήξει, από το κουμπί «Κλειδιά» επάνω δεξιά.';w.hidden=false}else w.hidden=true;
+ var w=$('#keyWarn');if(w)w.hidden=true;$('#keysBtn').title=L.length?'Κάποιο κλειδί λήγει σύντομα':'';
  $('#keysBtn .kdot').hidden=!L.length}
 function kSave(quiet){var body={message:'Κλειδιά πρόσβασης: ενημέρωση λίστας (χωρίς τα ίδια τα κλειδιά)',content:b64(new TextEncoder().encode(JSON.stringify(KR,null,1)+'\n')),branch:GH.branch};if(KSHA)body.sha=KSHA;
  return api('contents/'+KF,{method:'PUT',body:body}).then(function(r){KSHA=r.content&&r.content.sha;var pr=r.commit&&r.commit.parents&&r.commit.parents[0]&&r.commit.parents[0].sha;if(r.commit&&r.commit.sha&&pr&&pr===GH.head)GH.head=r.commit.sha;kWarn();if(!quiet)kDraw('Αποθηκεύτηκε.')},function(e){kWarn();if(!quiet)kDraw('',e.status===409||e.status===422?'Κάποιος άλλος άλλαξε τη λίστα στο μεταξύ. Κλείστε και ανοίξτε ξανά το παράθυρο.':ghErr(e))})}
-function kDraw(ok,err){var me=kMe(),B=$('#keysB'),L=KR.k.slice().sort(function(a,b){return (a.e||'9')<(b.e||'9')?-1:1});
- var h='<p class="hint" style="margin-top:0">Κάθε εθελοντής συνδέεται με το δικό του κλειδί. Εδώ φαίνεται πότε λήγει το καθένα, για να φτιάχνετε νέο εγκαίρως. <b>Τα ίδια τα κλειδιά δεν αποθηκεύονται εδώ</b>, μόνο ένα όνομα και η ημερομηνία λήξης.</p>';
- h+='<div class="kme"><b>Το κλειδί με το οποίο συνδεθήκατε</b>'+(KID?'':'<p class="err sm">Ο browser δεν επιτρέπει την αναγνώριση του κλειδιού.</p>')+
-  '<label class="fl">Όνομα του κλειδιού<input type="text" id="kN" maxlength="60" placeholder="π.χ. Κλειδί Γιάννη (κινητό)" value="'+esc(me?me.n:'')+'"></label>'+
-  '<label class="fl">Ημερομηνία λήξης<input type="date" id="kE" value="'+esc((me&&me.e)||KEXP||'')+'"></label>'+
-  '<p class="hint">'+(KEXP?'Η ημερομηνία ήρθε αυτόματα από το GitHub.':'Τη βλέπετε στο GitHub, στη λίστα με τα κλειδιά σας (σύνδεσμος πιο κάτω), δίπλα στο όνομα του κλειδιού («Expires on …»).')+'</p>'+
-  '<button type="button" class="btn sun" id="kSaveB"'+(KID?'':' disabled')+'>'+(me?'Αποθήκευση':'Προσθήκη στη λίστα')+'</button>'+(ok?'<span class="kok">'+esc(ok)+'</span>':'')+(err?'<p class="err sm">'+esc(err)+'</p>':'')+'</div>';
- h+='<h4 class="phg">Όλα τα κλειδιά'+(L.length?' ('+L.length+')':'')+'</h4>'+(L.length?'<div class="klist">'+L.map(function(x){return '<div class="krow '+kCls(x.e)+'"><div><b>'+esc(x.n||'χωρίς όνομα')+(x.id===KID?' <span class="kme1">αυτό</span>':'')+'</b><span>'+esc(kText(x.e))+'</span></div><button type="button" class="btn sm danger" data-kdel="'+x.id+'" title="Αφαίρεση από τη λίστα">✕</button></div>'}).join('')+'</div>':'<p class="hint">Η λίστα είναι άδεια. Προσθέστε το κλειδί σας από πάνω· κάθε εθελοντής προσθέτει το δικό του την πρώτη φορά που συνδέεται.</p>');
- h+='<details class="khow"><summary>Πώς φτιάχνω νέο κλειδί όταν λήγει</summary><ol><li>Στο GitHub ανοίξτε τη <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">δημιουργία νέου κλειδιού ↗</a>.</li><li>Δώστε όνομα (το ίδιο με τη λίστα εδώ) και λήξη έως 1 χρόνο.</li><li>Στο «Repository access» διαλέξτε μόνο αυτό το repository και στα «Permissions» το <b>Contents: Read and write</b>.</li><li>Αντιγράψτε το νέο κλειδί, πατήστε «Αποσύνδεση» εδώ και συνδεθείτε με το νέο. Προσθέστε το στη λίστα και σβήστε το παλιό.</li></ol></details>'+
-  '<p class="hint"><a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Όλα τα κλειδιά σας στο GitHub ↗</a> · Η λίστα φυλάγεται στο αρχείο '+KF+' του site και είναι δημόσια ορατή· γράφετε μόνο ένα απλό όνομα.</p>';
+var KMODE='',KNEW='https://github.com/settings/personal-access-tokens/new?name=Diaxeirisi%20Kataskinosis&description=Kataskinosi%20THAVOR%20-%20dimosieusi%20anartiseon&expires_in=366&contents=write';
+function kById(id){return KR.k.filter(function(x){return x.id===id})[0]||null}
+function kRand(){var id;do{var u=new Uint8Array(4);crypto.getRandomValues(u);id=[].map.call(u,function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}while(kById(id)||id===KID);return id}
+function kDraw(ok,err){var me=kMe(),B=$('#keysB'),L=KR.k.slice().sort(function(a,b){return (a.e||'9')<(b.e||'9')?-1:1}),h='';
+ var mode=KMODE||(!me&&KID?'me':''),it=mode&&mode!=='new'&&mode!=='me'?kById(mode):null;if(mode&&mode!=='new'&&mode!=='me'&&!it)mode='';
+ if(mode){var mine=mode==='me'||(it&&it.id===KID),autoE=mode==='me'&&KEXP;
+  var ttl=mode==='me'?'Το κλειδί σας δεν είναι ακόμα στη λίστα':mode==='new'?'Νέο κλειδί στη λίστα':'Αλλαγή: «'+esc(it.n||'χωρίς όνομα')+'»';
+  h+='<div class="kme"><b>'+ttl+'</b>'+(mode==='new'?'<p class="hint">Για το κλειδί ενός άλλου εθελοντή. Την ημερομηνία λήξης τη βλέπει εκείνος στο GitHub, δίπλα στο κλειδί του («Expires on …»).</p>':'')+
+   '<div class="kfrm"><label class="fl">Όνομα<input type="text" id="kN" maxlength="60" placeholder="π.χ. Γιάννης (κινητό)" value="'+esc(it?it.n:'')+'"></label>'+
+   (autoE?'<input type="hidden" id="kE" value="'+esc(KEXP)+'">':'<label class="fl">Λήξη<input type="date" id="kE" value="'+esc((it&&it.e)||(mine?KEXP:'')||'')+'"></label>')+
+   '<button type="button" class="btn sun" id="kGo">'+(it?'Αποθήκευση':'Προσθήκη')+'</button>'+(mode!=='me'?'<button type="button" class="btn" data-kcancel>Άκυρο</button>':'')+'</div>'+
+   (autoE?'<p class="hint">'+esc(kText(KEXP).replace(/^./,function(c){return c.toUpperCase()}))+' (από το GitHub).</p>':'');
+  var M=mode==='me'?KR.k.filter(function(x){return x.m}):[];
+  if(M.length)h+='<div class="kclaim"><span>Ή, αν κάποιος το πρόσθεσε ήδη για εσάς:</span><select id="kC" aria-label="Το κλειδί σας στη λίστα">'+M.map(function(x){return '<option value="'+x.id+'">'+esc(x.n||'χωρίς όνομα')+'</option>'}).join('')+'</select><button type="button" class="btn sm" data-kclaim>Είναι αυτό</button></div>';
+  h+=(err?'<p class="err sm">'+esc(err)+'</p>':'')+'</div>'}
+ else if(err)h+='<p class="err sm">'+esc(err)+'</p>';
+ if(ok)h+='<p class="kok">'+esc(ok)+'</p>';
+ h+=L.length?'<div class="klist">'+L.map(function(x){var mine=x.id===KID;return '<div class="krow '+kCls(x.e)+(mine?' mine':'')+'"><div><b>'+esc(x.n||'χωρίς όνομα')+(mine?' <span class="kme1">εσείς</span>':'')+'</b><span>'+esc(kText(x.e))+'</span></div><div class="kact"><button type="button" class="btn sm" data-kedit="'+x.id+'">Αλλαγή</button><button type="button" class="btn sm danger" data-kdel="'+x.id+'" title="Αφαίρεση από τη λίστα" aria-label="Αφαίρεση του «'+esc(x.n||'χωρίς όνομα')+'» από τη λίστα">✕</button></div></div>'}).join('')+'</div>':'<p class="hint">Η λίστα είναι άδεια.</p>';
+ if(mode!=='new')h+='<button type="button" class="btn kadd" data-knew'+(KR.k.length>=40?' disabled':'')+'>+ Προσθήκη κλειδιού</button>';
+ h+='<details class="khow"><summary>Πώς φτιάχνω νέο κλειδί</summary><ol>'+
+  '<li>Ανοίξτε τη <a href="'+KNEW+'" target="_blank" rel="noopener">δημιουργία κλειδιού στο GitHub ↗</a> (το όνομα, η διάρκεια και το δικαίωμα είναι ήδη συμπληρωμένα).</li>'+
+  '<li>Στο <b>Repository access</b> διαλέξτε <b>«Only select repositories»</b> και το <b>kataskinosi</b>. Όχι το «Public repositories», που είναι επιλεγμένο από μόνο του.</li>'+
+  '<li>Στα <b>Permissions</b>, στο πλαίσιο «Repositories», πρέπει να υπάρχει <b>Contents: Read and write</b>. Αν δεν υπάρχει: «Add permissions» → Contents → «Read and write».</li>'+
+  '<li>Πατήστε <b>Generate token</b> και αντιγράψτε το κλειδί.</li>'+
+  '<li>Εδώ: «Αποσύνδεση», σύνδεση με το νέο κλειδί, «Προσθήκη» στη λίστα και ✕ στο παλιό.</li>'+
+  '<li>Στο GitHub, <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">στη λίστα με τα κλειδιά σας ↗</a>, διαγράψτε το παλιό (Delete).</li></ol>'+
+  '<p class="hint">Η λίστα εδώ δείχνει μόνο όνομα και λήξη, όχι τα ίδια τα κλειδιά, και φαίνεται δημόσια· γράφετε ένα απλό όνομα. Ένα κλειδί άλλου εθελοντή το προσθέτετε με το «+ Προσθήκη κλειδιού»· όταν εκείνος συνδεθεί, πατά «Είναι αυτό» για να το αναγνωρίζει η Διαχείριση.</p></details>';
  B.innerHTML=h}
+$('#keysB').addEventListener('click',function(e){var t=e.target;
+ var ed=t.closest('[data-kedit]');if(ed){KMODE=ed.getAttribute('data-kedit');kDraw();var n=$('#kN');if(n)n.focus();return}
+ if(t.closest('[data-knew]')){KMODE='new';kDraw();$('#kN').focus();return}
+ if(t.closest('[data-kcancel]')){KMODE='';kDraw();return}
+ if(t.closest('[data-kclaim]')){var c=kById($('#kC').value);if(!c||!KID)return;c.id=KID;delete c.m;if(KEXP)c.e=KEXP;KMODE='';t.disabled=true;kSave();return}
+ if(t.closest('#kGo')){var n=$('#kN').value.replace(/\s+/g,' ').trim(),d=$('#kE')?$('#kE').value:'';if(!n){kDraw('','Δώστε ένα όνομα στο κλειδί.');return}
+  var mode=KMODE||'me';
+  if(mode==='new'){if(KR.k.length>=40)return;KR.k.push({id:kRand(),n:n,e:d,a:today(),m:1})}
+  else if(mode==='me'){if(!KID)return;KR.k.push({id:KID,n:n,e:d,a:today()})}
+  else{var x=kById(mode);if(!x)return;x.n=n;x.e=d}
+  KMODE='';t.disabled=true;t.textContent='Αποθήκευση…';kSave()}});
 $('#keysBtn').addEventListener('click',function(){if(!KLOAD){$('#keysB').innerHTML='<p class="hint">Φόρτωση…</p>'}else kDraw();$('#keysD').hidden=false;document.body.style.overflow='hidden';if(!KLOAD)var t=setInterval(function(){if(KLOAD){clearInterval(t);kDraw()}},200)});
-function kClose(){$('#keysD').hidden=true;document.body.style.overflow=''}
+function kClose(){$('#keysD').hidden=true;document.body.style.overflow='';KMODE=''}
 $('#keysX').addEventListener('click',kClose);$('#keysD').addEventListener('click',function(e){if(e.target===$('#keysD'))kClose()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#keysD').hidden)kClose()});
 $('#keysB').addEventListener('click',function(e){
