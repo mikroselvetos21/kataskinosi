@@ -2,6 +2,9 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com https://i.ytimg.com; font-src 'self' blob: data: https://raw.githubusercontent.com; media-src 'self' blob: data: https:; connect-src 'self' blob: data: https://api.github.com https://raw.githubusercontent.com https://www.youtube.com https://i.ytimg.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style id="afs">html{display:none!important}</style><script>if(window.self===window.top){var _a=document.getElementById("afs");_a.parentNode.removeChild(_a)}else{try{window.top.location=window.self.location.href}catch(e){}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Διαχείριση περιεχομένου · Κατασκήνωση «ΘΑΒΩΡ»</title>
@@ -539,6 +542,39 @@ textarea.txin{min-height:0}
 .how b{color:var(--ink);font-size:.95rem}
 .hn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sea);color:#fff;font-size:.8rem;font-weight:800;margin-bottom:4px}
 .navrow{margin:0 0 10px}
+.tiles>.tile:last-child:nth-child(odd){grid-column:1/-1}
+
+.imgl .imgc.gal{grid-template-columns:minmax(0,1fr)}
+.galg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.galt{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#eef4f5}
+.galt img{width:100%;height:100%;object-fit:cover;display:block}
+.galt.tmp{opacity:.55}
+.galtip{font-style:italic}
+.galb{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:6px;justify-content:center}
+.galb button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.galb button[disabled]{opacity:.35;cursor:default}
+.galb button.x{color:#b3261e}
+details.imgg{margin-bottom:12px}
+details.imgg .imgl{margin-top:8px}
+.note{background:#fff6d6;border:1px solid #f1d98a;border-radius:12px;padding:10px 14px;margin:0 0 12px}.note[hidden]{display:none}
+.imgl{display:grid;gap:12px}
+.imgc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.imgc.ch{border-color:#9ed3b5;background:#f6fcf8}
+.imgc.busy{opacity:.55;pointer-events:none}
+.imgt{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#eef4f5}
+.imgt.tall{aspect-ratio:3/4;max-width:150px}
+.imgt img{width:100%;height:100%;object-fit:cover;display:block}
+.imgb{position:absolute;left:8px;top:8px;background:#1f8a55;color:#fff;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:999px}
+.imgi b{font-size:1.02rem}
+.imgi .hint{margin:4px 0 0}
+.imgtip{font-style:italic}
+.imga{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.imga label.btn{cursor:pointer}
+.imgd{margin-top:10px}
+.imgd summary{cursor:pointer;font-weight:700;color:var(--sea);font-size:.9rem}
+.imgd input{width:100%;margin-top:6px}
+@media (max-width:700px){.imgc{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px}.imgt.tall{max-width:none}.imgb{left:4px;top:4px;font-size:.68rem;padding:2px 6px}.imgtip{display:none}.imga .btn{padding:9px 14px;font-size:.9rem}}
+
 .hsrch{margin:16px 0 10px}
 .hsrch input{padding:14px 16px 14px 46px;font-size:1rem;border-color:#b9cfd3;box-shadow:0 2px 10px rgba(16,52,60,.06)}
 .hsrch input:focus{outline:3px solid var(--sun);outline-offset:1px}
@@ -618,7 +654,7 @@ textarea.txin{min-height:0}
   <div class="srch hsrch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hq" placeholder="Αναζήτηση, π.χ. όροι, τηλέφωνο, ημερομηνίες, τίτλος άρθρου" aria-label="Αναζήτηση σε όλη τη Διαχείριση" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
   <div id="hres" class="hres" hidden aria-live="polite"></div>
   <p class="hint hlead">Γράψτε τι ψάχνετε ή διαλέξτε μία εργασία. Μέσα σε κάθε ενότητα όλα είναι κλειστά· ανοίγετε μόνο ό,τι θέλετε να αλλάξετε.</p>
-  <div class="tiles"><button type="button" class="tile" data-home="arts"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span><span class="tt"><b>Άρθρα</b><span class="td">Νέα είδηση, ανακοίνωση ή άρθρο· ή αλλαγή σε παλιά ανάρτηση</span><span class="chip" id="hs-arts"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="albs"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span><span class="tt"><b>Άλμπουμ</b><span class="td">Φωτογραφίες στα άλμπουμ, λεζάντες, νέο άλμπουμ</span><span class="chip" id="hs-albs"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile g" data-home="reg"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="tt"><b>Εγγραφές</b><span class="td">Αιτήσεις, ημερομηνίες περιόδων, υπεύθυνοι, έντυπο ιατρού, όροι</span><span class="chip" id="hs-reg"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="staff"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.1A5 5 0 0 1 21 19"/></svg></span><span class="tt"><b>Στελέχη</b><span class="td">Ονόματα και φωτογραφίες του Αρχηγείου, πού πηγαίνουν τα μηνύματα της φόρμας</span><span class="chip" id="hs-staff"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="txt"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tt"><b>Κείμενα</b><span class="td">Πατάτε πάνω σε ένα κείμενο του site και το διορθώνετε</span><span class="chip" id="hs-txt"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile y" data-home="ann"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><span class="tt"><b>Ανακοίνωση</b><span class="td">Κίτρινη λωρίδα πάνω σε όλες τις σελίδες, για κάτι σημαντικό</span><span class="chip" id="hs-ann"></span></span><span class="tarr" aria-hidden="true">›</span></button></div>
+  <div class="tiles"><button type="button" class="tile" data-home="arts"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span><span class="tt"><b>Άρθρα</b><span class="td">Νέα είδηση, ανακοίνωση ή άρθρο· ή αλλαγή σε παλιά ανάρτηση</span><span class="chip" id="hs-arts"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="albs"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg></span><span class="tt"><b>Άλμπουμ</b><span class="td">Φωτογραφίες στα άλμπουμ, λεζάντες, νέο άλμπουμ</span><span class="chip" id="hs-albs"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile g" data-home="reg"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="tt"><b>Εγγραφές</b><span class="td">Αιτήσεις, ημερομηνίες περιόδων, υπεύθυνοι, έντυπο ιατρού, όροι</span><span class="chip" id="hs-reg"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="staff"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.1A5 5 0 0 1 21 19"/></svg></span><span class="tt"><b>Στελέχη</b><span class="td">Ονόματα και φωτογραφίες του Αρχηγείου, πού πηγαίνουν τα μηνύματα της φόρμας</span><span class="chip" id="hs-staff"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="txt"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tt"><b>Κείμενα</b><span class="td">Πατάτε πάνω σε ένα κείμενο του site και το διορθώνετε</span><span class="chip" id="hs-txt"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile" data-home="img"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg></span><span class="tt"><b>Βασικές φωτογραφίες</b><span class="td">Οι φωτογραφίες κάθε σελίδας: αρχική, Κατασκήνωση, Στελέχη, φόντο, Εγγραφές</span><span class="chip" id="hs-img"></span></span><span class="tarr" aria-hidden="true">›</span></button><button type="button" class="tile y" data-home="ann"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><span class="tt"><b>Ανακοίνωση</b><span class="td">Κίτρινη λωρίδα πάνω σε όλες τις σελίδες, για κάτι σημαντικό</span><span class="chip" id="hs-ann"></span></span><span class="tarr" aria-hidden="true">›</span></button></div>
   <div class="how" aria-label="Πώς λειτουργεί"><div><span class="hn">1</span><b>Κάνετε τις αλλαγές</b><span>Σε όποια ενότητα χρειάζεται. Μπορείτε σε πολλές μαζί.</span></div><div><span class="hn">2</span><b>«Δημοσίευση στο site»</b><span>Το κίτρινο κουμπί κάτω δεξιά. Ως τότε τίποτα δεν αλλάζει στο site.</span></div><div><span class="hn">3</span><b>Σε 1–2 λεπτά</b><span>Οι αλλαγές φαίνονται στο site, για όλους.</span></div></div>
  </div>
  <div class="navrow" id="navrow" hidden><button type="button" class="hback" id="goHome">‹ Αρχική</button></div>
@@ -628,6 +664,7 @@ textarea.txin{min-height:0}
   <button type="button" role="tab" data-tab="reg" aria-selected="false">Εγγραφές</button>
   <button type="button" role="tab" data-tab="staff" aria-selected="false">Στελέχη</button>
   <button type="button" role="tab" data-tab="txt" aria-selected="false">Κείμενα</button>
+  <button type="button" role="tab" data-tab="img" aria-selected="false">Βασικές φωτογραφίες</button>
   <button type="button" role="tab" data-tab="ann" aria-selected="false">Ανακοίνωση</button>
  </nav>
 
@@ -672,6 +709,13 @@ textarea.txin{min-height:0}
   <p class="hint tabi"><b>Πατήστε πάνω σε ένα κείμενο του site</b> για να το αλλάξετε· όσα αλλάζουν φωτίζονται όταν περνάτε από πάνω. Για άλλη σελίδα, χρησιμοποιήστε το μενού του site, όπως κανονικά. Τα άρθρα, τα άλμπουμ, οι Εγγραφές και τα Στελέχη αλλάζουν από τις δικές τους καρτέλες.</p>
   <div class="txframe" id="txWrap"><iframe id="txF" title="Το site, για αλλαγή κειμένων"></iframe></div>
   <details class="sec dsec txchg"><summary class="sech"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><div><h3>Κείμενα που αλλάξατε</h3><p id="sumTx"></p></div><span class="dchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></summary><div class="dbody" id="txList"></div></details>
+ </div>
+
+ <div id="tab-img" hidden>
+  <div class="row"><h2>Βασικές φωτογραφίες</h2></div>
+  <p class="hint tabi">Οι φωτογραφίες του site, χωρισμένες ανά σελίδα. Ανοίξτε τη σελίδα που θέλετε και πατήστε «Αλλαγή φωτογραφίας»· με «Επαναφορά» επιστρέφει η αρχική. Οι αλλαγές φαίνονται στο site μετά τη «Δημοσίευση στο site».</p>
+  <p class="note" id="imgOld" hidden>Για να φανούν αυτές οι αλλαγές στο site χρειάζεται πρώτα το νέο σχέδιο (index.html), από την «Ενημέρωση σχεδίου» κάτω κάτω.</p>
+  <div id="imgList" class="imgl"></div>
  </div>
 
  <div id="tab-ann" class="setf" hidden>
@@ -803,9 +847,9 @@ function src(p,t){var k=p.f+(t?'_t':''),name='photos/'+p.f+(t?'_t':'')+'.'+(p.x|
 function bitmap(file){if(window.createImageBitmap)return createImageBitmap(file,{imageOrientation:'from-image'}).catch(function(){return viaImg(file)});return viaImg(file)}
 function viaImg(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){res(im)};im.onerror=rej;im.src=u})}
 function enc(bmp,max,q,type){var w=bmp.width,h=bmp.height,r=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,c.width,c.height);return new Promise(function(res){c.toBlob(res,type,q)})}
-function proc(file,alt){
- return bitmap(file).then(function(b){return enc(b,1600,.76,'image/webp').then(function(big){var type=big&&big.type==='image/webp'?'image/webp':'image/jpeg',x=type==='image/webp'?'webp':'jpg';
-  var p1=type==='image/webp'?Promise.resolve(big):enc(b,1600,.82,'image/jpeg');
+function proc(file,alt,mx){
+ return bitmap(file).then(function(b){return enc(b,mx||1600,.76,'image/webp').then(function(big){var type=big&&big.type==='image/webp'?'image/webp':'image/jpeg',x=type==='image/webp'?'webp':'jpg';
+  var p1=type==='image/webp'?Promise.resolve(big):enc(b,mx||1600,.82,'image/jpeg');
   return p1.then(function(B){return enc(b,480,.72,type).then(function(T){var f=rid();newImg[f]={b:B,t:T};return {f:f,x:x,w:b.width,h:b.height,alt:alt||''}})})})});
 }
 
@@ -894,7 +938,7 @@ document.addEventListener('change',function(e){var k=e.target.getAttribute&&e.ta
  var lbl=e.target.parentNode;lbl.firstChild.nodeValue='Επεξεργασία φωτογραφιών… ';var n=0;
  many(fs,ALB[k],function(p){(C.albums[k]=C.albums[k]||[]).push(p);n++}).then(function(){if(n)dirty++;openAlb=k;albAll[k]=1;renderAlbs();stats()})});
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-tab]');if(t){if(!leaveOk())return;if(draft){dDirty=false;editing=draft=null;stats();popEd()}document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b===t?'true':'false')});['arts','albs','reg','staff','txt','ann'].forEach(function(k){$('#tab-'+k).hidden=t.dataset.tab!==k});if(t.dataset.tab==='reg')drawReg();if(t.dataset.tab==='staff')drawStaff();if(t.dataset.tab==='txt')txOpenTab();if(t.dataset.tab==='ann')drawAnn();$('#edit').hidden=true;$('#donebox').hidden=true;return}
+ var t=e.target.closest('[data-tab]');if(t){if(!leaveOk())return;if(draft){dDirty=false;editing=draft=null;stats();popEd()}document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b===t?'true':'false')});['arts','albs','reg','staff','txt','img','ann'].forEach(function(k){$('#tab-'+k).hidden=t.dataset.tab!==k});if(t.dataset.tab==='reg')drawReg();if(t.dataset.tab==='staff')drawStaff();if(t.dataset.tab==='txt')txOpenTab();if(t.dataset.tab==='ann')drawAnn();if(t.dataset.tab==='img')drawImg();$('#edit').hidden=true;$('#donebox').hidden=true;return}
  var ed=e.target.closest('[data-ed]');if(ed){if(!leaveOk())return;openEd(C.articles.find(function(a){return String(a.id)===ed.dataset.ed}));return}
  var mv=e.target.closest('[data-mvalb]');if(mv){var L2=C.albums[mv.dataset.mvalb],i2=+mv.dataset.i,j2=i2+(+mv.dataset.d);if(L2&&L2[j2]){var tmp=L2[i2];L2[i2]=L2[j2];L2[j2]=tmp;dirty++;renderAlbs();stats();var nb=document.querySelector('[data-mvalb="'+mv.dataset.mvalb+'"][data-i="'+j2+'"][data-d="'+mv.dataset.d+'"]')||document.querySelector('[data-mvalb="'+mv.dataset.mvalb+'"][data-i="'+j2+'"]');if(nb)nb.focus()}return}
  var ra=e.target.closest('[data-rmalb]');if(ra){if(!confirm('Αφαίρεση της φωτογραφίας από το άλμπουμ;'))return;C.albums[ra.dataset.rmalb].splice(+ra.dataset.i,1);dirty++;renderAlbs();stats();return}
@@ -911,6 +955,10 @@ $('#fT').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDef
 /* Ενημέρωση σχεδίου: νέο index.html, με τις τρέχουσες αναρτήσεις */
 $('#tpl').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;f.text().then(function(t){
  if(t.indexOf(TAG_OPEN)<0||t.indexOf('id="v-nea"')<0){alert('Αυτό το αρχείο δεν είναι index.html του site της Κατασκήνωσης.');return}
+ var hs=function(x){var o={};String(x).replace(/\bhttps?:\/\/([a-z0-9.-]+)/gi,function(_,h){o[h.toLowerCase()]=1});return o},H0=hs(indexText),H1=hs(t),nw=Object.keys(H1).filter(function(h){return !H0[h]});
+ var sus=/thavor_gh|api\.github\.com|github_pat_/i.test(t);
+ if(sus){alert('Αυτό το αρχείο περιέχει κώδικα που προσπαθεί να διαβάσει το κλειδί πρόσβασης ή να μιλήσει απευθείας με το GitHub. Δεν φορτώθηκε.\n\nΜη χρησιμοποιήσετε αυτό το αρχείο και ενημερώστε τον υπεύθυνο του site.');return}
+ if(nw.length&&!confirm('Προσοχή: το νέο σχέδιο συνδέεται με διευθύνσεις που δεν υπήρχαν πριν:\n\n'+nw.slice(0,12).join('\n')+'\n\nΣυνεχίστε μόνο αν το αρχείο σάς το έστειλε κάποιος που εμπιστεύεστε. Να φορτωθεί;'))return;
  indexText=t;tplNew=true;dirty++;stats();var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Το νέο σχέδιο φορτώθηκε.</b><p style="margin:6px 0 0">Οι αναρτήσεις σας διατηρούνται. Πατήστε «'+SAVE_LBL[MODE]+'» για να εφαρμοστεί.</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})})});
 
 /* ---------- Φόρμα ανάρτησης ---------- */
@@ -919,7 +967,7 @@ function openEd(a){
  $('#edTitle').textContent=a?'Επεξεργασία ανάρτησης':'Νέα ανάρτηση';$('#fT').value=draft.title;$('#fD').value=draft.date;ED.innerHTML=toEdit((draft.html!=null?sanitize(draft.html):md(draft.text))||'<p><br></p>');inlPrep();edEmpty();saved=null;popClose();hReset();
  document.querySelectorAll('input[name=ty]').forEach(function(r){r.checked=r.value===draft.type});$('#fPin').checked=!!draft.pin;$('#fDr').checked=!!draft.dr;$('#fAtOn').checked=atFut(draft);$('#fAt').value=atFut(draft)?atLocal(draft.at):'';atSync();
  
- $('#del').hidden=!a;$('#ederr').textContent='';['arts','albs','reg','staff','txt','ann'].forEach(function(k){$('#tab-'+k).hidden=true});$('#donebox').hidden=true;$('#edit').hidden=false;
+ $('#del').hidden=!a;$('#ederr').textContent='';['arts','albs','reg','staff','txt','img','ann'].forEach(function(k){$('#tab-'+k).hidden=true});$('#donebox').hidden=true;$('#edit').hidden=false;
  mOpen={};dDirty=false;drawPhotos();drawFiles();drawVideos();checkVideos();$('#moreOpt').open=!!(draft.dr||draft.pin||atFut(draft));moreUpd();$('#navrow').hidden=true;stats();window.scrollTo(0,0);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();pushEd();
 }
 /* Φωτογραφίες μέσα στο κείμενο: στο κείμενο αποθηκεύονται ως <figure data-f="ΚΩΔΙΚΟΣ"></figure>,
@@ -1202,7 +1250,7 @@ var TRASH_DAYS=30;
 function trashLeft(t){var d=String(t.d||'').split('-'),then=new Date(+d[0],+d[1]-1,+d[2]),n=new Date(),now=new Date(n.getFullYear(),n.getMonth(),n.getDate());return TRASH_DAYS-Math.round((now-then)/864e5)}
 function purgeTrash(){if(!C.trash)return;var k=C.trash.filter(function(t){return t&&t.a&&trashLeft(t)>0});if(k.length!==C.trash.length)C.trash=k;if(!C.trash.length)delete C.trash}
 function trashH(){var T=C.trash||[];if(!T.length)return '';
- return '<details class="trash"'+(trashOpen?' open':'')+'><summary>🗑 Κάδος ('+T.length+')</summary><div class="tin"><p class="hint">Διαγραμμένες αναρτήσεις. Δεν φαίνονται στο site. Σβήνονται οριστικά μόνες τους μετά από '+TRASH_DAYS+' ημέρες.</p>'+
+ return '<details class="trash"'+(trashOpen?' open':'')+'><summary>🗑 Κάδος ('+T.length+')</summary><div class="tin"><p class="hint">Διαγραμμένες αναρτήσεις. Δεν φαίνονται στο site. Σβήνονται οριστικά μόνες τους μετά από '+TRASH_DAYS+' ημέρες.</p><p class="hint">Αν μια ανάρτηση διαγράφηκε επειδή δεν έπρεπε να δημοσιευτεί (π.χ. φωτογραφία παιδιού χωρίς συναίνεση), πατήστε <b>«Οριστική διαγραφή»</b> και μετά «Δημοσίευση στο site», ώστε να σβηστούν αμέσως και οι φωτογραφίες της.</p>'+
   T.map(function(t,i){var a=t.a,p=(a.photos||[])[0],s=p&&src(p,1),left=Math.max(0,trashLeft(t));return '<div class="item"><div class="im">'+(s?'<img src="'+s+'" alt="">':'')+'</div><div><b>'+esc(a.title)+'</b><small><span class="tag '+esc(a.type)+'">'+esc(a.type)+'</span>Διαγράφηκε '+esc(fmt(t.d))+' · '+(left===1?'σβήνεται οριστικά σε 1 ημέρα':left?'σβήνεται οριστικά σε '+left+' ημέρες':'σβήνεται οριστικά στην επόμενη δημοσίευση')+'</small></div><div class="acts"><button type="button" class="btn sm" data-trr="'+i+'">Επαναφορά</button><button type="button" class="btn sm danger" data-trx="'+i+'">Οριστική διαγραφή</button></div></div>'}).join('')+'</div></details>'}
 var trashOpen=false;
 document.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('trash'))trashOpen=e.target.open},true);
@@ -1293,9 +1341,9 @@ var _tDefT=null,_tDef='';
 function termsDef(){if(_tDefT===indexText)return _tDef;_tDefT=indexText;var mb=idoc().querySelector('#terms .mbody');if(!mb){_tDef='';return _tDef}var x=mb.cloneNode(true);
  [].forEach.call(x.querySelectorAll('.maccept'),function(m){var b=m.querySelector('b'),p=m.querySelector('p'),q=document.createElement('blockquote');q.innerHTML='<strong>'+esc(b?b.textContent:'')+'</strong><br>'+esc(p?p.textContent:m.textContent);m.parentNode.replaceChild(q,m)});
  _tDef=sanitize(x.innerHTML);return _tDef}
-function drawTerms(){var E=$('#tEd');if(document.activeElement===E)return;E.innerHTML=C.terms||termsDef();$('#tReset').hidden=!C.terms}
+function drawTerms(){var E=$('#tEd');if(document.activeElement===E)return;E.innerHTML=C.terms?sanitize(C.terms):termsDef();$('#tReset').hidden=!C.terms}
 function termsCommit(){var E=$('#tEd'),v=sanitize(E.innerHTML),d=termsDef();setKey('terms',v,v===d||!v.replace(/<[^>]+>/g,'').trim());$('#tReset').hidden=!C.terms;if(RG)regShow()}
-$('#tEd').addEventListener('blur',function(){termsCommit();if(!$('#tEd').contains(document.activeElement))$('#tEd').innerHTML=C.terms||termsDef()});
+$('#tEd').addEventListener('blur',function(){termsCommit();if(!$('#tEd').contains(document.activeElement))$('#tEd').innerHTML=C.terms?sanitize(C.terms):termsDef()});
 $('#tBar').addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault()});
 $('#tBar').addEventListener('click',function(e){var b=e.target.closest('[data-tc]');if(!b)return;var E=$('#tEd');if(!E.contains(document.getSelection().anchorNode))E.focus();var c=b.dataset.tc;
  if(c==='b')document.execCommand('bold');else if(c==='ul')document.execCommand('insertUnorderedList');else document.execCommand('formatBlock',false,c);termsCommit()});
@@ -1356,7 +1404,7 @@ function tOrig(k){var el=idoc().querySelector('[data-t="'+k+'"]');return el?{tt:
 function tPlain(v){return (Array.isArray(v)?v.join(' · '):String(v||'')).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
 /* η σελίδα μέσα στο πλαίσιο: το site με το τωρινό περιεχόμενο, φωτογραφίες από το GitHub */
 var txURL=null,txW='d';
-function txDoc(){var i=indexText.indexOf(TAG_OPEN),j=indexText.indexOf('<\/script>',i),h=indexText.slice(0,i+TAG_OPEN.length)+JSON.stringify(C).replace(/</g,'\\u003c')+indexText.slice(j);
+function txDoc(){var i=indexText.indexOf(TAG_OPEN),j=indexText.indexOf('<\/script>',i),h=indexText.slice(0,i+TAG_OPEN.length)+JSON.stringify(C).replace(/</g,'\\u003c')+indexText.slice(j);h=imgApply(h,function(o){return src(o)});
  var base=MODE==='gh'?'https://raw.githubusercontent.com/'+GH.repo+'/'+GH.head+'/':'';
  h=h.replace(/\bassets\/[\w.-]+\.(?:png|jpe?g|webp|svg|woff2?)/g,function(p){if(base)return base+p;var f=files[p];return f?(urls[p]||(urls[p]=URL.createObjectURL(f))):p});
  h=h.replace("function ph(p,t){return 'photos/'",function(){return "function ph(p,t){var k='photos/'+encodeURIComponent(p.f)+(t?'_t':'')+'.'+(p.x||'webp');if(window.__PV&&window.__PV[k])return window.__PV[k];return window.__PHB+'photos/'"});
@@ -1389,13 +1437,13 @@ function txWhere(k){var D=$('#txF').contentDocument,el=D&&(D.querySelector('.vie
  if(el){var v=el.closest('.view')||el.closest('footer');if(v){var hs=[].filter.call(v.querySelectorAll('h2,h3'),function(h){return h!==el&&!h.contains(el)&&(h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)});if(hs.length)sec=hs[hs.length-1].textContent.trim()}}
  return pg+(sec&&sec!==pg?' · '+sec:'')}
 function txItem(h){return '<div class="txli"><div class="txe" contenteditable="true" role="textbox" aria-label="Στοιχείο λίστας">'+h+'</div><button type="button" data-txm="-1" aria-label="Πιο πάνω" title="Πιο πάνω">↑</button><button type="button" data-txm="1" aria-label="Πιο κάτω" title="Πιο κάτω">↓</button><button type="button" class="x" data-txx aria-label="Αφαίρεση" title="Αφαίρεση">✕</button></div>'}
-window.__txOpen=function(k){var o=tOrig(k);if(!o)return;var cur=C.txt&&C.txt[k]!=null?C.txt[k]:o.v;TX={k:k,tt:o.tt,o:o.v,ret:document.activeElement};
+window.__txOpen=function(k){var o=tOrig(k);if(!o)return;var cur=C.txt&&C.txt[k]!=null?C.txt[k]:o.v;if(o.tt==='l'&&!Array.isArray(cur))cur=o.v;if(o.tt!=='l'&&typeof cur!=='string')cur=o.v;TX={k:k,tt:o.tt,o:o.v,ret:document.activeElement};
  $('#txdT').textContent=o.tt==='l'?'Αλλαγή λίστας':o.tt==='t'?'Αλλαγή τίτλου':'Αλλαγή κειμένου';$('#txdW').textContent=txWhere(k);$('#txdE').textContent='';
  $('#txdTools').hidden=o.tt==='t';$('#txdR').hidden=!(C.txt&&C.txt[k]!=null);
  var F=$('#txdF');
  if(o.tt==='t'){F.innerHTML=cur.length>70?'<textarea id="txdI" rows="3" class="txin"></textarea>':'<input type="text" id="txdI" class="txin">';$('#txdI').value=cur}
- else if(o.tt==='h'){F.innerHTML='<div class="txe big" id="txdI" contenteditable="true" role="textbox" aria-multiline="true">'+cur+'</div>'}
- else{F.innerHTML='<div class="txl" id="txdL">'+cur.map(txItem).join('')+'</div><button type="button" class="btn sm" id="txdAdd">+ Προσθήκη στοιχείου</button>'}
+ else if(o.tt==='h'){F.innerHTML='<div class="txe big" id="txdI" contenteditable="true" role="textbox" aria-multiline="true">'+nIn(cur)+'</div>'}
+ else{F.innerHTML='<div class="txl" id="txdL">'+cur.map(function(h){return txItem(nIn(h))}).join('')+'</div><button type="button" class="btn sm" id="txdAdd">+ Προσθήκη στοιχείου</button>'}
  $('#txd').hidden=false;document.body.style.overflow='hidden';var f=F.querySelector('input,textarea,[contenteditable]');if(f)f.focus()};
 function txClose(){$('#txd').hidden=true;document.body.style.overflow='';TX=null}
 function txVal(){if(TX.tt==='t')return $('#txdI').value.replace(/\s+/g,' ').trim();if(TX.tt==='h')return nIn($('#txdI').innerHTML);return [].map.call(document.querySelectorAll('#txdL .txe'),function(e){return nIn(e.innerHTML)}).filter(function(h){return h.replace(/<[^>]+>/g,'').trim()})}
@@ -1438,8 +1486,88 @@ $('#albRows').addEventListener('click',function(e){var b=e.target.closest('[data
 $('#albNew').addEventListener('click',function(){var L=albCur(),mx=6;L.concat(albDef()).forEach(function(a){mx=Math.max(mx,+a.k.slice(3)||0)});Object.keys(C.albums).concat(Object.keys(C0.albums||{})).forEach(function(k){mx=Math.max(mx,+String(k).slice(3)||0)});
  var k='pm-'+(mx+1);L.push({k:k,n:'Νέο άλμπουμ'});albSave(L);var inp=document.querySelector('[data-an="'+k+'"]');if(inp){inp.focus();inp.select()}});
 
+
+/* ---------- Βασικές φωτογραφίες (σχέδιο του site) ----------
+   C.img = {κλειδί: {f,x,w,h} και/ή {alt}}. Κατά τη δημοσίευση γράφονται απευθείας μέσα στο index.html
+   (μεταβλητές στο <style id="pics">, img με data-img, preload), ώστε να μη φορτώνει πρώτα η παλιά φωτογραφία. */
+var IMGS=[
+ {k:'hero',v:'--hero',d:'assets/hero.jpg',mx:2000,l:'Φόντο στις επικεφαλίδες',w:'Πίσω από τον τίτλο στις σελίδες Κατασκήνωση, Στελέχη, Πολυμέσα, Νέα, Εγγραφές και Επικοινωνία.',tip:'Οριζόντια, ήρεμη φωτογραφία· από πάνω της γράφεται ο τίτλος. Φαίνεται κυρίως το πάνω μέρος της.'},
+ {k:'p1',v:'--p0898',d:'assets/p0898.webp',mx:2000,l:'Αρχική · φωτογραφία 1',w:'Η πρώτη φωτογραφία στην κορυφή της αρχικής. Μπαίνει και στο «Γιατί ΘΑΒΩΡ».',tip:'Οριζόντια φωτογραφία, όσο πιο μεγάλη γίνεται.',ar:[['--p0898','Ηλιοβασίλεμα πάνω από τις κορυφές των βουνών γύρω από την Κατασκήνωση'],['s2','Ηλιοβασίλεμα στο Όρος Φαρμακάς']]},
+ {k:'p2',v:'--p0064',d:'assets/p0064.webp',mx:2000,l:'Αρχική · φωτογραφία 2',w:'Η δεύτερη φωτογραφία στην κορυφή της αρχικής. Μπαίνει και στο «Γιατί ΘΑΒΩΡ».',tip:'Οριζόντια φωτογραφία, όσο πιο μεγάλη γίνεται.',ar:[['--p0064','Οι αθλητικοί χώροι της Κατασκήνωσης μέσα στο ελατοδάσος, από ψηλά'],['s1','Τα γήπεδα της Κατασκήνωσης']]},
+ {k:'p3',v:'--p0028',d:'assets/p0028.webp',mx:2000,l:'Αρχική · φωτογραφία 3',w:'Η τρίτη φωτογραφία στην κορυφή της αρχικής. Μπαίνει και στο «Γιατί ΘΑΒΩΡ».',tip:'Οριζόντια φωτογραφία, όσο πιο μεγάλη γίνεται.',ar:[['--p0028','Παιδιά παίζουν ποδόσφαιρο, μπάσκετ και βόλεϊ στα γήπεδα της Κατασκήνωσης'],['s4','Παιχνίδι στα γήπεδα']]},
+ {k:'p4',v:'--p0065',d:'assets/p0065.webp',mx:2000,l:'Αρχική · φωτογραφία 4',w:'Η τέταρτη φωτογραφία στην κορυφή της αρχικής. Μπαίνει και στο «Γιατί ΘΑΒΩΡ».',tip:'Οριζόντια φωτογραφία, όσο πιο μεγάλη γίνεται.',ar:[['--p0065','Τα γήπεδα και τα κτίρια της Κατασκήνωσης ανάμεσα στα έλατα, από ψηλά'],['s3','Η Κατασκήνωση από ψηλά']]},
+ {k:'mitro',img:1,d:'assets/mitropolitis.webp',mx:1200,pos:'51% 50%',l:'Μητροπολίτης',w:'Δίπλα στο μήνυμα του Μητροπολίτη, στην αρχική.',tip:'Κάθετη φωτογραφία (πορτρέτο), με το πρόσωπο στο πάνω μισό.',alt:'Ο Μητροπολίτης Αργολίδος Νεκτάριος'},
+ {k:'cert',img:1,d:'assets/iatriki-pedio.png',mx:1400,dw:571,dh:177,l:'Στιγμιότυπο της αίτησης',w:'Στις Εγγραφές: δείχνει στους γονείς πού επισυνάπτουν την ιατρική βεβαίωση στην αίτηση.',tip:'Στιγμιότυπο οθόνης από το πεδίο της φόρμας αίτησης.',alt:'Στιγμιότυπο του πεδίου «Ιατρική βεβαίωση» με την μπάρα προόδου επισύναψης αρχείου'}
+];
+IMGS.push(
+ {k:'kc1',gal:1,car:'kc1',d:['--p0064','--p0028','--p0065'],mx:1600,l:'Ιστορία · «Οι νέες εγκαταστάσεις»',w:'Δίπλα στην ιστορία της Κατασκήνωσης, στην αρχή της σελίδας.',al:'Οι εγκαταστάσεις της Κατασκήνωσης'},
+ {k:'kc2',gal:1,car:'kc2',d:['--p0028','--p0065','--p0898'],mx:1600,l:'Τοποθεσία και φυσικό περιβάλλον',w:'Δίπλα στο κείμενο για το καλοκαίρι και τον χειμώνα στο βουνό.',al:'Το φυσικό περιβάλλον γύρω από την Κατασκήνωση'},
+ {k:'kc3',gal:1,car:'kc3',d:['--p0065','--p0898','--p0064'],mx:1600,l:'Εγκαταστάσεις',w:'Δίπλα στη λίστα με τους χώρους (οικίσκοι, τραπεζαρία, ναός κ.λπ.).',al:'Οι χώροι της Κατασκήνωσης'},
+ {k:'kc4',gal:1,car:'kc4',d:['--p0898','--p0064','--p0028'],mx:1600,l:'Ψυχαγωγία και δραστηριότητες',w:'Δίπλα στη λίστα με τις δραστηριότητες.',al:'Δραστηριότητες στην Κατασκήνωση'},
+ {k:'kc5',gal:1,car:'kc5',d:['--p0064','--p0028','--p0065'],mx:1600,l:'Πρόσβαση και μεταφορά των παιδιών',w:'Δίπλα στις πληροφορίες για τον δρόμο και τη μεταφορά.',al:'Ο δρόμος και η άφιξη στην Κατασκήνωση'},
+ {k:'omad',bg:1,d:'--p0028',mx:1800,l:'Οι Ομαδάρχες μας',w:'Ομαδική φωτογραφία στη σελίδα «Στελέχη».',tip:'Οριζόντια ομαδική φωτογραφία.',alt:'Φωτογραφία των ομαδαρχών'},
+ {k:'mag',bg:1,d:'--p0065',mx:1800,l:'Το Μαγειρείο μας',w:'Ομαδική φωτογραφία στη σελίδα «Στελέχη».',tip:'Οριζόντια ομαδική φωτογραφία.',alt:'Φωτογραφία της ομάδας του μαγειρείου'});
+var IMGPG={hero:'oles',p1:'arxiki',p2:'arxiki',p3:'arxiki',p4:'arxiki',mitro:'arxiki',kc1:'kat',kc2:'kat',kc3:'kat',kc4:'kat',kc5:'kat',omad:'steleh',mag:'steleh',cert:'egrafes'};
+IMGS.forEach(function(sl){sl.pg=IMGPG[sl.k]});
+var GAL_MAX=8,VMAP={'--hero':'assets/hero.jpg','--p0898':'assets/p0898.webp','--p0064':'assets/p0064.webp','--p0028':'assets/p0028.webp','--p0065':'assets/p0065.webp'};
+function imgCh(o){return !!(o&&(o.f||(o.L&&o.L.length)))}
+function imgDesc(sl){var o=(C.img||{})[sl.k]||{};return o.alt!=null?o.alt:(sl.alt||(sl.ar?sl.ar[0][1]:''))}
+function imgApply(h,U){if(typeof h!=='string')return h;
+ IMGS.forEach(function(sl){var o=(C.img||{})[sl.k]||{},url=o.f?U(o):sl.d,ua=esc(url);
+  if(sl.v)h=h.replace(new RegExp(sl.v+':url\\("[^"]*"\\)'),function(){return sl.v+':url("'+url.replace(/["\\]/g,'')+'")'});
+  if(sl.k==='hero')h=h.replace(/(<link rel="preload" href=")[^"]*(" as="image" data-img="hero">)/,function(_,a,b){return a+ua+b});
+  if(sl.ar)sl.ar.forEach(function(r){var d=esc(o.alt!=null?o.alt:r[1]);
+   if(r[0].charAt(0)==='-')h=h.replace(new RegExp('(<div class="ph" role="img" aria-label=")[^"]*(" style="background-image:var\\('+r[0]+'\\)">)'),function(_,a,b){return a+d+b});
+   else h=h.replace(new RegExp('(<div class="side '+r[0]+'" role="img" aria-label=")[^"]*(")'),function(_,a,b){return a+d+b})});
+  if(sl.bg)h=h.replace(new RegExp('<div\\b[^>]*\\bdata-img="'+sl.k+'"[^>]*>'),function(t){var bg=o.f?"background-image:url('"+ua+"')":'background-image:var('+sl.d+')';
+   return t.replace(/\bstyle="[^"]*"/,function(){return 'style="'+bg+'"'}).replace(/\baria-label="[^"]*"/,function(){return 'aria-label="'+esc(imgDesc(sl))+'"'})});
+  if(sl.gal)h=h.replace(new RegExp('(<div class="car" id="'+sl.car+'" tabindex="0">)((?:<div class="kslide[^"]*"[^>]*></div>)*)'),function(_,a){
+   var L=o.L&&o.L.length?o.L:null;return a+(L?L.map(function(p){return '<div class="kslide tmpf" style="background-image:url(\''+esc(U(p))+'\')" role="img" aria-label="'+esc(sl.al)+'"></div>'}).join(''):sl.d.map(function(v){return '<div class="kslide tmpf" style="background-image:var('+v+')"></div>'}).join(''))});
+  if(sl.img)h=h.replace(new RegExp('<img\\b[^>]*\\bdata-img="'+sl.k+'"[^>]*>'),function(t){
+   t=t.replace(/\bsrc="[^"]*"/,function(){return 'src="'+ua+'"'}).replace(/\balt="[^"]*"/,function(){return 'alt="'+esc(imgDesc(sl))+'"'});
+   if(sl.dw){var w=sl.dw,hh=sl.dh;if(o.f&&o.w&&o.h){w=Math.min(o.w,640);hh=Math.round(o.h*w/o.w)}t=t.replace(/\bwidth="\d+"/,'width="'+w+'"').replace(/\bheight="\d+"/,'height="'+hh+'"')}
+   if(sl.pos)t=t.replace(/object-position:[^;"]*/,'object-position:'+(o.f?'50% 35%':sl.pos));
+   return t})});
+ return h}
+function imgDefURL(p){if(VMAP[p])p=VMAP[p];if(MODE==='gh')return 'https://raw.githubusercontent.com/'+GH.repo+'/'+GH.head+'/'+p;var f=files[p];return f?(urls[p]||(urls[p]=URL.createObjectURL(f))):''}
+function imgSet(k,o){C.img=C.img||{};if(o&&Object.keys(o).length)C.img[k]=o;else delete C.img[k];if(!Object.keys(C.img).length)delete C.img;dirty++;stats();drawImg()}
+var IMGG=[['oles','Σε όλες τις σελίδες','Το φόντο πίσω από τον τίτλο των σελίδων.'],['arxiki','Αρχική','Οι 4 κυλιόμενες φωτογραφίες μπαίνουν και στο «Γιατί ΘΑΒΩΡ», καθώς και όπου δεν υπάρχει ακόμα δική του φωτογραφία.'],['kat','Η Κατασκήνωση','Μια μικρή συλλογή σε κάθε ενότητα της σελίδας, με έως '+GAL_MAX+' φωτογραφίες η καθεμιά. Οι επισκέπτες τις περνούν με τα βελάκια.'],['steleh','Στελέχη','Οι φωτογραφίες του Αρχηγείου (ένας ένας) αλλάζουν από το κουτί «Στελέχη», μαζί με τα ονόματα.'],['egrafes','Εγγραφές','']],IMGopen={};
+function imgCard(sl){var o=(C.img||{})[sl.k]||{},ch=imgCh(o);
+ if(sl.gal){var L=ch?o.L:null,th=L?L.map(function(p,i){return '<div class="galt"><img src="'+esc(src(p))+'" alt=""><div class="galb"><button type="button" data-galmv="'+sl.k+':'+i+':-1" aria-label="Πιο αριστερά" title="Πιο αριστερά"'+(i?'':' disabled')+'>←</button><button type="button" data-galmv="'+sl.k+':'+i+':1" aria-label="Πιο δεξιά" title="Πιο δεξιά"'+(i<L.length-1?'':' disabled')+'>→</button><button type="button" class="x" data-galx="'+sl.k+':'+i+'" aria-label="Αφαίρεση" title="Αφαίρεση">✕</button></div></div>'}).join(''):sl.d.map(function(v){var u=imgDefURL(v);return '<div class="galt tmp">'+(u?'<img src="'+esc(u)+'" alt="">':'')+'</div>'}).join('');
+  return '<div class="imgc gal'+(ch?' ch':'')+'" data-imgk="'+sl.k+'"><div class="imgi"><b>'+esc(sl.l)+'</b><p class="hint">'+esc(sl.w)+'</p>'+(ch?'<p class="hint">'+L.length+' από '+GAL_MAX+' φωτογραφίες· με τα βελάκια αλλάζει η σειρά.</p>':'<p class="hint galtip">Τώρα δείχνει 3 προσωρινές φωτογραφίες από την αρχική. Με την πρώτη «Προσθήκη» αντικαθίστανται από τις δικές σας.</p>')+'<div class="galg">'+th+'</div>'+
+   '<div class="imga">'+(!ch||L.length<GAL_MAX?'<label class="btn sun"><input type="file" accept="image/*" multiple data-galup="'+sl.k+'" hidden>+ Προσθήκη φωτογραφιών</label>':'')+(ch?'<button type="button" class="btn" data-imgreset="'+sl.k+'">Επαναφορά αρχικών</button>':'')+'</div></div></div>'}
+ var u=o.f?src(o):imgDefURL(sl.d);
+ return '<div class="imgc'+(ch?' ch':'')+'" data-imgk="'+sl.k+'"><div class="imgt'+(sl.k==='mitro'?' tall':'')+'">'+(u?'<img src="'+esc(u)+'" alt="">':'')+(ch?'<span class="imgb">Αλλαγμένη</span>':'')+'</div>'+
+   '<div class="imgi"><b>'+esc(sl.l)+'</b><p class="hint">'+esc(sl.w)+'</p>'+(sl.tip?'<p class="hint imgtip">'+esc(sl.tip)+'</p>':'')+
+   '<div class="imga"><label class="btn sun"><input type="file" accept="image/*" data-imgup="'+sl.k+'" hidden>'+(ch?'Αλλαγή ξανά':'Αλλαγή φωτογραφίας')+'</label>'+(ch?'<button type="button" class="btn" data-imgreset="'+sl.k+'">Επαναφορά αρχικής</button>':'')+'</div>'+
+   '<details class="imgd"><summary>Περιγραφή της φωτογραφίας</summary><p class="hint">Για όσους δεν βλέπουν την εικόνα (αναγνώστες οθόνης) και για τη Google. Μία πρόταση για το τι δείχνει.</p><input type="text" maxlength="200" data-imgalt="'+sl.k+'" value="'+esc(imgDesc(sl))+'"></details></div></div>'}
+function drawImg(){var box=$('#imgList');if(!box)return;$('#imgOld').hidden=!(indexText&&indexText.indexOf('data-img="omad"')<0);
+ [].forEach.call(box.querySelectorAll('details.imgg'),function(d){IMGopen[d.dataset.imgg]=d.open});
+ box.innerHTML=IMGG.map(function(g){var L=IMGS.filter(function(sl){return sl.pg===g[0]});if(!L.length)return '';var nch=L.filter(function(sl){return imgCh((C.img||{})[sl.k])}).length,ng=L.filter(function(sl){return sl.gal}).length,np=L.length-ng,sm=[];
+  if(np)sm.push(np+(np===1?' φωτογραφία':' φωτογραφίες'));if(ng)sm.push(ng+(ng===1?' συλλογή':' συλλογές'));if(nch)sm.push(nch+(nch===1?' αλλαγμένη':' αλλαγμένες'));
+  return '<details class="sec dsec imgg" data-imgg="'+g[0]+'"'+(IMGopen[g[0]]?' open':'')+'><summary class="sech"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg></span><div><h3>'+esc(g[1])+'</h3><p>'+esc(sm.join(' · '))+'</p></div><span class="dchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></summary><div class="dbody">'+(g[2]?'<p class="hint">'+esc(g[2])+'</p>':'')+(g[0]==='steleh'?'<p><button type="button" class="btn" data-gostaff>Ονόματα και φωτογραφίες του Αρχηγείου ›</button></p>':'')+'<div class="imgl">'+L.map(imgCard).join('')+'</div></div></details>'}).join('')}
+function imgGo(k){showTab('img');var c=document.querySelector('[data-imgk="'+k+'"]'),d=c&&c.closest('details');if(d)d.open=true;setTimeout(function(){hFlash(c)},60)}
+function galSet(k,L){var o=Object.assign({},(C.img||{})[k]||{});if(L&&L.length)o.L=L;else delete o.L;imgSet(k,o)}
+document.addEventListener('change',function(e){var g=e.target.closest&&e.target.closest('[data-galup]');if(!g)return;var k=g.getAttribute('data-galup'),sl=IMGS.filter(function(x){return x.k===k})[0],F=[].slice.call(g.files||[]).filter(function(f){return /^image\//.test(f.type)});if(!sl||!F.length)return;
+ var cur=(((C.img||{})[k]||{}).L||[]).slice(),room=GAL_MAX-cur.length;if(F.length>room){alert('Κάθε συλλογή δέχεται έως '+GAL_MAX+' φωτογραφίες. Θα προστεθούν οι πρώτες '+room+'.');F=F.slice(0,room)}
+ var card=g.closest('.imgc');if(card)card.classList.add('busy');
+ F.reduce(function(pr,f){return pr.then(function(){return proc(f,'',sl.mx).then(function(p){cur.push({f:p.f,x:p.x,w:p.w,h:p.h})})})},Promise.resolve()).then(function(){galSet(k,cur)}).catch(function(){if(card)card.classList.remove('busy');if(cur.length)galSet(k,cur);alert('Κάποια φωτογραφία δεν μπόρεσε να ανοίξει. Δοκιμάστε άλλο αρχείο (JPG ή PNG).')})});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-galmv],[data-galx],[data-gostaff]');if(!t)return;
+ if(t.hasAttribute('data-gostaff')){showTab('staff');var d0=document.querySelector('#tab-staff>details');if(d0){d0.open=true;setTimeout(function(){hFlash(d0)},60)}return}
+ var a=(t.getAttribute('data-galmv')||t.getAttribute('data-galx')).split(':'),k=a[0],i=+a[1],L=(((C.img||{})[k]||{}).L||[]).slice();
+ if(t.hasAttribute('data-galx')){var rm=L.splice(i,1)[0];galSet(k,L);undoShow({k:'@gal',msg:'Η φωτογραφία αφαιρέθηκε από τη συλλογή.',fn:function(){var L2=(((C.img||{})[k]||{}).L||[]).slice();L2.splice(Math.min(i,L2.length),0,rm);galSet(k,L2)}});return}
+ var j=i+(+a[2]);if(j<0||j>=L.length)return;var x=L[i];L[i]=L[j];L[j]=x;galSet(k,L)});
+document.addEventListener('change',function(e){var up=e.target.closest&&e.target.closest('[data-imgup]');
+ if(up){var k=up.getAttribute('data-imgup'),sl=IMGS.filter(function(x){return x.k===k})[0],f=up.files&&up.files[0];if(!sl||!f)return;
+  if(!/^image\//.test(f.type)){alert('Επιλέξτε αρχείο φωτογραφίας (π.χ. JPG ή PNG).');return}
+  var card=up.closest('.imgc');if(card)card.classList.add('busy');
+  proc(f,'',sl.mx).then(function(p){var o=Object.assign({},(C.img||{})[k]||{});o.f=p.f;o.x=p.x;o.w=p.w;o.h=p.h;imgSet(k,o)}).catch(function(){if(card)card.classList.remove('busy');alert('Η φωτογραφία δεν μπόρεσε να ανοίξει. Δοκιμάστε άλλο αρχείο (JPG ή PNG).')});return}
+ var al=e.target.closest&&e.target.closest('[data-imgalt]');
+ if(al){var k2=al.getAttribute('data-imgalt'),s2=IMGS.filter(function(x){return x.k===k2})[0],v=al.value.replace(/\s+/g,' ').trim(),o2=Object.assign({},(C.img||{})[k2]||{}),def=s2.alt||(s2.ar?s2.ar[0][1]:'');
+  if(!v||v===def)delete o2.alt;else o2.alt=v;if(JSON.stringify(o2)!==JSON.stringify((C.img||{})[k2]||{}))imgSet(k2,o2)}});
+document.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('[data-imgreset]');if(!r)return;var k=r.getAttribute('data-imgreset'),o=Object.assign({},(C.img||{})[k]||{});delete o.f;delete o.x;delete o.w;delete o.h;delete o.L;imgSet(k,o)});
 /* ---------- Αρχική οθόνη: «Τι θέλετε να κάνετε;» ---------- */
-function showHome(){if(draft)return;hsClear();$('#home').hidden=false;$('#navrow').hidden=true;$('#tabsnav').hidden=true;['arts','albs','reg','staff','txt','ann'].forEach(function(k){$('#tab-'+k).hidden=true});$('#donebox').hidden=true;homeUpd();window.scrollTo(0,0)}
+function showHome(){if(draft)return;hsClear();$('#home').hidden=false;$('#navrow').hidden=true;$('#tabsnav').hidden=true;['arts','albs','reg','staff','txt','img','ann'].forEach(function(k){$('#tab-'+k).hidden=true});$('#donebox').hidden=true;homeUpd();window.scrollTo(0,0)}
 function showTab(k){$('#home').hidden=true;$('#navrow').hidden=false;$('#tabsnav').hidden=true;var b=document.querySelector('.tabs [data-tab="'+k+'"]');if(b)b.click();window.scrollTo(0,0)}
 $('#home').addEventListener('click',function(e){var t=e.target.closest('[data-home]');if(t)showTab(t.getAttribute('data-home'))});
 $('#goHome').addEventListener('click',showHome);
@@ -1465,12 +1593,14 @@ var HSEC=[
  ['#tab-reg>details:nth-of-type(5)','Εγγραφές','όροι κανονισμός κανόνες προϋποθέσεις',hSec('reg','#tab-reg>details:nth-of-type(5)')],
  ['#tab-staff>details:nth-of-type(1)','Στελέχη','αρχηγός υπαρχηγός πνευματικός στελέχη ονόματα φωτογραφίες',hSec('staff','#tab-staff>details:nth-of-type(1)')],
  ['#tab-staff>details:nth-of-type(2)','Στελέχη','email mail ηλεκτρονικό ταχυδρομείο μηνύματα φόρμα επικοινωνία',hSec('staff','#tab-staff>details:nth-of-type(2)')],
+ ['Βασικές φωτογραφίες','Φωτογραφίες σχεδίου','φωτογραφίες φωτογραφία σχέδιο εξώφυλλο φόντο επικεφαλίδα κυλιόμενες αρχική εικόνα εικόνες αλλαγή',hTab('img')],
  ['Κείμενα σελίδων','Κείμενα','κείμενο κείμενα διόρθωση λάθος ορθογραφικό τίτλος παράγραφος σελίδα',hTab('txt')],
  ['#tab-ann>details','Ανακοίνωση','ανακοίνωση λωρίδα κίτρινη ειδοποίηση μήνυμα σημαντικό',hSec('ann','#tab-ann>details')],
  ['Ενημέρωση σχεδίου (νέο index.html)','Κάτω κάτω σε κάθε ενότητα','σχέδιο index html αρχείο ενημέρωση',function(){showTab('arts');setTimeout(function(){hFlash($('#tplbox'))},60)}]
 ];
 function hIdx(){var I=[];
  HSEC.forEach(function(e){var t=e[0].charAt(0)==='#'?hTitle(e[0]):e[0];if(t)I.push({g:0,t:t,s:e[1],k:e[2],go:e[3]})});
+ IMGS.forEach(function(sl){I.push({g:0,t:sl.l,s:'Βασικές φωτογραφίες · '+((IMGG.filter(function(g){return g[0]===sl.pg})[0]||[])[1]||''),k:sl.w+' φωτογραφία φωτογραφίες'+(sl.gal?' συλλογή κατασκήνωση':''),go:function(){imgGo(sl.k)}})});
  if((C.trash||[]).length)I.push({g:0,t:'Κάδος',s:'Άρθρα · διαγραμμένες αναρτήσεις',k:'διαγραφή διαγραμμένα σβησμένα επαναφορά',go:function(){showTab('arts');trashOpen=true;renderArts();setTimeout(function(){hFlash(document.querySelector('.trash'))},60)}});
  C.articles.forEach(function(a){I.push({g:1,t:a.title||'(χωρίς τίτλο)',s:(a.type||'')+' · '+fmt(a.date)+(a.dr?' · πρόχειρο':atFut(a)?' · προγραμματισμένο':''),k:(a.dr?'πρόχειρο ':'')+(atFut(a)?'προγραμματισμένο ':''),b:tPlain(a.html||a.text||''),go:hArt(a)})});
  Object.keys(ALB).forEach(function(k){var L=C.albums[k]||[];I.push({g:2,t:ALB[k],s:'Άλμπουμ · '+albN(L.length),k:'άλμπουμ',go:hAlb(k)});
@@ -1483,7 +1613,7 @@ function hIdx(){var I=[];
   I.push({g:4,t:p,s:hWhere(el,k),k:'',go:hTxt(k),tx:1})});
  return I}
 function hWhere(el,k){var pg=PAGES[k.split('.')[0]]||'',v=el.closest('.view')||el.closest('footer'),sec='';
- if(v){var hs=[].filter.call(v.querySelectorAll('h2,h3'),function(h){return h!==el&&!h.contains(el)&&(h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)});if(hs.length)sec=hs[hs.length-1].textContent.trim()}
+ if(v&&!/^H[2-4]$/.test(el.tagName)){var hs=[].filter.call(v.querySelectorAll('h2,h3'),function(h){return h!==el&&!h.contains(el)&&(h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)});if(hs.length)sec=hs[hs.length-1].textContent.trim()}
  return 'Κείμενο · '+pg+(sec&&sec!==pg?' · '+sec:'')}
 function hMark(t,Q){t=String(t);var n=nz(t);if(n.length!==t.length)return esc(t);var m=new Array(t.length);Q.forEach(function(q){var i=n.indexOf(q);while(i>=0){for(var j=i;j<i+q.length;j++)m[j]=1;i=n.indexOf(q,i+q.length)}});
  var o='',on=false;for(var i=0;i<t.length;i++){if(!!m[i]!==on){o+=on?'</mark>':'<mark>';on=!on}o+=esc(t.charAt(i))}return o+(on?'</mark>':'')}
@@ -1518,6 +1648,7 @@ function homeUpd(){if(!$('#home')||$('#home').hidden)return;try{
  var n=C.articles.length,nd=C.articles.filter(function(a){return a.dr}).length,ns=C.articles.filter(function(a){return !a.dr&&atFut(a)}).length;
  chip('arts',n+(n===1?' ανάρτηση':' αναρτήσεις')+(nd?' · '+nd+(nd===1?' πρόχειρο':' πρόχειρα'):'')+(ns?' · '+ns+' προγραμματισμέν'+(ns===1?'η':'ες'):''));
  var na=Object.keys(ALB).length,np=0;Object.keys(ALB).forEach(function(k){np+=(C.albums[k]||[]).length});chip('albs',na+' άλμπουμ · '+np+(np===1?' φωτογραφία':' φωτογραφίες'));
+ var ni=Object.keys(C.img||{}).filter(function(k){return imgCh(C.img[k])}).length;chip('img',ni?ni+(ni===1?' αλλαγή':' αλλαγές'):'Οι αρχικές φωτογραφίες του σχεδίου',ni&&indexText.indexOf('data-img="omad"')<0?'warn':'');
  var R=regCur(),st=R.st;chip('reg','Αιτήσεις: '+(st==='open'?'ανοιχτές':st==='closed'?'έκλεισαν':'δεν άνοιξαν ακόμα')+' · '+R.y,st==='open'?'ok':'');
  if(indexText.indexOf('data-tt=')<0)chip('txt','Χρειάζεται το νέο σχέδιο (index.html)','warn');else{var nt=Object.keys(C.txt||{}).length;chip('txt',nt?nt+(nt===1?' αλλαγμένο κείμενο':' αλλαγμένα κείμενα'):'Καμία αλλαγή')}
  var A=C.ann||{},past=A.to&&new Date(A.to+'T23:59:59')<new Date();chip('ann',A.on&&A.t&&!past?'Εμφανίζεται τώρα':'Δεν εμφανίζεται',A.on&&A.t&&!past?'on':'');
@@ -1547,7 +1678,7 @@ function pvArticle(){var keep=draft;draft=JSON.parse(JSON.stringify(keep));try{
  if(!draft.id)draft.id=1;return draft}finally{draft=keep}}
 function pvOpen(){if(!draft)return;closeTips();var a=pvArticle(),T=JSON.parse(JSON.stringify(C));delete a.dr;delete a.at;T.articles=T.articles.filter(function(x){return x.id!==a.id}).concat([a]);
  var M={};(a.photos||[]).concat((a.videos||[]).map(function(v){return v&&typeof v==='object'&&v.p}).filter(Boolean)).forEach(function(p){var b='photos/'+encodeURIComponent(p.f),x='.'+(p.x||'webp');M[b+x]=src(p);M[b+'_t'+x]=src(p,1)});
- var i=indexText.indexOf(TAG_OPEN),j=indexText.indexOf('<\/script>',i),h=indexText.slice(0,i+TAG_OPEN.length)+JSON.stringify(T).replace(/</g,'\\u003c')+indexText.slice(j);
+ var i=indexText.indexOf(TAG_OPEN),j=indexText.indexOf('<\/script>',i),h=indexText.slice(0,i+TAG_OPEN.length)+JSON.stringify(T).replace(/</g,'\\u003c')+indexText.slice(j);h=imgApply(h,function(o){return src(o)});
  h=h.replace("function ph(p,t){return 'photos/'",function(){return "function ph(p,t){var k='photos/'+encodeURIComponent(p.f)+(t?'_t':'')+'.'+(p.x||'webp');if(window.__PV&&window.__PV[k])return window.__PV[k];return 'photos/'"});
  var head='<script>window.__PV='+JSON.stringify(M).replace(/</g,'\\u003c')+';try{var g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==="thavor-cookies"?"no":g.call(this,k)}}catch(e){}<\/script><style>#ckbar{display:none!important}</style>';
  h=h.replace(/\bassets\/[\w.-]+\.(?:png|jpe?g|webp|svg|woff2?)/g,function(p){if(MODE==='gh')return 'https://raw.githubusercontent.com/'+GH.repo+'/'+GH.head+'/'+p;var f=files[p];return f?(urls[p]||(urls[p]=URL.createObjectURL(f))):p});
@@ -1570,9 +1701,9 @@ function zip(entries){var te=new TextEncoder(),parts=[],cen=[],off=0,d=new Date(
  var cs=cen.reduce(function(a,b){return a+b.length},0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,entries.length,true);z.setUint16(10,entries.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
  return new Blob(parts.concat(cen,[new Uint8Array(z.buffer)]),{type:'application/zip'});}
 function bytes(b){return b.arrayBuffer().then(function(a){return new Uint8Array(a)})}
-function buildIndex(){var vok=indexText.indexOf('function vpos(')>=0,json=JSON.stringify(C,function(k,v){return k==='videos'&&!vok&&Array.isArray(v)?v.map(function(x){return x&&typeof x==='object'&&x.y?x.y:x}):v}).replace(/</g,'\\u003c'),i=indexText.indexOf(TAG_OPEN),j=indexText.indexOf('<\/script>',i);return indexText.slice(0,i+TAG_OPEN.length)+json+indexText.slice(j)}
+function buildIndex(){var vok=indexText.indexOf('function vpos(')>=0,json=JSON.stringify(C,function(k,v){return k==='videos'&&!vok&&Array.isArray(v)?v.map(function(x){return x&&typeof x==='object'&&x.y?x.y:x}):v}).replace(/</g,'\\u003c'),i=indexText.indexOf(TAG_OPEN),j=indexText.indexOf('<\/script>',i);return imgApply(indexText.slice(0,i+TAG_OPEN.length)+json+indexText.slice(j),function(o){return 'photos/'+o.f+'.'+(o.x||'webp')})}
 function refs(){var R={};function ph(p){R['photos/'+p.f+'.'+(p.x||'webp')]=p;R['photos/'+p.f+'_t.'+(p.x||'webp')]=p}
- C.articles.forEach(function(a){(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});Object.keys(C.albums).forEach(function(k){(C.albums[k]||[]).forEach(ph)});if(C.staff&&C.staff.r)C.staff.r.forEach(function(o){if(o&&o.p)ph(o.p)});if(C.reg&&C.reg.med&&C.reg.med.f)R['files/'+C.reg.med.f]=C.reg.med;(C.trash||[]).forEach(function(t){var a=t.a||{};(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});return R}
+ C.articles.forEach(function(a){(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});Object.keys(C.albums).forEach(function(k){(C.albums[k]||[]).forEach(ph)});if(C.staff&&C.staff.r)C.staff.r.forEach(function(o){if(o&&o.p)ph(o.p)});if(C.reg&&C.reg.med&&C.reg.med.f)R['files/'+C.reg.med.f]=C.reg.med;if(C.img)Object.keys(C.img).forEach(function(k){var o=C.img[k];if(o&&o.f)ph(o);if(o&&o.L)o.L.forEach(ph)});(C.trash||[]).forEach(function(t){var a=t.a||{};(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});return R}
 function summary(){var n=C.articles.length;return 'Ενημέρωση περιεχομένου από το εργαλείο διαχείρισης ('+n+(n===1?' ανάρτηση':' αναρτήσεις')+')'}
 function merge(R){/* R: το περιεχόμενο όπως είναι τώρα στο site. Κρατά τις αλλαγές του άλλου και προσθέτει τις δικές μας */
  function by(a){var o={};(a||[]).forEach(function(x){o[x.id]=x});return o}
@@ -1587,6 +1718,7 @@ function merge(R){/* R: το περιεχόμενο όπως είναι τώρα
  ['reg','ann','staff','mail','terms','alb'].forEach(function(k){var v=JSON.stringify(C0[k])!==JSON.stringify(C[k])?C[k]:R[k];if(v!=null)res[k]=v});
  if(res.alb){var ks={};res.alb.forEach(function(a){ks[a.k]=1});Object.keys(res.albums).forEach(function(k){if(!ks[k])delete res.albums[k]})}
  (function(){var bt=C0.txt||{},mt=C.txt||{},o=Object.assign({},R.txt||{});Object.keys(Object.assign({},bt,mt)).forEach(function(k){if(JSON.stringify(bt[k])!==JSON.stringify(mt[k])){if(mt[k]===undefined)delete o[k];else o[k]=mt[k]}});if(Object.keys(o).length)res.txt=o})();
+ (function(){var bi=C0.img||{},mi=C.img||{},o=Object.assign({},R.img||{});Object.keys(Object.assign({},bi,mi)).forEach(function(k){if(JSON.stringify(bi[k])!==JSON.stringify(mi[k])){if(mi[k]===undefined)delete o[k];else o[k]=mi[k]}});if(Object.keys(o).length)res.img=o})();
  function byT(L){var o={};(L||[]).forEach(function(t){if(t&&t.a)o[t.a.id]=t});return o}
  var tb=byT(C0.trash),tm=byT(C.trash),tt=byT(R.trash),to=Object.assign({},tt);Object.keys(tm).forEach(function(id){if(!tb[id]||JSON.stringify(tb[id])!==JSON.stringify(tm[id]))to[id]=tm[id]});Object.keys(tb).forEach(function(id){if(!tm[id])delete to[id]});
  Object.keys(to).forEach(function(id){if(out[id])delete to[id]});var tl=Object.keys(to).map(function(id){return to[id]}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});if(tl.length)res.trash=tl;
@@ -1618,12 +1750,16 @@ function sealImg(){return sealP||(sealP=new Promise(function(res){var i=new Imag
 function shareImg(blob){return Promise.all([bitmap(blob),sealImg()]).then(function(r){var b=r[0],sl=r[1],W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),k=Math.max(W/b.width,H/b.height),w=b.width*k,h=b.height*k;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(b,(W-w)/2,(H-h)/2,w,h);
  if(sl){x.save();x.shadowColor='rgba(0,0,0,.32)';x.shadowBlur=18;x.shadowOffsetY=5;x.drawImage(sl,34,34,150,150);x.restore()}
  return new Promise(function(res){c.toBlob(function(bl){res(bl)},'image/jpeg',.82)})})}
+/* Σελίδα κοινοποίησης για προγραμματισμένη ανάρτηση: γενικά στοιχεία του site, ώστε να μη φαίνεται τίποτα πριν την ώρα της. Γράφεται κανονικά στην επόμενη δημοσίευση μετά την ώρα αυτή. */
+function cardSoon(a,B){var url=B+'nea/'+a.id+'.html',back='../#arthro-'+a.id,T='Κατασκήνωση Ι.Μ. Αργολίδος ΘΑΒΩΡ';
+ return '<!DOCTYPE html>\n<html lang="el"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n<title>'+T+'</title>\n<link rel="canonical" href="'+esc(url)+'">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="el_GR">\n<meta property="og:site_name" content="'+T+'">\n<meta property="og:title" content="'+T+'">\n<meta property="og:url" content="'+esc(url)+'">\n<meta property="og:image" content="'+esc(B+'og-image.jpg')+'">\n<meta name="twitter:card" content="summary_large_image">\n'+
+ '<scr'+'ipt>location.replace('+JSON.stringify(back)+')<\/script>\n</head><body><p><a href="'+esc(back)+'">Η Κατασκήνωση «ΘΑΒΩΡ»</a></p></body></html>\n'}
 function cards(have,B){var up=[],keep={'sitemap.xml':1},te=new TextEncoder();
- var jobs=C.articles.map(function(a){if(a.dr)return null;var P=(a.photos||[])[0],jp='nea/'+a.id+'.jpg';keep['nea/'+a.id+'.html']=1;
+ var jobs=C.articles.map(function(a){if(a.dr||atFut(a))return null;var P=(a.photos||[])[0],jp='nea/'+a.id+'.jpg';keep['nea/'+a.id+'.html']=1;
   if(!P){if(a.og)delete a.og;return null}keep[jp]=1;if(have[jp]&&a.og===ogKey(P))return null;
   return function(){return photoBlob(P,have).then(shareImg).then(function(bl){if(!bl)return;a.og=ogKey(P);up.push({path:jp,get:function(){return bytes(bl)}})}).catch(function(){if(a.og!==ogKey(P))delete a.og})}}).filter(Boolean);
  return jobs.reduce(function(pr,j){return pr.then(j)},Promise.resolve()).then(function(){
-  var files=C.articles.filter(function(a){return !a.dr}).map(function(a){return {path:'nea/'+a.id+'.html',u:te.encode(card(a,B))}});files.push({path:'sitemap.xml',u:te.encode(sitemap(B))});
+  var files=C.articles.filter(function(a){return !a.dr}).map(function(a){return {path:'nea/'+a.id+'.html',u:te.encode(atFut(a)?cardSoon(a,B):card(a,B))}});files.push({path:'sitemap.xml',u:te.encode(sitemap(B))});
   return Promise.all(files.map(function(f){return gitSha(f.u).then(function(sh){if(!sh||have[f.path]!==sh)up.push({path:f.path,get:function(){return Promise.resolve(f.u)}})})}))})
  .then(function(){return {up:up,keep:keep}})}
 function shareUrl(a){return siteBase()+'nea/'+a.id+'.html'}
@@ -1667,7 +1803,7 @@ $('#save').addEventListener('click',function(){
  purgeTrash();
  if(C.articles.some(function(a){return !a.dr&&atFut(a)})&&indexText.indexOf('a.at&&Date.parse(a.at)')<0){alert('Υπάρχουν προγραμματισμένες αναρτήσεις, αλλά το σχέδιο του site (index.html) είναι παλιό και θα τις έδειχνε αμέσως. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}
  if((C.staff||C.mail||C.terms||(C.reg&&(C.reg.c||C.reg.med||(C.reg.p||[]).some(function(p){return p.sx}))))&&indexText.indexOf('C.staff')<0){alert('Αλλάξατε Εγγραφές ή Στελέχη, αλλά το σχέδιο του site (index.html) είναι παλιό και δεν θα δείξει τις αλλαγές. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}
- if(C.alb&&indexText.indexOf('window.__ALB')<0){alert('Αλλάξατε τα άλμπουμ, αλλά το σχέδιο του site (index.html) είναι παλιό και δεν θα τα δείξει. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}
+ if(C.img&&Object.keys(C.img).length&&indexText.indexOf('data-img="omad"')<0){alert('Αλλάξατε βασικές φωτογραφίες, αλλά το σχέδιο του site (index.html) είναι παλιό και δεν θα τις δείξει. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}  if(C.alb&&indexText.indexOf('window.__ALB')<0){alert('Αλλάξατε τα άλμπουμ, αλλά το σχέδιο του site (index.html) είναι παλιό και δεν θα τα δείξει. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}
  if(C.txt&&Object.keys(C.txt).length&&indexText.indexOf('data-tt=')<0){alert('Αλλάξατε κείμενα σελίδων, αλλά το σχέδιο του site (index.html) είναι παλιό και δεν θα τα δείξει. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}
  if((C.reg||C.ann)&&indexText.indexOf('var R=C.reg')<0){alert('Αλλάξατε τις Εγγραφές ή την Ανακοίνωση, αλλά το σχέδιο του site (index.html) είναι παλιό και δεν θα τις δείξει. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}
  if(C.articles.some(function(a){return a.dr})&&indexText.indexOf('return !a.dr')<0){alert('Υπάρχουν πρόχειρα, αλλά το σχέδιο του site (index.html) είναι παλιό και θα τα έδειχνε σε όλους. Περάστε πρώτα το νέο index.html από την «Ενημέρωση σχεδίου» (κάτω κάτω στη σελίδα) και μετά δημοσιεύστε.');return}
