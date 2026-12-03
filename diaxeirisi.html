@@ -950,7 +950,7 @@ function renderAlbs(){
   var own=(C.albums[k]||[]),fromA=[];C.articles.forEach(function(a){if(a.album===k)(a.photos||[]).forEach(function(p){fromA.push({p:p,t:a.title+(a.dr?' (πρόχειρο)':'')})})});
   var tot=own.length+fromA.length,op=openAlb===k,nc=own.filter(function(p){return p.c}).length;
   var strip=own.slice(0,6).map(function(p){return '<img src="'+src(p,1)+'" alt="" loading="lazy">'}).join('')+(own.length>6?'<span class="more">+'+(own.length-6)+'</span>':'');
-  var h='<div class="card alb albx'+(op?' open':'')+'"><button type="button" class="albh" data-albopen="'+k+'" aria-expanded="'+(op?'true':'false')+'"><span class="at"><b>'+esc(ALB[k])+'</b><small>'+(tot?albN(tot)+(nc?' · '+nc+' με λεζάντα':''):'Καμία φωτογραφία ακόμη')+'</small></span>'+(op?'':'<span class="strip" aria-hidden="true">'+strip+'</span>')+'<span class="chev">'+CHEV+'</span></button>';
+  var h='<div class="card alb albx'+(op?' open':'')+'"><button type="button" class="albh" data-albopen="'+k+'" aria-expanded="'+(op?'true':'false')+'"><span class="at"><b>'+esc(ALB[k])+'</b><small>'+(tot?albN(tot)+(nc?' · '+nc+' με λεζάντα':''):'Καμία φωτογραφία ακόμη')+'</small></span>'+'<span class="chev">'+CHEV+'</span></button>';
   if(op){
    var lim=albAll[k]?own.length:Math.min(own.length,24);
    h+='<div class="albb"><div class="albtools"><label class="btn sm sun">+ Προσθήκη φωτογραφιών<input type="file" accept="image/*" multiple hidden data-alb="'+k+'"></label>'+(own.length?'<p class="hint">Πατήστε μια φωτογραφία για λεζάντα, αλλαγή θέσης ή αφαίρεση.</p>':'')+'</div>'+
