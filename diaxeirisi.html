@@ -537,24 +537,8 @@ textarea.txin{min-height:0}
 .chip:empty{display:none}
 .chip.warn{background:#fff1ef;color:#a3261c}.chip.ok{background:#e5f3ea;color:#1f5e3b}.chip.on{background:#fff3c4;color:#6b4f00}
 .tile .chip{display:none!important}
-/* ιστορικό δημοσιεύσεων */
-.hlist{display:grid;gap:0;margin:4px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.hrow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;padding:11px 14px;border-top:1px solid var(--line);background:var(--surface)}
-.hrow:first-child{border-top:0}
-.hrow time{font-size:.85rem;color:var(--muted,#5b6b70);font-variant-numeric:tabular-nums;line-height:1.35}
-.hrow b{display:block;font-size:.95rem}
-.hrow span{display:block;font-size:.88rem;color:var(--muted,#5b6b70);line-height:1.4;overflow-wrap:anywhere}
-.hrow.hk b{font-weight:600}
-.hday{padding:7px 14px;background:#f1f6f7;font-size:.8rem;font-weight:700;color:var(--muted,#5b6b70);border-top:1px solid var(--line)}
-.hday:first-child{border-top:0}
-.hmore{margin:12px 0 0;font-size:.9rem}.hmore a{color:var(--sea);font-weight:700}
 #keyWarn .btn{margin:8px 0 0}
 #keyWarn.bad{background:#fdecee;border-color:#f3c2c8}
-@media (max-width:640px){.hrow{grid-template-columns:1fr;gap:2px}
- .top{flex-wrap:wrap;row-gap:8px;column-gap:10px}.top>div:first-child{flex:1 1 50%;min-width:0}
- .who{display:contents}.who #stats{display:none}.top>div:first-child{flex-basis:100%}
- .who .btn{flex:1 1 26%;min-height:34px;padding:6px 8px;font-size:.84rem}
- .who .btn svg{display:none}}
 
 /* λεπτή μπάρα δημοσίευσης */
 .savebar{flex-wrap:nowrap;gap:10px;padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
@@ -796,7 +780,7 @@ details.imgg .imgl{margin-top:8px}
 </style>
 </head>
 <body>
-<header class="top"><div><b>Διαχείριση περιεχομένου</b><span>Κατασκήνωση «ΘΑΒΩΡ»</span></div><div class="who"><span id="stats"></span><button type="button" class="btn sm keysb" id="keysBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Κλειδιά<i class="kdot" hidden></i></button><button type="button" class="btn sm" id="histBtn" hidden title="Ποιος δημοσίευσε τι και πότε"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>Ιστορικό</button><button type="button" class="btn sm" id="logout" hidden>Αποσύνδεση</button></div></header>
+<header class="top"><div><b>Διαχείριση περιεχομένου</b><span>Κατασκήνωση «ΘΑΒΩΡ»</span></div><div class="who"><span id="stats"></span><button type="button" class="btn sm keysb" id="keysBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Κλειδιά<i class="kdot" hidden></i></button><button type="button" class="btn sm" id="logout" hidden>Αποσύνδεση</button></div></header>
 <main>
 <div id="inst" class="inst" hidden><div class="it"><img src="diaxeirisi-192.png" alt=""><div><b>Βάλτε τη Διαχείριση στο κινητό σας</b><span id="instTxt">Θα ανοίγει από την οθόνη σας σαν εφαρμογή, σε πλήρη οθόνη.</span></div></div><div class="ib"><button type="button" class="btn sm primary" id="instGo" hidden>Εγκατάσταση</button><button type="button" class="btn sm" id="instX" aria-label="Να μην εμφανιστεί ξανά">Όχι, ευχαριστώ</button></div></div>
 
@@ -973,9 +957,6 @@ details.imgg .imgl{margin-top:8px}
 <div id="keysD" class="albd" hidden role="dialog" aria-modal="true" aria-labelledby="keysT"><div class="adbox txbox">
  <div class="adhead"><div><b id="keysT">Κλειδιά πρόσβασης</b><small>Πότε λήγει το κλειδί κάθε εθελοντή</small></div><button type="button" class="adx" id="keysX" aria-label="Κλείσιμο">✕</button></div>
  <div class="adbody" id="keysB"></div></div></div>
-<div id="histD" class="albd" hidden role="dialog" aria-modal="true" aria-labelledby="histT"><div class="adbox txbox">
-  <div class="adhead"><div><b id="histT">Ιστορικό δημοσιεύσεων</b><small>Ποιος δημοσίευσε τι και πότε</small></div><button type="button" class="adx" id="histX" aria-label="Κλείσιμο">✕</button></div>
-  <div class="adbody" id="histB"></div></div></div>
 <div id="undo" class="undo" hidden role="status"><span></span><button type="button">Αναίρεση</button></div>
 <div class="savebar" id="savebar" hidden><span id="chg">Δεν υπάρχουν αλλαγές</span><button type="button" class="btn sm undoall" id="undoAll" hidden aria-label="Αναίρεση όλων">Αναίρεση<span class="chx"> όλων</span></button><button type="button" class="btn sun" id="save" disabled>Αποθήκευση του site (ZIP)</button></div>
 
@@ -1847,55 +1828,6 @@ var _kWarn52=kWarn;kWarn=function(){_kWarn52();var w=$('#keyWarn');if(!w)return;
  w.hidden=false};
 document.addEventListener('click',function(e){if(e.target.closest('[data-kopen]')){var k=$('#keysBtn');if(k)k.click()}});
 
-/* ---------- (2) Ιστορικό δημοσιεύσεων ---------- */
-var HISEC={articles:'Άρθρα',albums:'Πολυμέσα',alb:'Πολυμέσα',reg:'Εγγραφές',ann:'Ανακοίνωση',staff:'Στελέχη',mail:'Στελέχη',omad:'Στελέχη',mag:'Στελέχη',
- terms:'Νομικά κείμενα',gdpr:'Νομικά κείμενα',sec:'Σελίδες & ενότητες',pages:'Σελίδες & ενότητες',seo:'Google & κοινοποίηση',txt:'Κείμενα',txx:'Κείμενα',img:'Φωτογραφίες'};
-function hs1(t){return String(t==null?'':t).replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').trim()}
-function hCut(t,n){t=hs1(t);return t.length>n?t.slice(0,n-1)+'…':t}
-function hWho(){var me=null;try{me=kMe()}catch(e){}return hs1(me&&me.n||'')}
-function hWhat(){var A=C||{},B=C0||{},out=[],seen={};
- try{var bo={},mo={};(B.articles||[]).forEach(function(x){bo[x.id]=x});(A.articles||[]).forEach(function(x){mo[x.id]=x});
-  var nw=[],ed=0,dl=0;Object.keys(mo).forEach(function(id){if(!bo[id])nw.push(mo[id]);else if(JSON.stringify(bo[id])!==JSON.stringify(mo[id]))ed++});
-  Object.keys(bo).forEach(function(id){if(!mo[id])dl++});
-  var p=[];nw.slice(0,2).forEach(function(x){p.push('νέο «'+hCut(x.title||'χωρίς τίτλο',60)+'»')});if(nw.length>2)p.push('+'+(nw.length-2)+' νέα ακόμη');
-  if(ed)p.push(ed===1?'1 διόρθωση':ed+' διορθώσεις');if(dl)p.push(dl===1?'1 διαγραφή':dl+' διαγραφές');
-  if(p.length){out.push('Άρθρα: '+p.join(', '));seen['Άρθρα']=1}}catch(e){}
- Object.keys(Object.assign({},A,B)).forEach(function(k){if(k==='v'||k==='articles')return;
-  if(JSON.stringify(A[k]===undefined?null:A[k])===JSON.stringify(B[k]===undefined?null:B[k]))return;
-  var l=HISEC[k]||'Άλλες ρυθμίσεις';if(!seen[l]){seen[l]=1;out.push(l)}});
- if(tplNew&&!seen['Σχέδιο site'])out.push('Σχέδιο site');
- return out}
-var _summary52=summary;summary=function(){var w=hWho(),L=[];try{L=hWhat()}catch(e){}
- var first='Δημοσίευση'+(w?' από '+w:'')+(L.length?': '+hCut(L.join(' · '),120):'');
- return first+'\n\n'+_summary52()+'\n'+(w?'Εθελοντής: '+w+'\n':'')+(L.length?'Αλλαγές: '+L.join(' · ')+'\n':'')};
-function hParse(c){var m=String(c.commit&&c.commit.message||''),L=m.split('\n'),first=L[0]||'',r={when:(c.commit&&(c.commit.committer||c.commit.author)||{}).date||'',who:'',what:'',k:''};
- var w=/(?:^|\n)Εθελοντής: (.+)/.exec(m),a=/(?:^|\n)Αλλαγές: (.+)/.exec(m);
- if(w)r.who=w[1].trim();
- if(/^Κλειδιά πρόσβασης/.test(first)){r.what='Λίστα κλειδιών (όνομα ή ημερομηνία λήξης)';r.k='hk'}
- else if(a)r.what=a[1].trim();
- else if(/^Δημοσίευση/.test(first)||/^Ενημέρωση περιεχομένου από το εργαλείο/.test(first))r.what='Δημοσίευση από τη Διαχείριση';
- else{r.what='Αλλαγή απευθείας στο GitHub: '+hCut(first,80);r.k='hk';if(!r.who)r.who=hs1(c.commit&&c.commit.author&&c.commit.author.name||'')}
- if(!r.who)r.who=/^Ενημέρωση περιεχομένου από το εργαλείο/.test(first)?'—':'Χωρίς όνομα';
- return r}
-function hDay(d){try{var t=new Date(),y=new Date();y.setDate(t.getDate()-1);
- if(d.toDateString()===t.toDateString())return 'Σήμερα';if(d.toDateString()===y.toDateString())return 'Χθες';
- return new Intl.DateTimeFormat('el-GR',{weekday:'long',day:'numeric',month:'long',year:d.getFullYear()===t.getFullYear()?undefined:'numeric'}).format(d)}catch(e){return d.toISOString().slice(0,10)}}
-function hTime(d){try{return new Intl.DateTimeFormat('el-GR',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d)}catch(e){return ''}}
-function hLoad(){var B=$('#histB');B.innerHTML='<p class="hint">Φόρτωση…</p>';
- api('commits?sha='+encodeURIComponent(GH.branch)+'&per_page=30').then(function(list){
-  if(!Array.isArray(list)||!list.length){B.innerHTML='<p class="hint">Δεν βρέθηκαν δημοσιεύσεις.</p>';return}
-  var h='',last='';
-  list.forEach(function(c){var r=hParse(c),d=new Date(r.when),ok=!isNaN(d),day=ok?hDay(d):'';
-   if(day!==last){h+='<div class="hday">'+esc(day)+'</div>';last=day}
-   h+='<div class="hrow '+r.k+'"><time'+(ok?' datetime="'+esc(r.when)+'"':'')+'>'+esc(ok?hTime(d):'')+'</time><div><b>'+esc(r.who)+'</b><span>'+esc(r.what)+'</span></div></div>'});
-  B.innerHTML='<p class="hint">Οι τελευταίες '+list.length+' αλλαγές στο site, πιο πρόσφατες πρώτα. Το όνομα είναι αυτό που έχει το κλειδί στα «Κλειδιά»· αν βλέπετε «Χωρίς όνομα», δώστε όνομα στο κλειδί σας από εκεί.</p>'+
-   '<div class="hlist">'+h+'</div><p class="hmore"><a href="https://github.com/'+esc(GH.repo)+'/commits/'+esc(encodeURIComponent(GH.branch))+'" target="_blank" rel="noopener">Όλο το ιστορικό στο GitHub ↗</a></p>'},
- function(e){B.innerHTML='<p class="note">Δεν φορτώθηκε το ιστορικό'+(e&&e.status===0?' (δεν υπάρχει σύνδεση στο internet)':'')+'. Δοκιμάστε ξανά σε λίγο.</p>'})}
-function hClose(){$('#histD').hidden=true;document.body.style.overflow=''}
-$('#histBtn').addEventListener('click',function(){if(MODE!=='gh'||!GH)return;$('#histD').hidden=false;document.body.style.overflow='hidden';hLoad()});
-$('#histX').addEventListener('click',hClose);$('#histD').addEventListener('click',function(e){if(e.target===$('#histD'))hClose()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#histD').hidden)hClose()});
-var _kInit52=kInit;kInit=function(){_kInit52();if(MODE==='gh'&&GH)$('#histBtn').hidden=false};
 
 /* κουμπί «Δείτε το site»: πάντα στη διεύθυνση του site (ή στη δική του διεύθυνση, αν έχει) */
 function siteLinkSet(){var a=$('#siteLink');if(!a)return;var u=siteBase();a.hidden=!u;if(u)a.href=u}
@@ -2136,7 +2068,7 @@ function kWarn(){var bad=KR.k.filter(function(x){var n=kDays(x.e);return n!=null
  var L=bad.map(function(x){return '«'+esc(x.n||'χωρίς όνομα')+'» '+esc(kText(x.e))+(x.id===KID?' (αυτό που χρησιμοποιείτε τώρα)':'')});if(ne!=null&&ne<=30)L.unshift('Το κλειδί που χρησιμοποιείτε τώρα '+esc(kText(KEXP)));
  var w=$('#keyWarn');if(w)w.hidden=true;$('#keysBtn').title=L.length?'Κάποιο κλειδί λήγει σύντομα':'';
  $('#keysBtn .kdot').hidden=!L.length}
-function kSave(quiet){var body={message:'Κλειδιά πρόσβασης: ενημέρωση λίστας (χωρίς τα ίδια τα κλειδιά)'+(hWho()?'\n\nΕθελοντής: '+hWho():''),content:b64(new TextEncoder().encode(JSON.stringify(KR,null,1)+'\n')),branch:GH.branch};if(KSHA)body.sha=KSHA;
+function kSave(quiet){var body={message:'Κλειδιά πρόσβασης: ενημέρωση λίστας (χωρίς τα ίδια τα κλειδιά)',content:b64(new TextEncoder().encode(JSON.stringify(KR,null,1)+'\n')),branch:GH.branch};if(KSHA)body.sha=KSHA;
  return api('contents/'+KF,{method:'PUT',body:body}).then(function(r){KSHA=r.content&&r.content.sha;var pr=r.commit&&r.commit.parents&&r.commit.parents[0]&&r.commit.parents[0].sha;if(r.commit&&r.commit.sha&&pr&&pr===GH.head)GH.head=r.commit.sha;kWarn();if(!quiet)kDraw('Αποθηκεύτηκε.')},function(e){kWarn();if(!quiet)kDraw('',e.status===409||e.status===422?'Κάποιος άλλος άλλαξε τη λίστα στο μεταξύ. Κλείστε και ανοίξτε ξανά το παράθυρο.':ghErr(e))})}
 var KMODE='',KNEW='https://github.com/settings/personal-access-tokens/new?name=Diaxeirisi%20Kataskinosis&description=Kataskinosi%20THAVOR%20-%20dimosieusi%20anartiseon&expires_in=366&contents=write';
 function kById(id){return KR.k.filter(function(x){return x.id===id})[0]||null}
