@@ -1202,6 +1202,12 @@ details.q .a p,details.q .a li{max-width:80ch}
 .xpage .xsec .xbody,.xpage .xsec .xq,.xpage .xsec .xph{margin-left:auto;margin-right:auto;max-width:780px}
 .xpage .xsec details.q{max-width:780px;margin:10px 0}
 .xpage .xsec .xq{margin-top:14px}
+
+/* κεφαλίδα: χωρίς επικαλύψεις σε κάθε πλάτος/μέγεθος γραμμάτων */
+@media (min-width:1141px){
+ .top .wrap{grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);column-gap:clamp(16px,2vw,32px);padding-left:max(20px,calc((100% - 72.5rem) / 2));padding-right:max(20px,calc((100% - 72.5rem) / 2))}
+ .top nav{min-width:0;max-width:100%;row-gap:2px}
+}
 </style>
 </head>
 <body>
