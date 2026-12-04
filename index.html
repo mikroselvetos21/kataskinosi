@@ -1215,6 +1215,11 @@ details.q .a p,details.q .a li{max-width:80ch}
 .regcta a:hover{background:#1f5e3b;transform:translateY(-1px)}.regcta a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .regcta a svg{width:19px;height:19px;flex:none}
 @media (max-width:640px){.regcta{margin:-24px 0 36px}.regcta a{width:100%;min-width:0}}
+
+/* Κείμενα: πρόσθετες παράγραφοι από τη Διαχείριση */
+[data-t]+p[data-txadd],p[data-txadd]+p[data-txadd]{margin-top:.75em}
+.pbr{display:block;height:.75em}
+.site-f .fbar p[data-txadd]{grid-row:auto;grid-column:1/-1;margin-top:0}
 </style>
 </head>
 <body>
@@ -2009,7 +2014,7 @@ function split(el){var k=[].slice.call(el.childNodes),i=0,pre=false;while(i<k.le
  var e2=sp.body.filter(function(n){return n.nodeType===1}),t2=sp.body.filter(function(n){return n.nodeType===3&&n.nodeValue.trim()});
  sp.bs=e2.length===2&&!t2.length&&e2[0].tagName==='B'&&e2[1].tagName==='SPAN';return sp}
 function inline(h){var x=window.__san?window.__san(String(h||'')):String(h||'').replace(/[<>&]/g,'');
- return x.replace(/<\/(p|h2|h3|li|blockquote)>\s*<(p|h2|h3|li|blockquote)[^>]*>/g,'<br>').replace(/<\/?(p|h2|h3|ul|ol|li|blockquote|figure|figcaption)[^>]*>/g,'').replace(/<(\/?)strong>/g,'<$1b>').trim()}
+ return x.replace(/<\/(p|h2|h3|li|blockquote)>\s*<(p|h2|h3|li|blockquote)[^>]*>/g,'<br>').replace(/<\/?(p|h2|h3|ul|ol|li|blockquote|figure|figcaption)[^>]*>/g,'').replace(/<(\/?)strong>/g,'<$1b>').replace(/(?:<br\s*\/?>\s*){2,}/gi,'<span class="pbr"></span>').trim()}
 function put(sp,html){var bs=sp.bs;sp.body.forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)});var t=document.createElement('div');t.innerHTML=html;
  if(bs){var b=t.firstChild&&t.firstChild.nodeName==='B'?t.firstChild:null,s=document.createElement('span');if(b)t.removeChild(b);while(t.firstChild)s.appendChild(t.firstChild);if(s.firstChild&&s.firstChild.nodeType===3)s.firstChild.nodeValue=s.firstChild.nodeValue.replace(/^\s+/,'');if(b)sp.h.appendChild(b);sp.h.appendChild(s)}
  else while(t.firstChild)sp.h.appendChild(t.firstChild)}
@@ -2039,7 +2044,7 @@ if(X)Object.keys(X).forEach(function(k){if(/^[\w.-]{1,60}$/.test(k))window.__txx
 /* Νέες ενότητες στο τέλος μιας σελίδας (C.sec): {σελίδα: [{t:τίτλος, h:κείμενο, p:φωτογραφία}]} */
 var XV={arxiki:1,kat:1,steleh:1,egrafes:1,epikoinonia:1};
 function esc2(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function blk(h){return window.__san?window.__san(String(h||'')):esc2(String(h||'').replace(/<[^>]+>/g,' '))}
+function blk(h){return (window.__san?window.__san(String(h||'')):esc2(String(h||'').replace(/<[^>]+>/g,' '))).replace(/(?:<br\s*\/?>\s*){2,}/gi,'<span class="pbr"></span>')}
 window.__secSet=function(S){[].forEach.call(document.querySelectorAll('section.xsec[data-xsec]'),function(n){n.parentNode.removeChild(n)});if(!S||typeof S!=='object')return;
  Object.keys(S).forEach(function(v){if(!XV[v]||!Array.isArray(S[v]))return;var view=document.getElementById('v-'+v);if(!view)return;
   S[v].slice(0,12).forEach(function(o,i){if(!o||typeof o!=='object')return;var t=String(o.t||'').trim().slice(0,160),h=blk(o.h),sec=document.createElement('section');sec.className='xsec';sec.setAttribute('data-xsec',v+':'+i);
