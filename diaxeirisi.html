@@ -1639,7 +1639,7 @@ $('#txdF').addEventListener('keydown',function(e){var t=e.target;if(!t.classList
  if(e.key==='Enter'){e.preventDefault();if(t.closest('#txdL')){var row=t.parentNode;row.insertAdjacentHTML('afterend',txItem(''));row.nextElementSibling.querySelector('.txe').focus()}else document.execCommand('insertLineBreak')}
  else if(e.key==='Backspace'&&t.closest('#txdL')&&!t.textContent&&document.querySelectorAll('#txdL .txe').length>1){e.preventDefault();var r=t.parentNode,p=r.previousElementSibling||r.nextElementSibling;r.remove();var pe=p.querySelector('.txe');pe.focus();var s=getSelection(),rg=document.createRange();rg.selectNodeContents(pe);rg.collapse(false);s.removeAllRanges();s.addRange(rg)}});
 /* επικόλληση: μόνο το κείμενο */
-$('#txdF').addEventListener('paste',function(e){var t=e.target.closest&&e.target.closest('.txe');if(!t)return;e.preventDefault();var x=(e.clipboardData||window.clipboardData).getData('text/plain')||'';document.execCommand('insertText',false,x.replace(/\s*\n\s*/g,' '))});
+$('#txdF').addEventListener('paste',function(e){var t=e.target.closest&&e.target.closest('.txe');if(!t)return;e.preventDefault();var x=(e.clipboardData||window.clipboardData).getData('text/plain')||'';x=String(x).replace(/\r\n?/g,'\n');if(t.closest('#txdL')||!/\n\s*\n/.test(x.trim())){document.execCommand('insertText',false,x.replace(/\s*\n\s*/g,' '));return}document.execCommand('insertHTML',false,x.trim().split(/\n\s*\n+/).map(function(p){return esc(p.replace(/\s*\n\s*/g,' ').replace(/[ \t]+/g,' ').trim())}).filter(Boolean).join('<br><br>'))});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#txd').hidden){e.stopPropagation();txClose()}},true);
 
 /* ---------- Τακτοποίηση άλμπουμ (C.alb): όνομα, σειρά, νέο, διαγραφή ---------- */
