@@ -1226,6 +1226,14 @@ details.q .a p,details.q .a li{max-width:80ch}
 .regnote{max-width:46ch;margin:14px auto 0;font-size:.9rem;color:var(--muted);text-align:center;line-height:1.5;text-wrap:balance}
 .regnote svg{display:inline-block;width:15px;height:15px;margin-right:6px;vertical-align:-2px;color:#2b7a4b}.regnote b{color:var(--ink);font-weight:700}
 @media (max-width:640px){.regcta{align-items:stretch}.regnote{font-size:.86rem;margin-top:12px}}
+
+/* Βίντεο: κουμπί και κείμενα ως ενιαίο σύνολο στο κέντρο της προεπισκόπησης */
+.vgate.hasp{justify-content:center!important;gap:10px}
+.vgate.hasp .vp{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin-bottom:4px}
+.vgate.hasp:hover .vp,.vgate.hasp:focus-visible .vp{transform:scale(1.08)!important}
+.vgate.hasp::after{background:radial-gradient(ellipse 70% 75% at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.16) 100%)!important}
+.vgate.hasp b,.vgate.hasp small{position:relative;z-index:2}
+@media (max-width:480px){.vgate.hasp{gap:6px}.vgate.hasp b{font-size:.98rem}.vgate.hasp small{font-size:.76rem}}
 </style>
 </head>
 <body>
