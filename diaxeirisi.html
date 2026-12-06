@@ -537,6 +537,15 @@ textarea.txin{min-height:0}
 .chip:empty{display:none}
 .chip.warn{background:#fff1ef;color:#a3261c}.chip.ok{background:#e5f3ea;color:#1f5e3b}.chip.on{background:#fff3c4;color:#6b4f00}
 .tile .chip{display:none!important}
+/* «Δείτε το site» στην κεφαλίδα (σε κάθε ενότητα· στην Αρχική υπάρχει ήδη το μεγάλο κουμπί) */
+.sitebtn2{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--sea);color:var(--sea);background:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.sitebtn2 svg{width:17px;height:17px;flex:none}
+.sitebtn2:hover{background:var(--sea);color:#fff}
+.sitebtn2:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sitebtn2[hidden]{display:none!important}
+body:has(#home:not([hidden])) .sitebtn2{display:none!important}
+@media (max-width:640px){.sitebtn2 .sl2t{display:none}.sitebtn2{padding-left:10px;padding-right:10px}}
+
 #keyWarn .btn{margin:8px 0 0}
 #keyWarn.bad{background:#fdecee;border-color:#f3c2c8}
 
@@ -780,7 +789,7 @@ details.imgg .imgl{margin-top:8px}
 </style>
 </head>
 <body>
-<header class="top"><div><b>Διαχείριση περιεχομένου</b><span>Κατασκήνωση «ΘΑΒΩΡ»</span></div><div class="who"><span id="stats"></span><button type="button" class="btn sm keysb" id="keysBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Κλειδιά<i class="kdot" hidden></i></button><button type="button" class="btn sm" id="logout" hidden>Αποσύνδεση</button></div></header>
+<header class="top"><div><b>Διαχείριση περιεχομένου</b><span>Κατασκήνωση «ΘΑΒΩΡ»</span></div><div class="who"><span id="stats"></span><a class="btn sm sitebtn2" id="siteLink2" href="#" target="_blank" rel="noopener" hidden aria-label="Δείτε το site (ανοίγει σε νέα καρτέλα)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><span class="sl2t">Δείτε το site</span><span aria-hidden="true">↗</span></a><button type="button" class="btn sm keysb" id="keysBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Κλειδιά<i class="kdot" hidden></i></button><button type="button" class="btn sm" id="logout" hidden>Αποσύνδεση</button></div></header>
 <main>
 <div id="inst" class="inst" hidden><div class="it"><img src="diaxeirisi-192.png" alt=""><div><b>Βάλτε τη Διαχείριση στο κινητό σας</b><span id="instTxt">Θα ανοίγει από την οθόνη σας σαν εφαρμογή, σε πλήρη οθόνη.</span></div></div><div class="ib"><button type="button" class="btn sm primary" id="instGo" hidden>Εγκατάσταση</button><button type="button" class="btn sm" id="instX" aria-label="Να μην εμφανιστεί ξανά">Όχι, ευχαριστώ</button></div></div>
 
@@ -1830,9 +1839,9 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-kopen]'
 
 
 /* κουμπί «Δείτε το site»: πάντα στη διεύθυνση του site (ή στη δική του διεύθυνση, αν έχει) */
-function siteLinkSet(){var a=$('#siteLink');if(!a)return;var u=siteBase();a.hidden=!u;if(u)a.href=u}
+function siteLinkSet(){var u=siteBase();['#siteLink','#siteLink2'].forEach(function(q){var a=$(q);if(!a)return;a.hidden=!u;if(u)a.href=u})}
 (function(){var _ra=renderAll;renderAll=function(){var r=_ra.apply(this,arguments);try{siteLinkSet()}catch(e){}return r}})();
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#siteLink');if(!a)return;var u=siteBase();if(!u){e.preventDefault();return}a.href=u});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#siteLink,#siteLink2');if(!a)return;var u=siteBase();if(!u){e.preventDefault();return}a.href=u});
 
 /* Ομαδάρχες: μια παλιά μεμονωμένη φωτογραφία ({f,…}) γίνεται η πρώτη της συλλογής ({L:[…]}) */
 function omadNorm(){[C,C0].forEach(function(X){['omad','mag'].forEach(function(k){var o=X&&X.img&&X.img[k];if(o&&o.f&&!o.L){var p={f:o.f,x:o.x||'webp'};if(o.w)p.w=o.w;if(o.h)p.h=o.h;if(o.alt)p.alt=o.alt;X.img[k]={L:[p]}}})})}
