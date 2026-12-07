@@ -1024,7 +1024,8 @@ function ghConnect(repo,tok,rem){
 }
 $('#ghform').addEventListener('submit',function(e){e.preventDefault();var t=$('#ghTok').value;if(!t.trim()){$('#openerr').textContent='Επικολλήστε το κλειδί πρόσβασης.';return}ghConnect($('#ghRepo').value,t,$('#ghRem').checked)});
 $('#logout').addEventListener('click',function(){if((dirty||(draft&&dDirty))&&!confirm('Υπάρχουν αλλαγές που δεν δημοσιεύτηκαν. Να γίνει αποσύνδεση;'))return;try{localStorage.removeItem('thavor_gh')}catch(e){}dirty=0;location.reload()});
-(function(){try{var s=JSON.parse(localStorage.getItem('thavor_gh')||'null');if(s&&s.tok){$('#ghRepo').value=s.repo;$('#ghTok').value=s.tok;ghConnect(s.repo,s.tok,true)}}catch(e){}})();
+function repoHere(){try{var m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);if(!m)return '';var seg=location.pathname.split('/').filter(Boolean);var r=seg.length>1?seg[0]:m[1]+'.github.io';return /^[A-Za-z0-9._-]+$/.test(r)?m[1]+'/'+r:''}catch(e){return ''}}
+(function(){var rh=repoHere();if(rh)$('#ghRepo').value=rh;try{var s=JSON.parse(localStorage.getItem('thavor_gh')||'null');if(s&&s.tok){var r=rh||s.repo;$('#ghRepo').value=r;$('#ghTok').value=s.tok;ghConnect(r,s.tok,true)}}catch(e){}})();
 
 window.addEventListener('beforeunload',function(e){if(dirty||(draft&&dDirty)||busy){e.preventDefault();e.returnValue=''}});
 
@@ -1141,7 +1142,7 @@ $('#fT').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDef
 /* Ενημέρωση σχεδίου: νέο index.html, με τις τρέχουσες αναρτήσεις */
 $('#tpl').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;f.text().then(function(t){
  if(t.indexOf(TAG_OPEN)<0||t.indexOf('id="v-nea"')<0){alert('Αυτό το αρχείο δεν είναι index.html του site της Κατασκήνωσης.');return}
- var hs=function(x){var o={};String(x).replace(/\bhttps?:\/\/([a-z0-9.-]+)/gi,function(_,h){o[h.toLowerCase()]=1});return o},H0=hs(indexText),H1=hs(t),nw=Object.keys(H1).filter(function(h){return !H0[h]});
+ var hs=function(x){var o={};String(x).replace(/\bhttps?:\/\/([a-z0-9.-]+)/gi,function(_,h){o[h.toLowerCase()]=1});return o},H0=hs(indexText),H1=hs(t),cb=(t.match(/<link rel="canonical" href="https:\/\/([a-z0-9.-]+)\//i)||[])[1],nw=Object.keys(H1).filter(function(h){return !H0[h]&&h!==String(cb||'').toLowerCase()});
  var sus=/thavor_gh|api\.github\.com|github_pat_/i.test(t);
  if(sus){alert('Αυτό το αρχείο περιέχει κώδικα που προσπαθεί να διαβάσει το κλειδί πρόσβασης ή να μιλήσει απευθείας με το GitHub. Δεν φορτώθηκε.\n\nΜη χρησιμοποιήσετε αυτό το αρχείο και ενημερώστε τον υπεύθυνο του site.');return}
  if(nw.length&&!confirm('Προσοχή: το νέο σχέδιο συνδέεται με διευθύνσεις που δεν υπήρχαν πριν:\n\n'+nw.slice(0,12).join('\n')+'\n\nΣυνεχίστε μόνο αν το αρχείο σάς το έστειλε κάποιος που εμπιστεύεστε. Να φορτωθεί;'))return;
@@ -1935,6 +1936,12 @@ function seoApply(h,U){if(typeof h!=='string'||!C)return h;var S=C.seo||{},og=C.
  var sb=siteBase();if(sb)h=h.replace(/(<script type="application\/ld\+json">[\s\S]*?"image"\s*:\s*")[^"]*(")/,function(_,a,b){return a+(iu||sb+'og-image.jpg')+b});
  return h}
 (function(){var _ia=imgApply;imgApply=function(h,U){return seoApply(_ia(h,U),U)}})();
+/* η διεύθυνση του site (canonical, og:url, schema κ.λπ.) ακολουθεί πάντα το τρέχον repository / τη δική του διεύθυνση */
+function baseApply(h){if(typeof h!=='string')return h;var sb=siteBase();if(!/^https:\/\/[^\s"'<>]+\/$/.test(sb||''))return h;
+ var m=h.match(/<link rel="canonical" href="(https:\/\/[^"\s<>]+\/)"/);var old=m&&m[1];if(!old||old===sb)return h;
+ return h.split(old).join(sb)}
+(function(){var _ia2=imgApply;imgApply=function(h,U){return baseApply(_ia2(h,U))}})();
+(function(){var _rb=readBase;readBase=function(){return _rb.apply(this,arguments).then(function(r){try{siteLinkSet()}catch(e){}return r})}})();
 function ogProc(file){return bitmap(file).then(function(B){var W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
  var r=Math.max(W/B.width,H/B.height),w=B.width*r,h=B.height*r;x.drawImage(B,(W-w)/2,(H-h)/2,w,h);
  return new Promise(function(res){c.toBlob(res,'image/jpeg',.86)})}).then(function(b){if(!b)throw new Error('enc');var f=rid();newImg[f]={b:b,t:b};return {f:f,x:'jpg',w:1200,h:630}})}
