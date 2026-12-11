@@ -1121,7 +1121,7 @@ details.imgg .imgl{margin-top:8px}
   <div class="f last"><div><label class="btn sm">+ Προσθήκη PDF<input type="file" id="fF" accept="application/pdf,.pdf" multiple hidden></label></div><div class="files" id="flist"></div></div>
  </section>
  <div class="delrow"><button type="button" class="btn sm danger" id="del" hidden>Διαγραφή ανάρτησης</button></div>
- <div class="formacts"><p id="ederr" class="err" role="alert"></p><button type="submit" class="btn primary">Αποθήκευση</button><button type="button" class="btn" id="pvBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Προεπισκόπηση</button><button type="button" class="btn cx" data-cancel>Ακύρωση</button></div>
+ <div class="formacts"><p id="ederr" class="err" role="alert"></p><button type="submit" class="btn primary">Αποθήκευση</button><button type="button" class="btn cx" data-cancel>Ακύρωση</button></div>
 </form>
 
  <div id="donebox" class="done" hidden></div>
@@ -2532,7 +2532,7 @@ function pvOpen(){if(!draft)return;closeTips();var a=pvArticle(),T=JSON.parse(JS
  if(pvURL)URL.revokeObjectURL(pvURL);pvURL=URL.createObjectURL(new Blob([h],{type:'text/html'}));
  $('#pvF').src=pvURL+'#arthro-'+a.id;$('#pv').hidden=false;document.body.style.overflow='hidden';$('#pvX').focus()}
 function pvClose(){$('#pv').hidden=true;document.body.style.overflow='';$('#pvF').src='about:blank';if(pvURL){URL.revokeObjectURL(pvURL);pvURL=null}var b=$('#pvBtn');if(b)b.focus()}
-$('#pvBtn').addEventListener('click',pvOpen);$('#pvX').addEventListener('click',pvClose);
+$('#pvX').addEventListener('click',pvClose);
 $('#pv').addEventListener('click',function(e){var b=e.target.closest('[data-pvw]');if(!b)return;var m=b.dataset.pvw==='m';$('#pv').classList.toggle('m',m);[].forEach.call(document.querySelectorAll('[data-pvw]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
 
 /* ---------- Αποθήκευση: νέο index.html + φωτογραφίες + αρχεία σε ZIP ---------- */
