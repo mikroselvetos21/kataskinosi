@@ -120,8 +120,20 @@ details.q .a h4{margin:18px 0 6px;color:var(--sea-d);font-size:1.05rem}
 .lb img{object-fit:contain;touch-action:pan-y}
 .lb .lbn{position:absolute;top:22px;left:50%;transform:translateX(-50%);margin:0;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem;font-variant-numeric:tabular-nums}
 html.lbon{overflow:hidden}
-.zph{cursor:zoom-in}
+/* ίδια συμπεριφορά σε κάθε φωτογραφία που ανοίγει: δείκτης μεγέθυνσης και η φωτογραφία μεγαλώνει λίγο μέσα στο πλαίσιό της */
+.zph,.th{cursor:zoom-in}.th:not(:has(img)){cursor:default}
 .zph:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.th img,.zbox>img,.xsec .xph img,.kslide.zph::before,.side.zph::before{transition:transform .35s ease}
+.kslide.zph,.side.zph{position:relative;overflow:hidden;isolation:isolate}
+.kslide.zph::before,.side.zph::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;background-size:cover;background-position:center;border-radius:inherit}
+@media (hover:hover){.th:hover img,.th:focus-visible img,.zbox:hover>img,.xsec .xph:hover img,.kslide.zph:hover::before,.side.zph:hover::before{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.th img,.zbox>img,.xsec .xph img,.kslide.zph::before,.side.zph::before{transition:none}}
+.pbody .pfig .th{width:fit-content;max-width:100%;margin:0 auto;overflow:hidden;border-radius:16px}
+.pbody .pfig .th:hover img{transform:scale(1.05)}
+.xsec .xph{overflow:hidden;border-radius:20px}
+.zbox{display:block;overflow:hidden}
+.zbox.zcover{margin:0 0 28px;border-radius:20px;background:var(--line)}.zbox.zcover>.pcover{margin:0;border-radius:0}
+.zbox.zcert{width:fit-content;max-width:100%;margin:12px 0 16px;border:1px solid #efdcd9;border-radius:12px;background:#fff;box-shadow:0 8px 22px rgba(22,50,58,.08)}.zbox.zcert>.cert{margin:0;border:0;border-radius:0;box-shadow:none;max-width:100%}
 .name{padding:24px 0 40px}
 .name p{max-width:62ch;margin:0 auto;text-align:center;font-size:1.05rem;color:var(--muted)}
 .msg .who{font-size:.95rem;font-weight:700;letter-spacing:.04em;color:var(--sea-d);margin:0 0 10px;padding-bottom:8px;border-bottom:3px solid var(--sun);display:inline-block}
@@ -1265,7 +1277,7 @@ details.q .a p,details.q .a li{max-width:80ch}
 .mfr:nth-child(4n+2){transform:rotate(2deg) translateY(10px)}
 .mfr:nth-child(4n+3){transform:rotate(1.5deg)}
 .mfr:nth-child(4n+4){transform:rotate(-2deg) translateY(10px)}
-.mfr:hover,.mfr:focus-within{transform:rotate(0) scale(1.04);box-shadow:0 4px 8px rgba(22,50,58,.08),0 18px 36px rgba(22,50,58,.2);position:relative;z-index:2}
+.mfr:hover,.mfr:focus-within{box-shadow:0 4px 8px rgba(22,50,58,.08),0 18px 36px rgba(22,50,58,.2);position:relative;z-index:2}
 .mfr .th{width:100%;border-radius:9px;cursor:zoom-in}
 .mgrid.n1,.mgrid.n3{grid-template-columns:minmax(0,1fr)}
 .mgrid.n3 .mfr:first-child{grid-column:1/-1}
@@ -1597,7 +1609,8 @@ document.addEventListener('keydown',function(e){if(lb.classList.contains('on')){
 var tx=0,ty=0,tt=0;lb.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now()},{passive:true});
 lb.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Date.now()-tt>800)return;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}else if(dy>90&&Math.abs(dy)>Math.abs(dx))close()},{passive:true});
 /* σήμανση: δείκτης μεγέθυνσης στο ποντίκι και πρόσβαση από το πληκτρολόγιο */
-function mark(){[].forEach.call(document.querySelectorAll('.view.on img,.view.on .kslide,.view.on .side,.view.on figure'),function(x){if(x.__zp)return;if(!isPh(x))return;x.__zp=1;x.classList.add('zph');if(!x.hasAttribute('tabindex')&&!x.closest('.sclone'))x.setAttribute('tabindex','0');x.setAttribute('role','button');if(!x.getAttribute('aria-label'))x.setAttribute('aria-label','Μεγέθυνση φωτογραφίας'+(x.getAttribute('alt')?': '+x.getAttribute('alt'):''))})}
+function wrap(x){var c=x.classList.contains('pcover')?'zcover':x.classList.contains('cert')?'zcert':'';if(!c||x.parentNode.classList.contains('zbox'))return;var w=document.createElement('span');w.className='zbox '+c;x.parentNode.insertBefore(w,x);w.appendChild(x)}
+function mark(){[].forEach.call(document.querySelectorAll('.view.on img.pcover,.view.on img.cert'),wrap);[].forEach.call(document.querySelectorAll('.view.on img,.view.on .kslide,.view.on .side'),function(x){if(x.__zp)return;if(!isPh(x))return;x.__zp=1;x.classList.add('zph');if(!x.hasAttribute('tabindex')&&!x.closest('.sclone'))x.setAttribute('tabindex','0');x.setAttribute('role','button');if(!x.getAttribute('aria-label'))x.setAttribute('aria-label','Μεγέθυνση φωτογραφίας'+(x.getAttribute('alt')?': '+x.getAttribute('alt'):''))})}
 document.addEventListener('mouseover',function(e){var p=e.target.closest&&find(e.target);if(p&&!p.classList.contains('zph'))p.classList.add('zph')});
 window.addEventListener('load',function(){setTimeout(mark,300)});window.addEventListener('hashchange',function(){close();setTimeout(mark,400)});setTimeout(mark,800);
 })();
