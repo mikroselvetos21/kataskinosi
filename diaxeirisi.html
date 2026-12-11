@@ -869,6 +869,8 @@ details.imgg .imgl{margin-top:8px}
 .fpv .pvsw{display:flex!important}
 .embbar .txsw{display:inline-flex!important}
 @media (max-width:640px){.fpv .pvt{display:none}.fpv .pvbar{gap:8px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}.fpv .pvsw button{padding:7px 10px}.embbar{gap:8px}.embpg span{display:none}}
+.galt.mph{position:relative;opacity:.85}
+.mphb{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:999px;background:rgba(22,50,58,.75);color:#fff;font-size:.7rem;font-weight:700}
 /* ===== Κομμάτια ενοτήτων ===== */
 .kwrap{margin:16px 0 8px;padding:14px;border:1px dashed #b9d3da;border-radius:14px;background:#f7fbfc}
 .kwh b{display:block;font-size:.98rem}
@@ -2911,19 +2913,27 @@ document.addEventListener('change',function(e){var t=e.target.closest&&e.target.
 function drawLay(){if(!$('#lyNav')||!C)return;drawNav();drawSecs();try{drawPg()}catch(e){}try{drawXs()}catch(e){}embMount('lay',$('#lyPv'),LYV==='arxiki'?'':LYV)}
 (function(){var _ra=renderAll;renderAll=function(){var r=_ra.apply(this,arguments);try{if(!$('#tab-look').hidden)drawLook();if(!$('#tab-lay').hidden)drawLay()}catch(e){}return r}})();
 
-/* ---------- Μητροπολίτης: μία φωτογραφία, καρουζέλ ή καμία (C.img.mitro.m) ---------- */
+/* ---------- Δίπλα στο μήνυμα του Μητροπολίτη: πλαίσια (προεπιλογή), καρουζέλ, μία φωτογραφία ή καμία (C.img.mitro.m) ---------- */
+var MPH=['assets/p0028.webp','assets/p0064.webp','assets/p0065.webp','assets/hero.jpg'],MGA='Στιγμιότυπο από την κατασκήνωση';
+function mMode(o){o=o||{};return o.m||(o.f?'one':'grid')}
 function mitroApply(h,U){var re=/<div class="msg-c photo[^"]*" data-imgw="mitro"[^>]*>[\s\S]*?<\/div><!--\/imgw:mitro-->/;if(!re.test(h))return h;
- var o=(C.img||{}).mitro||{},m=o.m||'one',sl=IMGS.filter(function(x){return x.k==='mitro'})[0],alt=esc(imgDesc(sl)),out,L=(o.L||[]).filter(function(p){return p&&p.f});
- if(m==='none')out='<div class="msg-c photo none" data-imgw="mitro"></div><!--/imgw:mitro-->';
+ var o=(C.img||{}).mitro||{},m=mMode(o),sl=IMGS.filter(function(x){return x.k==='mitro'})[0],alt=esc(imgDesc(sl)),out,L=(o.L||[]).filter(function(p){return p&&p.f});
+ if(m==='grid'){var G=L.length?L.map(function(p){return U(p)}):MPH,ga=esc(o.ga||MGA),n=G.length;
+  out='<div class="msg-c photo mgrid n'+Math.min(n,4)+'" data-imgw="mitro">'+G.map(function(u,i){return '<figure class="mfr"><button type="button" class="th" aria-label="Μεγέθυνση φωτογραφίας '+(i+1)+' από '+n+'"><img src="'+esc(u)+'" alt="'+ga+' · '+(i+1)+' από '+n+'" loading="lazy" decoding="async"></button></figure>'}).join('')+'</div><!--/imgw:mitro-->'}
+ else if(m==='none')out='<div class="msg-c photo none" data-imgw="mitro"></div><!--/imgw:mitro-->';
  else if(m==='car'&&L.length){var ar=o.ar==='11'?' ar11':o.ar==='43'?' ar43':'';
   out='<div class="msg-c photo mcar'+ar+'" data-imgw="mitro"><div class="rw"><button type="button" class="rarrow l" data-car="mitroc" data-dir="-1" aria-label="Προηγούμενη φωτογραφία">‹</button><button type="button" class="rarrow r" data-car="mitroc" data-dir="1" aria-label="Επόμενη φωτογραφία">›</button><div class="car" id="mitroc" tabindex="0"'+(o.au===0?'':' data-auto="6"')+'>'+L.map(function(p,i){return '<div class="kslide tmpf" style="background-image:url(\''+esc(U(p))+'\')" role="img" aria-label="'+alt+(L.length>1?' · '+(i+1)+' από '+L.length:'')+'"></div>'}).join('')+'</div></div></div><!--/imgw:mitro-->'}
  else{var url=o.f?U(o):sl.d;out='<div class="msg-c photo" data-imgw="mitro"><img data-img="mitro" src="'+esc(url)+'" alt="'+alt+'" style="object-position:'+(o.f?'50% 35%':sl.pos)+'" decoding="async"></div><!--/imgw:mitro-->'}
  return h.replace(re,function(){return out})}
 (function(){var _ia=imgApply;imgApply=function(h,U){return mitroApply(themeApply(_ia(h,U)),U)}})();
-(function(){var _ic=imgCard;imgCard=function(sl){if(sl.k!=='mitro')return _ic(sl);var o=(C.img||{}).mitro||{},m=o.m||'one',L=o.L||[];
- var sw='<div class="mmode" role="group" aria-label="Τι θα φαίνεται δίπλα στο μήνυμα">'+[['one','Μία φωτογραφία'],['car','Καρουζέλ με πολλές φωτογραφίες'],['none','Χωρίς φωτογραφία']].map(function(x){return '<button type="button" data-mmode="'+x[0]+'" aria-pressed="'+(m===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+(function(){var _ic=imgCard;imgCard=function(sl){if(sl.k!=='mitro')return _ic(sl);var o=(C.img||{}).mitro||{},m=mMode(o),L=o.L||[];
+ var sw='<div class="mmode" role="group" aria-label="Τι θα φαίνεται δίπλα στο μήνυμα">'+[['grid','Πλαίσια φωτογραφιών'],['car','Καρουζέλ'],['one','Μία φωτογραφία'],['none','Χωρίς φωτογραφία']].map(function(x){return '<button type="button" data-mmode="'+x[0]+'" aria-pressed="'+(m===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
  if(m==='one'){var keep=C.img&&C.img.mitro,h1;if(keep&&keep.L){C.img.mitro=Object.assign({},keep);delete C.img.mitro.L}try{h1=_ic(sl)}finally{if(keep)C.img.mitro=keep}
   return h1.replace('<div class="imgi"><b>'+esc(sl.l)+'</b>',function(t){return t+sw})}
+ if(m==='grid'){var thg=L.length?L.map(function(p,i){return '<div class="galt"><img src="'+esc(src(p))+'" alt=""><div class="galb"><button type="button" data-galmv="mitro:'+i+':-1" aria-label="Πιο αριστερά" title="Πιο αριστερά"'+(i?'':' disabled')+'>←</button><button type="button" data-galmv="mitro:'+i+':1" aria-label="Πιο δεξιά" title="Πιο δεξιά"'+(i<L.length-1?'':' disabled')+'>→</button><button type="button" class="x" data-galx="mitro:'+i+'" aria-label="Αφαίρεση" title="Αφαίρεση">✕</button></div></div>'}).join(''):MPH.map(function(u){return '<div class="galt mph"><img src="'+esc(window.__pvURL(u))+'" alt=""><span class="mphb">προσωρινή</span></div>'}).join('');
+  return '<div class="imgc gal mitroc'+(L.length?' ch':'')+'" data-imgk="mitro"><div class="imgi"><b>Δίπλα στο μήνυμα του Μητροπολίτη</b>'+sw+'<p class="hint">'+(L.length?L.length+' φωτογραφίες σε πλαίσια· με τα βελάκια αλλάζει η σειρά. Με 2, 4 ή 6 φωτογραφίες γεμίζουν όλες οι σειρές.':'Τώρα φαίνονται <b>4 προσωρινές αεροφωτογραφίες</b> της κατασκήνωσης. Προσθέστε φωτογραφίες με παιδιά από δραστηριότητες και θα μπουν στη θέση τους (καλύτερα 4).')+' Με ένα πάτημα στο site, η φωτογραφία ανοίγει μεγάλη.</p><div class="galg">'+thg+'</div>'+
+   '<div class="imga">'+(L.length<GAL_MAX?'<label class="btn sun"><input type="file" accept="image/*" multiple data-galup="mitro" hidden>+ Προσθήκη φωτογραφιών</label>':'')+'</div>'+
+   '<details class="imgd"><summary>Περιγραφή των φωτογραφιών</summary><p class="hint">Για όσους δεν βλέπουν την εικόνα (αναγνώστες οθόνης) και για τη Google.</p><input type="text" maxlength="200" data-mga value="'+esc(o.ga||MGA)+'"></details></div></div>'}
  if(m==='none')return '<div class="imgc mitroc" data-imgk="mitro"><div class="imgi"><b>'+esc(sl.l)+'</b>'+sw+'<p class="hint">Δεν θα φαίνεται φωτογραφία· μόνο ο τίτλος και το μήνυμα. Ό,τι φωτογραφίες είχατε βάλει κρατιούνται εδώ, αν θελήσετε να τις ξαναβάλετε.</p></div></div>';
  var th=L.map(function(p,i){return '<div class="galt"><img src="'+esc(src(p))+'" alt=""><div class="galb"><button type="button" data-galmv="mitro:'+i+':-1" aria-label="Πιο αριστερά" title="Πιο αριστερά"'+(i?'':' disabled')+'>←</button><button type="button" data-galmv="mitro:'+i+':1" aria-label="Πιο δεξιά" title="Πιο δεξιά"'+(i<L.length-1?'':' disabled')+'>→</button><button type="button" class="x" data-galx="mitro:'+i+'" aria-label="Αφαίρεση" title="Αφαίρεση">✕</button></div></div>'}).join('');
  var ar=o.ar||'34';
@@ -2934,7 +2944,8 @@ function mitroApply(h,U){var re=/<div class="msg-c photo[^"]*" data-imgw="mitro"
 function mitroSet(fn){var o=Object.assign({},(C.img||{}).mitro||{});fn(o);imgSet('mitro',o)}
 /* «Επαναφορά αρχικής» στη μία φωτογραφία: δεν σβήνει τις φωτογραφίες του καρουζέλ */
 document.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('[data-imgreset="mitro"]');if(!r)return;e.stopImmediatePropagation();mitroSet(function(o){delete o.f;delete o.x;delete o.w;delete o.h})},true);
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mmode]');if(!b)return;var m=b.getAttribute('data-mmode');mitroSet(function(o){if(m==='one')delete o.m;else o.m=m})});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mmode]');if(!b)return;var m=b.getAttribute('data-mmode');mitroSet(function(o){o.m=m})});
+document.addEventListener('input',function(e){var t=e.target.closest&&e.target.closest('[data-mga]');if(!t)return;var v=t.value.trim().slice(0,200);var o=Object.assign({},(C.img||{}).mitro||{});if(v&&v!==MGA)o.ga=v;else delete o.ga;C.img=C.img||{};setKey('img',Object.assign({},C.img,{mitro:o}),false)});
 document.addEventListener('change',function(e){var t=e.target;if(!t.closest)return;
  if(t.closest('[data-mar]')){var v=t.value;mitroSet(function(o){if(v==='34')delete o.ar;else o.ar=v});return}
  if(t.closest('[data-mau]')){var on=t.checked;mitroSet(function(o){if(on)delete o.au;else o.au=0})}});
