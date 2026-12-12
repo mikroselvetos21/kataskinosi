@@ -743,7 +743,7 @@ html.mopen{overflow:hidden}html.mopen .top{z-index:1000}
 .pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0;color:var(--muted);font-weight:600;font-size:.92rem}
 .pmeta .arttag{position:static;box-shadow:none;border:1px solid var(--line)}
 .view .post h1.ptitle{margin:12px 0 24px;font-size:clamp(1.6rem,4.4vw,2.35rem);line-height:1.2;color:var(--ink);text-align:left;text-wrap:balance}
-.pcover{display:block;width:100%;max-height:520px;margin:0 0 28px;border-radius:20px;object-fit:cover;background:var(--line);cursor:zoom-in}
+.pcover{display:block;width:100%;height:auto;max-height:520px;margin:0 0 28px;border-radius:20px;object-fit:cover;background:var(--line);cursor:zoom-in}
 /* Φωτογραφίες μέσα στο κείμενο του άρθρου */
 .pbody .pfig{margin:24px 0}
 .pbody .pfig .th{display:flex;justify-content:center;width:100%;aspect-ratio:auto;border-radius:0;overflow:visible;background:none;cursor:zoom-in}
@@ -818,6 +818,7 @@ footer.site-f .wrap{position:relative;z-index:1;max-width:1200px}
 .site-f .fh::after{content:"";display:block;width:28px;height:3px;border-radius:3px;background:var(--sun);margin-top:10px}
 .site-f ul{list-style:none;margin:0;padding:0}
 .site-f li{margin:0 0 11px}
+@media (max-width:760px),(pointer:coarse){.site-f li{margin:0}.site-f .fcol a,.site-f .fcol button,.site-f .flegal a,.site-f .flegal button{display:inline-block;padding:8px 0;background-origin:content-box;background-clip:content-box}.site-f .fcontact address+ul{margin-top:4px}.site-f .flegal{gap:0 22px}}
 .fcol a,.fcol button,.flegal a{display:inline;padding:2px 0;border:0;border-radius:0;font:inherit;line-height:1.45;text-align:left;cursor:pointer;color:var(--fm);text-decoration:none;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 2px no-repeat;transition:color .2s,background-size .3s ease}
 .fcol a:hover,.fcol button:hover,.flegal a:hover,.fcol a:focus-visible,.fcol button:focus-visible,.flegal a:focus-visible{color:var(--fc);background-size:100% 2px}
 .site-f :focus-visible{outline:2px solid var(--sea-d);outline-offset:4px;border-radius:4px}
@@ -1911,9 +1912,10 @@ function article(id){
  var rest=P.filter(function(p){return !IN[p.f]}),cover=rest[0],gal=rest.slice(1);
  var h='<p class="pkind'+tcls(a.type)+'">'+esc(a.type)+'</p><h1 class="ptitle">'+esc(a.title)+'</h1><p class="pmeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg><time datetime="'+esc(a.date)+'">'+esc(fmt(a.date))+'</time></p>';
  if(P.length)h+='<div class="album pone" hidden>'+(cover?[cover]:[]).concat(inl,gal).map(th).join('')+'</div>';
- if(cover)h+='<img class="pcover" src="'+ph(cover)+'" alt="'+esc(cover.alt||'')+'">';
+ var wh=function(p){var w=+p.w,hh=+p.h;return w>0&&hh>0&&w<1e5&&hh<1e5?' width="'+Math.round(w)+'" height="'+Math.round(hh)+'"':''};
+ if(cover)h+='<img class="pcover" src="'+ph(cover)+'"'+wh(cover)+' alt="'+esc(cover.alt||'')+'">';
  var body=a.html!=null?sanitize(a.html):md(a.text);
- body=body.replace(/<figure data-f="([\w-]+)">(?:<figcaption>([\s\S]*?)<\/figcaption>)?<\/figure>/g,function(_,f,cp){var p=IN[f]&&P.filter(function(x){return x.f===f})[0];if(!p)return '';var al=cp?cp.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;'):esc(p.alt||'');return '<figure class="pfig"><button type="button" class="th" aria-label="Μεγέθυνση φωτογραφίας"><img src="'+ph(p)+'" data-full="'+ph(p)+'" alt="'+al+'" loading="lazy" decoding="async"></button>'+(cp?'<figcaption>'+cp+'</figcaption>':'')+'</figure>'});
+ body=body.replace(/<figure data-f="([\w-]+)">(?:<figcaption>([\s\S]*?)<\/figcaption>)?<\/figure>/g,function(_,f,cp){var p=IN[f]&&P.filter(function(x){return x.f===f})[0];if(!p)return '';var al=cp?cp.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;'):esc(p.alt||'');return '<figure class="pfig"><button type="button" class="th" aria-label="Μεγέθυνση φωτογραφίας"><img src="'+ph(p)+'" data-full="'+ph(p)+'"'+wh(p)+' alt="'+al+'" loading="lazy" decoding="async"></button>'+(cp?'<figcaption>'+cp+'</figcaption>':'')+'</figure>'});
  h+='<div class="pbody">'+body+'</div>';
  var V=vids(a);
  if(V.length)h+='<div class="pvideos">'+V.map(function(v,i){return vcred(v,v.yt?'<div class="pvideo" data-yt="'+v.yt+'"><button type="button" class="vgate'+(vpos(v)?' hasp':'')+'" aria-label="Αναπαραγωγή βίντεο'+(V.length>1?' '+(i+1):'')+'">'+vpos(v)+'<span class="vp">'+PLAY+'</span><b>Αναπαραγωγή βίντεο</b><small>Το βίντεο φορτώνει από το YouTube μόλις το πατήσετε.</small></button></div>'
