@@ -1704,7 +1704,7 @@ throw new Error('fail')
 var body='Αφορά: '+PL+'\nΟνοματεπώνυμο: '+v('name')+'\nEmail: '+v('email')+'\nΤηλέφωνο: '+v('phone')+'\n\n'+v('msg');
 var mt2='mailto:'+TOS.join(',')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
 /* δεν ανοίγουμε μόνοι μας το πρόγραμμα email (σε πολλά κινητά δεν κάνει τίποτα)· δίνουμε δύο καθαρές επιλογές και το μήνυμα μένει στη φόρμα */
-msg.style.color='#c00000';msg.textContent='';var tx=document.createElement('span');tx.textContent=(needAct?'Η φόρμα δεν έχει ενεργοποιηθεί ακόμα στην υπηρεσία αποστολής. ':'Το μήνυμα δεν έφυγε αυτή τη φορά. ')+(TOS.length?'Δοκιμάστε ξανά σε λίγο ή στείλτε το από το δικό σας email:':'Δοκιμάστε ξανά σε λίγο· για να μη χαθεί, μπορείτε να αντιγράψετε το μήνυμα:');msg.appendChild(tx);
+msg.style.color='#c00000';msg.textContent='';var tx=document.createElement('span');tx.textContent='Το μήνυμα δεν έφυγε αυτή τη φορά. '+(TOS.length?'Δοκιμάστε ξανά σε λίγο ή στείλτε το από το δικό σας email:':'Δοκιμάστε ξανά σε λίγο· για να μη χαθεί, μπορείτε να αντιγράψετε το μήνυμα:');msg.appendChild(tx);
 var bx=document.createElement('span');bx.className='cfalt';var ea=document.createElement('a');ea.className='cfa';ea.href=mt2;ea.textContent='Άνοιγμα στο email μου';
 var cb=document.createElement('button');cb.type='button';cb.className='cfa';cb.textContent='Αντιγραφή μηνύματος';
 cb.addEventListener('click',function(){var txt=(TOS.length?'Προς: '+TOS.join(', ')+'\n':'')+'Θέμα: '+subj+'\n\n'+body;function done(){cb.textContent='Αντιγράφηκε ✓'}
