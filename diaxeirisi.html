@@ -3286,17 +3286,19 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
 (function(){var D=$('#mailD');if(D)D.addEventListener('toggle',function(){if(D.open&&!gsInfo&&gsPass&&GS_RE.test(gsNorm(mVal('#gsU'))))gsCheck(null)})})();
 (function(){var KW=' google script apps script κωδικός script φόρμα κολλάει δεν στέλνει αποστολή μηνυμάτων spam ανεπιθύμητα επίσημα email αλλαγή email web3forms';HSEC.forEach(function(x){if(x[0]==='#mailD')x[2]=String(x[2]||'')+KW})})();
 /* η Πολιτική Απορρήτου πρέπει να περιγράφει τον τρόπο αποστολής που χρησιμοποιείται */
-function gdprHas(re){try{if(C.gdpr)return re.test(JSON.stringify(C.gdpr));var T=C.txt||{},ks=['gdpr.lpd3','gdpr.lpd8'],has=false;
- ks.forEach(function(k){if(T[k]!=null&&re.test(JSON.stringify(T[k])))has=true});if(has)return true;
- var d=idoc(),t='';ks.forEach(function(k){if(T[k]!=null)return;var el=d.querySelector('[data-t="'+k+'"]');if(el)t+=el.textContent});return re.test(t)}catch(e){return true}}
+function gdprStale(v){return /web3forms|formsubmit|Ινδία/i.test(String(v==null?'':typeof v==='string'?v:JSON.stringify(v)))}
+/* ίδια λογική με το site: παλιές αποθηκευμένες εκδοχές που αναφέρουν Web3Forms/FormSubmit δεν εμφανίζονται, άρα δεν μετράνε */
+function gdprHas(re){try{if(C.gdpr&&!gdprStale(C.gdpr))return re.test(JSON.stringify(C.gdpr));var T=C.txt||{},ks=['gdpr.lpd3','gdpr.lpd8'],t='',d=idoc();
+ ks.forEach(function(k){if(T[k]!=null&&!gdprStale(T[k]))t+=JSON.stringify(T[k]);else{var el=d&&d.querySelector('[data-t="'+k+'"]');if(el)t+=el.textContent}});return re.test(t)}catch(e){return true}}
 (function(){var _ms=mailShow;mailShow=function(){var r=_ms.apply(this,arguments);try{var ul=$('#gsS');if(!ul)return r;var u=GS_RE.test(gsNorm(mVal('#gsU'))),K=w3Keys(),msg='';
  if(u&&!gdprHas(/apps script/i))msg='Η Πολιτική Απορρήτου δεν αναφέρει ακόμα το Google Apps Script (ερωτήσεις 3 και 8). Περάστε το νέο σχέδιο (index.html) ή διορθώστε τα από τα Κείμενα.';
  else if(!u&&(K.b||K.g)&&!gdprHas(/web3forms/i))msg='Η Πολιτική Απορρήτου περιγράφει το Google Script, αλλά η φόρμα στέλνει ακόμα μέσω Web3Forms. Βάλτε τη διεύθυνση του script πριν δημοσιεύσετε.';
  if(msg)ul.insertAdjacentHTML('beforeend','<li class="warn gdw">'+esc(msg)+'</li>')}catch(e){}return r}})();
 /* πριν από κάθε δημοσίευση: στο site μπαίνει μόνο η διεύθυνση του script (ή, χωρίς script, μόνο τα κλειδιά Web3Forms)· κανένα email */
+function gdprClean(){try{var T=C.txt;if(T&&typeof T==='object')Object.keys(T).forEach(function(k){if(/^gdpr\./.test(k)&&gdprStale(T[k]))delete T[k]});if(C.gdpr&&gdprStale(C.gdpr))delete C.gdpr}catch(e){}}
 function mClean(){try{if(!C.mail)return;var u=gsUrlNow(),out={};if(u)out.u=u;else{var K=w3Keys();if(K.b)out.b={k:K.b};if(K.g)out.g={k:K.g}}
  if(JSON.stringify(C.mail)===JSON.stringify(out))return;if(Object.keys(out).length)C.mail=out;else delete C.mail}catch(e){}}
-(function(){var _bi=buildIndex;buildIndex=function(){mClean();return _bi.apply(this,arguments)}})();
+(function(){var _bi=buildIndex;buildIndex=function(){mClean();gdprClean();return _bi.apply(this,arguments)}})();
 /* ---------- Υπενθύμιση λήξης κλειδιού: ≤10 ημέρες, παράθυρο μία φορά την ημέρα ---------- */
 var KX_DAYS=10,kxShown=false;
 function kxClose(){var d=$('#kxD');if(d){d.hidden=true;document.body.style.overflow=''}}
