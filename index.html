@@ -2266,6 +2266,7 @@ function apply(el,tt,v){if(el.__orig==null)el.__orig=el.innerHTML;
 window.__txtSet=function(k,v){[].forEach.call(document.querySelectorAll('[data-t="'+k+'"]'),function(el){apply(el,el.getAttribute('data-tt'),v)});
  [].forEach.call(document.querySelectorAll('[data-tf="'+k+'"]'),function(a){if(a.__o==null)a.__o=a.textContent;a.textContent=v==null?a.__o:String(v)})};
 var T=C.txt&&typeof C.txt==='object'?C.txt:null;
+if(T)Object.keys(T).forEach(function(k){if(/^gdpr\./.test(k)&&/web3forms|formsubmit|Ινδία/i.test(String(T[k])))delete T[k]});
 if(T&&!T['gdpr.upd']){var _od=String(T['gdpr.hpd0a']||T['gdpr.hck0intro']||'').replace(/<[^>]*>/g,'').replace(/^[^:]*:\s*/,'').trim();if(_od&&_od.length<60&&!/8 Δεκεμβρίου 2026/.test(_od))T['gdpr.upd']=_od} if(T)Object.keys(T).forEach(function(k){if(/^[\w.-]{1,60}$/.test(k))window.__txtSet(k,T[k])});
 /* οι τίτλοι στις τελείες του καρουζέλ της αρχικής ακολουθούν τις λεζάντες */
 
@@ -2299,7 +2300,7 @@ window.__gdprSet=function(G){if(!GV)return;if(G0===null)G0=[].slice.call(GV.chil
   var h='<div class="wrap"><h2'+(Q.length?' class="gh"':'')+'>'+esc2(String(s2.t||'').slice(0,200))+'</h2>'+(String(s2.i||'').replace(/<[^>]+>/g,'').trim()?gh(s2.i):'');
   Q.slice(0,60).forEach(function(q){if(!q||typeof q!=='object')return;h+='<details class="q"><summary>'+esc2(String(q.q||'').slice(0,300))+'</summary><div class="a">'+gh(q.a)+'</div></details>'});
   sec.innerHTML=h+'</div>';GV.appendChild(sec)})};
-if(C.gdpr)window.__gdprSet(C.gdpr);
+if(C.gdpr&&!/web3forms|formsubmit/i.test(JSON.stringify(C.gdpr)))window.__gdprSet(C.gdpr);
 /* Νέες σελίδες (C.pages): [{id, sl:διεύθυνση, t:τίτλος, s:υπότιτλος, par:κουμπί του μενού, off:κρυφή, p:φωτογραφία, B:[{t, h, p, Q:[{q,a}]}]}] */
 var PGPAR={kat:1,steleh:1,polymesa:1,fotografies:1,nea:1,epikoinonia:1,egrafes:1};
 function pgph(p){return p&&/^[\w-]{1,60}$/.test(p.f||'')?'photos/'+encodeURIComponent(p.f)+'.'+(/^(webp|jpg|png)$/.test(p.x)?p.x:'webp'):''}
