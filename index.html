@@ -2119,7 +2119,7 @@ var C={};try{C=JSON.parse(document.getElementById('site-content').textContent||'
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var R=C.reg&&typeof C.reg==='object'?C.reg:null;
 /* χρονιά στα κουμπιά «Εγγραφές 2027» */
-if(R&&/^\d{4}$/.test(String(R.y||'')))[].forEach.call(document.querySelectorAll('a[href="#egrafes"]'),function(a){if(/^\s*Εγγραφές\s+\d{4}\s*$/.test(a.textContent))a.textContent='Εγγραφές '+R.y});
+if(R&&/^\d{4}$/.test(String(R.y||'')))[].forEach.call(document.querySelectorAll('a[href="#egrafes"]'),function(a){if(/^\s*Εγγραφές\s+\d{4}\s*$/.test(a.textContent)){var tn=[].filter.call(a.childNodes,function(n){return n.nodeType===3&&/Εγγραφές\s+\d{4}/.test(n.nodeValue)})[0];if(tn)tn.nodeValue=tn.nodeValue.replace(/\d{4}/,R.y);else a.textContent='Εγγραφές '+R.y}});
 /* περίοδοι: αν η Διαχείριση έχει ορίσει φύλο και τάξεις, η λίστα φτιάχνεται από εκεί */
 var P=R&&Array.isArray(R.p)?R.p:[];
 if(P.length&&P.every(function(p){return p&&((p.sx==='g'||p.sx==='b')&&p.g1&&p.g2||p.sx==='s'||p.sx==='f')})){
