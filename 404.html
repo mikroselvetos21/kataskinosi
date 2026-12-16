@@ -24,12 +24,13 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 h1{margin:18px 0 10px;font-size:clamp(2rem,6vw,3.2rem);line-height:1.12;font-weight:800;letter-spacing:-.01em}
 .bar{width:64px;height:5px;border-radius:5px;background:var(--sun);margin:0 auto 18px}
 p.lead{margin:0 auto;max-width:34em;color:var(--muted)}
-.go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:15px 28px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(255,197,49,.35);transition:transform .2s,box-shadow .2s}
-.go:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,197,49,.45)}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:15px 28px;border-radius:999px;background:var(--sun);color:var(--on-sun,var(--ink));font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(255,197,49,.35);box-shadow:0 8px 22px color-mix(in srgb,var(--sun,#ffc531) 35%,transparent);transition:transform .2s,box-shadow .2s}
+.go:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,197,49,.45);box-shadow:0 12px 28px color-mix(in srgb,var(--sun,#ffc531) 45%,transparent)}
 .go:focus-visible,.go svg{width:20px;height:20px}
 .scene{position:relative;height:max(110px,min(16vw,240px));flex:none;overflow:hidden}
 .scene svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
-.foot{background:#e6f3f6;text-align:center;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));font-size:.85rem;color:var(--muted)}
+.hill2{fill:color-mix(in srgb,var(--sea,#bfe7f3) 65%,var(--sea-d,#0b6a8a))}
+.foot{background:var(--sea-l,#e6f3f6);text-align:center;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));font-size:.85rem;color:var(--muted)}
 .foot a{color:var(--sea-d);font-weight:700}
 @media (max-width:520px){body{font-size:16px}.logo img{width:80px;height:80px}.go{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -45,18 +46,20 @@ p.lead{margin:0 auto;max-width:34em;color:var(--muted)}
 </main>
 <div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice">
 <defs><path id="f" d="M0-46L10-27H5L15-11H7L19 4H-19L-7-11H-15L-5-27H-10Z"/></defs>
-<circle cx="1000" cy="62" r="24" fill="#ffc531" opacity=".8"/>
-<path fill="#bfe7f3" opacity=".55" d="M0 150C90 128 160 96 240 104S380 62 470 68 600 116 690 108 830 52 930 58 1070 112 1160 104 1320 74 1440 88V230H0Z"/>
-<g fill="#7fc3d6" opacity=".55"><path d="M0 196C120 176 220 162 320 172S500 150 600 154 760 182 860 178 1040 146 1140 152 1330 184 1440 172V230H0Z"/>
+<circle cx="1000" cy="62" r="24" fill="#ffc531" style="fill:var(--sun,#ffc531)" opacity=".8"/>
+<path fill="#bfe7f3" style="fill:var(--sea,#bfe7f3)" opacity=".55" d="M0 150C90 128 160 96 240 104S380 62 470 68 600 116 690 108 830 52 930 58 1070 112 1160 104 1320 74 1440 88V230H0Z"/>
+<g fill="#7fc3d6" class="hill2" opacity=".55"><path d="M0 196C120 176 220 162 320 172S500 150 600 154 760 182 860 178 1040 146 1140 152 1330 184 1440 172V230H0Z"/>
 <use href="#f" transform="translate(46 196)"/><use href="#f" transform="translate(72 192) scale(.8)"/><use href="#f" transform="translate(290 180)"/><use href="#f" transform="translate(314 178) scale(1.15)"/><use href="#f" transform="translate(548 162)"/><use href="#f" transform="translate(574 160) scale(1.25)"/><use href="#f" transform="translate(601 160)"/><use href="#f" transform="translate(842 186)"/><use href="#f" transform="translate(866 184) scale(1.1)"/><use href="#f" transform="translate(1100 160)"/><use href="#f" transform="translate(1126 158) scale(1.2)"/><use href="#f" transform="translate(1390 182)"/><use href="#f" transform="translate(1414 180) scale(.9)"/></g>
 </svg></div>
 <footer class="foot">Κατασκήνωση «ΘΑΒΩΡ» · <a href="https://imargolidos.gr">Ιερά Μητρόπολις Αργολίδος</a></footer>
 <script>
-/* Λογότυπο και εικονίδια από τη Διαχείριση: τα παίρνει από την αρχική σελίδα του site, ώστε να είναι πάντα τα ίδια */
+/* Λογότυπο, εικονίδια και χρώματα από τη Διαχείριση: τα παίρνει από την αρχική σελίδα του site, ώστε να είναι πάντα τα ίδια */
 (function(){var H=document.documentElement;H.classList.add('ld');var done=false;function show(){if(done)return;done=true;H.classList.remove('ld')}setTimeout(show,1500);
  function abs(u){u=String(u||'').replace(/&amp;/g,'&');if(/^(data:image\/|https:\/\/)/i.test(u))return u;if(/^(assets|photos)\/[\w.\/-]+$/.test(u))return '/'+u;return ''}
  function attr(tag,n){var m=tag.match(new RegExp('\\s'+n+'="([^"]*)"'));return m?m[1]:''}
  try{fetch('/',{credentials:'omit'}).then(function(r){return r.ok?r.text():''}).then(function(h){if(!h)return show();
+  /* χρώματα («Εμφάνιση → Χρώματα»): μόνο οι μεταβλητές χρωμάτων, τίποτε άλλο */
+  var th=h.match(/<style id="theme">(:root\{(?:--[a-z0-9-]+:#[0-9a-fA-F]{3,8};?)+\})/);if(th){var st=document.createElement('style');st.textContent=th[1];document.head.appendChild(st)}
   var m=h.match(/<img\b[^>]*\bdata-img="logo"[^>]*>/),img=document.querySelector('.logo img');
   if(m&&img){var u=abs(attr(m[0],'src')),a=attr(m[0],'alt');if(u&&u!==img.getAttribute('src')){img.onload=img.onerror=show;img.src=u;if(a)img.alt=a.replace(/&quot;/g,'"')}else show()}else show();
   [['link[rel="icon"][sizes="32x32"]',/<link rel="icon" type="image\/png" sizes="32x32" href="([^"]*)"/],['link[rel="icon"][sizes="192x192"]',/<link rel="icon" type="image\/png" sizes="192x192" href="([^"]*)"/],['link[rel="apple-touch-icon"]',/<link rel="apple-touch-icon" href="([^"]*)"/]].forEach(function(x){var mm=h.match(x[1]),el=document.querySelector(x[0]),u=mm&&abs(mm[1]);if(el&&u)el.setAttribute('href',u)})

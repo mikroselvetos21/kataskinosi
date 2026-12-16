@@ -827,7 +827,7 @@ details.imgg .imgl{margin-top:8px}
 .lkt small{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
 .lkrow.ch .lkt b::after{content:" · αλλαγμένο";color:#1f8a55;font-weight:700;font-size:.78rem}
 .lkrow input.lkhex{width:100%;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:.88rem;font-family:ui-monospace,Menlo,Consolas,monospace}
-@media (max-width:560px){.lkrow{grid-template-columns:auto minmax(0,1fr) 84px}.lkrow input.lkhex{display:none}}
+@media (max-width:560px){.lkrow{grid-template-columns:auto minmax(0,1fr) auto}.lkrow>.lkc{grid-row:1/span 2;align-self:start}.lkrow>.lkt{grid-column:2;grid-row:1}.lkrow input.lkhex{grid-column:2;grid-row:2;width:120px;justify-self:start}.lkrow>[data-lkr],.lkrow>span:last-child{grid-column:3;grid-row:1/span 2}}
 .lkwarn{margin:12px 0;padding:10px 14px;border-radius:12px;background:#fff4e5;border:1px solid #f3d3a6;color:#7a4a00;font-size:.9rem}
 .lkwarn p{margin:4px 0 0}
 .lkf{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end}
@@ -2969,9 +2969,10 @@ function drawLook(){if(!$('#lkRows')||!C)return;var T=C.theme||{},n=Object.keys(
 function lkWarn(){var w=[],m=tget('main'),bg=tget('bg'),ink=tget('ink');
  if(contrast(m,'#ffffff')<3)w.push('Το <b>κύριο χρώμα</b> είναι πολύ ανοιχτό: τα κουμπιά με λευκά γράμματα πάνω του θα διαβάζονται δύσκολα.');
  if(contrast(m,bg)<3)w.push('Οι τίτλοι και οι σύνδεσμοι (κύριο χρώμα) δεν ξεχωρίζουν αρκετά από το <b>φόντο</b>.');
+ var near=function(a,b){a=hx(a);b=hx(b);if(!a||!b)return false;for(var i=1;i<7;i+=2)if(Math.abs(parseInt(a.substr(i,2),16)-parseInt(b.substr(i,2),16))>5)return false;return true};if(near(tget('sec1'),tget('alt')))w.push('Το <b>Φόντο ενοτήτων 1</b> και το <b>Φόντο ενοτήτων 2</b> είναι ίδια ή σχεδόν ίδια: η εναλλαγή των ενοτήτων δεν θα φαίνεται.');if(near(tget('sec1'),tget('foot')))w.push('Το <b>Φόντο ενοτήτων 1</b> είναι ίδιο ή σχεδόν ίδιο με το <b>Φόντο κάτω μέρους</b>: η τελευταία ενότητα κάθε σελίδας θα «κολλάει» με το κάτω μέρος.');
  if([bg,tget('sec1'),tget('alt')].some(function(b){return contrast(ink,b)<4.5}))w.push('Το <b>κείμενο</b> δεν ξεχωρίζει αρκετά από κάποιο φόντο· θα κουράζει στο διάβασμα.');
  if(contrast(tget('reg'),'#ffffff')<3)w.push('Το κουμπί <b>«Εγγραφές»</b> είναι πολύ ανοιχτό για τα λευκά γράμματα που έχει όταν είναι επιλεγμένο.');
- var b=$('#lkWarn');b.hidden=!w.length;b.innerHTML=w.length?'<b>Προσοχή στην αναγνωσιμότητα</b>'+w.map(function(x){return '<p>'+x+'</p>'}).join(''):''}
+ var b=$('#lkWarn');b.hidden=!w.length;b.innerHTML=w.length?'<b>Προσοχή στα χρώματα</b>'+w.map(function(x){return '<p>'+x+'</p>'}).join(''):''}
 function lkRowUpd(k){var r=document.querySelector('[data-lkrow="'+k+'"]');if(!r)return;var v=tget(k);r.querySelector('.lksw').style.background=v;var h=r.querySelector('[data-lkh]');if(h&&document.activeElement!==h)h.value=v;lkWarn()}
 document.addEventListener('input',function(e){var c=e.target.closest&&e.target.closest('[data-lkc]');if(c){var k=c.getAttribute('data-lkc');lkSet(k,hx(c.value));lkRowUpd(k);return}
  var h=e.target.closest&&e.target.closest('[data-lkh]');if(h){var v=hx(h.value);if(v){lkSet(h.getAttribute('data-lkh'),v);lkRowUpd(h.getAttribute('data-lkh'))}}});
