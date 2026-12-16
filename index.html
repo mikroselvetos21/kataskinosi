@@ -2282,7 +2282,7 @@ function lines(t,n){return e(String(t||'').slice(0,n||400)).replace(/\r?\n/g,'<b
 window.__kico=function(k){var i=KI[k];return i?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[1]+'</svg>':''};
 function ico(k){var i=KI[k];return i?'<span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[1]+'</svg></span>':''}
 function ph(p){return p&&/^[\w-]{1,60}$/.test(p.f||'')?'photos/'+encodeURIComponent(p.f)+'.'+(/^(webp|jpg|png)$/.test(p.x)?p.x:'webp'):''}
-function car(L,alt){L=(Array.isArray(L)?L:[]).map(ph).filter(Boolean).slice(0,12);if(!L.length)return '';var id='kc'+(++KN);
+function car(L,alt){L=(Array.isArray(L)?L:[]).map(ph).filter(Boolean).slice(0,12);if(!L.length)return '';var id='xkc'+(++KN);
  return '<div class="rw kcw">'+(L.length>1?'<button type="button" class="rarrow l" data-kc="'+id+'" data-dir="-1" aria-label="Προηγούμενη φωτογραφία">‹</button><button type="button" class="rarrow r" data-kc="'+id+'" data-dir="1" aria-label="Επόμενη φωτογραφία">›</button>':'')+
   '<div class="car kcar" id="'+id+'" tabindex="0">'+L.map(function(u,i){return '<div class="kslide tmpf" style="background-image:url(\''+u+'\')" role="img" aria-label="'+e(alt)+(L.length>1?' · '+(i+1)+' από '+L.length:'')+'"></div>'}).join('')+'</div></div>'}
 function link(u){u=String(u||'').trim();if(/^#[\w-]{1,60}$/.test(u))return {h:u,go:1};if(/^(https?:\/\/|mailto:|tel:)[^\s"'<>]{1,500}$/i.test(u)||/^files\/[\w.-]{1,120}$/.test(u))return {h:u};return null}
