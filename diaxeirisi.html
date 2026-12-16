@@ -977,6 +977,33 @@ details.imgg .imgl{margin-top:8px}
 .rcn{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;font-size:.9rem;font-weight:600}.rcn textarea{width:100%;min-height:58px;font:inherit;font-weight:400;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#cfdde0);resize:vertical}.rcn.off{opacity:.55}
 .ccol.s{border-top-color:#6f52a6}.ccol.f{border-top-color:#a85d17}
 .ccol .addb{width:auto!important;display:inline-flex}
+/* εικόνα κοινοποίησης: αυτόματη */
+.ogseg{display:inline-flex;background:#eef3f4;border-radius:12px;padding:3px;margin:8px 0 10px;flex-wrap:wrap}
+.ogseg button{font:inherit;font-size:.9rem;font-weight:600;border:0;background:transparent;color:var(--muted,#4c6870);padding:7px 13px;border-radius:9px;cursor:pointer}
+.ogseg button[aria-checked=true]{background:#fff;color:#16323a;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.oged{margin:2px 0 12px}.oged.busy{opacity:.6;pointer-events:none}
+.ogst{position:relative;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#22343a;max-width:720px}
+.ogst canvas{display:block;width:100%;height:auto}
+#ogO{position:absolute;inset:0;width:100%;height:100%;outline:none}
+.ogst:focus-within{box-shadow:0 0 0 3px #ffc83d}
+.ogld{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600}.ogld[hidden]{display:none}
+.ogbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;max-width:720px}
+.ogtb{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.88rem;font-weight:600;color:#16323a;background:#f2f6f6;border:1px solid #dbe5e6;border-radius:10px;padding:7px 11px;cursor:pointer}
+.ogtb:hover{background:#e7f0f1}.ogtb:disabled{opacity:.4;cursor:default;background:#f2f6f6}.ogtb svg{width:17px;height:17px;flex:none}
+.ogtb[aria-pressed=true]{background:#0b6a8a;border-color:#0b6a8a;color:#fff}
+.ogzg{display:inline-flex;align-items:center;gap:2px;background:#f2f6f6;border:1px solid #dbe5e6;border-radius:10px;padding:3px 4px 3px 11px;font-size:.88rem;font-weight:600}
+.ogzl{margin-right:6px}.ogzv{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.ogzb{width:30px;height:30px;display:grid;place-items:center;border:0;background:#fff;border-radius:7px;color:#16323a;cursor:pointer;box-shadow:0 0 0 1px #dbe5e6;padding:0}
+.ogzb:hover{background:#e7f0f1}.ogzb:disabled{opacity:.35;cursor:default}.ogzb svg{width:15px;height:15px}
+.ogtx{display:flex;align-items:center;gap:10px;margin-top:12px;max-width:720px}.ogtx span{font-weight:600;font-size:.9rem;white-space:nowrap}
+.ogtx input{flex:1;min-width:0;margin:0!important}
+.ogbgr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.ogbgr>span{font-weight:600;font-size:.9rem;margin-right:2px}
+.oghint{font-size:.84rem;color:var(--muted,#5b7279);margin:10px 0 0;display:flex;gap:6px;align-items:flex-start;max-width:720px}
+.oghint svg{width:16px;height:16px;flex:none;margin-top:2px;color:#0b6a8a}
+.ogsm{margin-top:12px;display:grid;gap:6px;max-width:420px}
+.ogsmc{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dadde1;border-radius:10px;overflow:hidden;font-family:Arial,sans-serif}
+.ogsmc canvas{width:76px;height:76px;flex:none;display:block}.ogsmc b{display:block;font-size:.88rem;color:#111}.ogsmc small{color:#777;font-size:.78rem}
+.ogsm .hint{margin:0}
 /* ===== Κομμάτια ενοτήτων ===== */
 .kwrap{margin:16px 0 8px;padding:14px;border:1px dashed #b9d3da;border-radius:14px;background:#f7fbfc}
 .kwh b{display:block;font-size:.98rem}
@@ -2655,7 +2682,7 @@ function zip(entries){var te=new TextEncoder(),parts=[],cen=[],off=0,d=new Date(
 function bytes(b){return b.arrayBuffer().then(function(a){return new Uint8Array(a)})}
 function buildIndex(){var vok=indexText.indexOf('function vpos(')>=0,json=JSON.stringify(C,function(k,v){return k==='videos'&&!vok&&Array.isArray(v)?v.map(function(x){return x&&typeof x==='object'&&x.y?x.y:x}):v}).replace(/</g,'\\u003c'),i=indexText.indexOf(TAG_OPEN),j=indexText.indexOf('<\/script>',i);return imgApply(indexText.slice(0,i+TAG_OPEN.length)+json+indexText.slice(j),function(o){return 'photos/'+o.f+'.'+(o.x||'webp')})}
 function refs(){var R={};function ph(p){R['photos/'+p.f+'.'+(p.x||'webp')]=p;R['photos/'+p.f+'_t.'+(p.x||'webp')]=p}
- C.articles.forEach(function(a){(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});Object.keys(C.albums).forEach(function(k){(C.albums[k]||[]).forEach(ph)});if(C.staff&&C.staff.r)C.staff.r.forEach(function(o){if(o&&o.p)ph(o.p)});if(C.reg&&C.reg.med&&C.reg.med.f)R['files/'+C.reg.med.f]=C.reg.med;if(C.reg&&C.reg.fl)C.reg.fl.forEach(function(x){if(x&&x.f)R['files/'+x.f]=x});if(C.img)Object.keys(C.img).forEach(function(k){var o=C.img[k];if(o&&o.f){ph(o);if(o.ic)Object.keys(o.ic).forEach(function(q){if(o.ic[q]&&o.ic[q].f)ph(o.ic[q])})}if(o&&o.L)o.L.forEach(ph)});if(C.reg&&C.reg.ps)C.reg.ps.forEach(ph);if(C.sec)Object.keys(C.sec).forEach(function(v){(C.sec[v]||[]).forEach(function(o){if(o&&o.p)ph(o.p)})});if(C.pages)C.pages.forEach(function(o){if(!o)return;if(o.p)ph(o.p);(o.B||[]).forEach(function(b){if(b&&b.p)ph(b.p)})});(C.trash||[]).forEach(function(t){var a=t.a||{};(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});return R}
+ C.articles.forEach(function(a){(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});Object.keys(C.albums).forEach(function(k){(C.albums[k]||[]).forEach(ph)});if(C.staff&&C.staff.r)C.staff.r.forEach(function(o){if(o&&o.p)ph(o.p)});if(C.reg&&C.reg.med&&C.reg.med.f)R['files/'+C.reg.med.f]=C.reg.med;if(C.reg&&C.reg.fl)C.reg.fl.forEach(function(x){if(x&&x.f)R['files/'+x.f]=x});if(C.img)Object.keys(C.img).forEach(function(k){var o=C.img[k];if(o&&o.f){ph(o);if(o.ic)Object.keys(o.ic).forEach(function(q){if(o.ic[q]&&o.ic[q].f)ph(o.ic[q])})}if(o&&o.L)o.L.forEach(ph)});if(C.reg&&C.reg.ps)C.reg.ps.forEach(ph);if(C.ogc){if(C.ogc.bg&&C.ogc.bg.f)ph(C.ogc.bg);if(C.ogc.own&&C.ogc.own.f)ph(C.ogc.own)}if(C.sec)Object.keys(C.sec).forEach(function(v){(C.sec[v]||[]).forEach(function(o){if(o&&o.p)ph(o.p)})});if(C.pages)C.pages.forEach(function(o){if(!o)return;if(o.p)ph(o.p);(o.B||[]).forEach(function(b){if(b&&b.p)ph(b.p)})});(C.trash||[]).forEach(function(t){var a=t.a||{};(a.photos||[]).forEach(ph);(a.videos||[]).forEach(function(v){if(v&&typeof v==='object'&&v.p)ph(v.p)});(a.files||[]).forEach(function(f){R['files/'+f.f]=f})});return R}
 function summary(){var n=C.articles.length;return 'Ενημέρωση περιεχομένου από το εργαλείο διαχείρισης ('+n+(n===1?' ανάρτηση':' αναρτήσεις')+')'}
 function merge(R){/* R: το περιεχόμενο όπως είναι τώρα στο site. Κρατά τις αλλαγές του άλλου και προσθέτει τις δικές μας */
  function by(a){var o={};(a||[]).forEach(function(x){o[x.id]=x});return o}
@@ -2775,7 +2802,7 @@ $('#save').addEventListener('click',function(){
  Object.keys(C.albums).forEach(function(k){(C.albums[k]||[]).forEach(addPhoto)});
  if(C.staff&&C.staff.r)C.staff.r.forEach(function(o){if(o&&o.p)addPhoto(o.p)});
  if(C.pages)C.pages.forEach(function(o){if(!o)return;if(o.p)addPhoto(o.p);(o.B||[]).forEach(function(b){if(b&&b.p)addPhoto(b.p)})});
- if(C.reg&&C.reg.ps)C.reg.ps.forEach(addPhoto);
+ if(C.reg&&C.reg.ps)C.reg.ps.forEach(addPhoto);  if(C.ogc){if(C.ogc.bg&&C.ogc.bg.f)addPhoto(C.ogc.bg);if(C.ogc.own&&C.ogc.own.f)addPhoto(C.ogc.own)}
  if(C.img)Object.keys(C.img).forEach(function(k){var o=C.img[k];if(o&&o.f){addPhoto(o);if(o.ic)Object.keys(o.ic).forEach(function(q){if(o.ic[q]&&o.ic[q].f)addPhoto(o.ic[q])})}if(o&&o.L)o.L.forEach(addPhoto)});
  if(C.sec)Object.keys(C.sec).forEach(function(v){(C.sec[v]||[]).forEach(function(o){if(o&&o.p)addPhoto(o.p)})});(function(){function kk(K){(K||[]).forEach(function(k){if(k&&k.L)k.L.forEach(addPhoto)})}if(C.sec)Object.keys(C.sec).forEach(function(v){(C.sec[v]||[]).forEach(function(o){if(o)kk(o.K)})});(C.pages||[]).forEach(function(o){if(o)(o.B||[]).forEach(function(b){if(b)kk(b.K)})})})();
  if(C.reg&&C.reg.med&&C.reg.med.f){var mn='files/'+C.reg.med.f;if(!need[mn]){need[mn]=1;var ms=newPdf[C.reg.med.f]||files[mn];if(ms)jobs.push(bytes(ms).then(function(u){return {name:mn,data:u}}));else missing.push(mn)}}
@@ -3460,6 +3487,164 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  else{var k=+b.getAttribute('data-flrm');if(!confirm('Αφαίρεση του εντύπου «'+(L[k].t||'χωρίς τίτλο')+'» από τη σελίδα Εγγραφές;'))return;L.splice(k,1);if(!L.length)delete RG.fl}
  drawFl();regShow();regCommit()});
 HSEC.push(['#flD','Εγγραφές','έντυπα έντυπο pdf αρχεία αρχείο λήψη υπεύθυνη δήλωση κανονισμός συγκατάθεση',hSec('reg','#flD')]);
+
+/* ---------- Εικόνα κοινοποίησης: αυτόματη, με το τρέχον λογότυπο (C.ogc) ----------
+   C.ogc = {on:1|0, L:{cx,cy,s}, T:{cx,cy,fs}, P:{fx,fy,z}, dc, t, bg:{f,x,w,h}, alt, own:{…}}
+   on:1  → η εικόνα φτιάχνεται εδώ (φωτογραφία + λογότυπο + κείμενο) και μπαίνει στο C.img.og.
+   on:0  → «Δική μου εικόνα» (όπως πριν). Η δική τους εικόνα κρατιέται στο own όσο είναι στην αυτόματη. */
+var OG_W=1200,OG_H=630,OG_T='ΙΕΡΑ ΜΗΤΡΟΠΟΛΙΣ ΑΡΓΟΛΙΔΟΣ',OG_BG='assets/p0898.webp',OG_F='700 {s}px OGManrope, Manrope, system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+function ogDef(bg){return {L:{cx:600,cy:310,s:300},T:{cx:600,cy:118,fs:26},P:{fx:.5,fy:bg?.5:.74,z:1},dc:0,t:OG_T}}
+function ogN(v,a,b,d){v=+v;return isFinite(v)?Math.max(a,Math.min(b,v)):d}
+function ogState(){var o=C.ogc||{},D=ogDef(o.bg&&o.bg.f),L=o.L||{},T=o.T||{},P=o.P||{};
+ return {L:{cx:ogN(L.cx,0,OG_W,D.L.cx),cy:ogN(L.cy,0,OG_H,D.L.cy),s:ogN(L.s,90,560,D.L.s)},T:{cx:ogN(T.cx,0,OG_W,D.T.cx),cy:ogN(T.cy,0,OG_H,D.T.cy),fs:ogN(T.fs,14,64,D.T.fs)},
+  P:{fx:ogN(P.fx,0,1,D.P.fx),fy:ogN(P.fy,0,1,D.P.fy),z:ogN(P.z,1,4,1)},dc:o.dc?1:0,t:typeof o.t==='string'?o.t.slice(0,60):OG_T}}
+function ogMode(){return C.ogc?(C.ogc.on?'auto':'own'):(C.img&&C.img.og&&C.img.og.f?'own':'auto')}
+function ogLogoDefault(){var o=C.img&&C.img.logo;return !(o&&o.f)}
+function ogSame(S){var o=C.ogc||{};return JSON.stringify(ogRound(S))===JSON.stringify(ogRound(ogDef(o.bg&&o.bg.f)))}
+function ogRound(S){function r(v,d){var k=Math.pow(10,d);return Math.round(v*k)/k}
+ return {L:{cx:r(S.L.cx,1),cy:r(S.L.cy,1),s:r(S.L.s,1)},T:{cx:r(S.T.cx,1),cy:r(S.T.cy,1),fs:r(S.T.fs,2)},P:{fx:r(S.P.fx,4),fy:r(S.P.fy,4),z:r(S.P.z,3)},dc:S.dc?1:0,t:S.t}}
+/* SVG χωρίς πλάτος/ύψος: κάποιοι browsers (π.χ. Firefox) το ζωγραφίζουν τεντωμένο. Του δίνουμε πάντα πλάτος/ύψος από το viewBox. */
+function svgFix(u){u=String(u||'');var m=/^data:image\/svg\+xml(;base64)?,/.exec(u);if(!m)return u;var t;try{t=m[1]?atob(u.slice(m[0].length)):decodeURIComponent(u.slice(m[0].length))}catch(e){return u}
+ var o=/<svg\b[^>]*>/i.exec(t);if(!o)return u;var tag=o[0];if(/\swidth\s*=/.test(tag)&&/\sheight\s*=/.test(tag)&&!/\s(width|height)\s*=\s*["']?[\d.]*%/.test(tag))return u;
+ var vb=/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(tag),w=vb?+vb[1]:1000,h=vb?+vb[2]:1000;if(!(w>0&&h>0))w=h=1000;
+ var k=1000/Math.max(w,h);tag=tag.replace(/\s(width|height)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'').replace(/^<svg/i,'<svg width="'+Math.round(w*k)+'" height="'+Math.round(h*k)+'"');
+ return 'data:image/svg+xml,'+encodeURIComponent(t.replace(o[0],tag))}
+function ogLogoURL(){var o=C.img&&C.img.logo;return o&&o.f?src(o):svgFix(logoDef('logo'))}
+function ogBgURL(){var b=C.ogc&&C.ogc.bg;return b&&b.f?src(b):imgDefURL(OG_BG)}
+var ogImgs={};
+function ogLoad(u){if(!u)return Promise.reject(new Error('nourl'));if(ogImgs[u])return ogImgs[u];
+ var p=new Promise(function(res,rej){var im=new Image();if(!/^(data|blob):/.test(u))im.crossOrigin='anonymous';im.onload=function(){res(im)};im.onerror=function(){delete ogImgs[u];rej(new Error('img'))};im.src=u});return ogImgs[u]=p}
+var ogFontP=null;
+function ogFont(){if(ogFontP)return ogFontP;ogFontP=new Promise(function(res){try{var u=imgDefURL('assets/manrope.woff');if(!u||!window.FontFace)return res();
+ var ff=new FontFace('OGManrope','url('+u+')',{weight:'200 800'});ff.load().then(function(f){document.fonts.add(f);res()},function(){res()})}catch(e){res()}});
+ return ogFontP}
+function ogAssets(){return Promise.all([ogLoad(ogBgURL()),ogLoad(ogLogoURL()),ogFont()]).then(function(r){return {bg:r[0],lg:r[1]}})}
+function ogSp(fs){return fs*.2}
+function ogTW(x,S){if(!S.t)return 0;x.font=OG_F.replace('{s}',S.T.fs);var w=-ogSp(S.T.fs);Array.from(S.t).forEach(function(q){w+=x.measureText(q).width+ogSp(S.T.fs)});return w}
+function ogBgG(S,bg){var s=Math.max(OG_W/bg.naturalWidth,OG_H/bg.naturalHeight)*S.P.z,bw=bg.naturalWidth*s,bh=bg.naturalHeight*s;return {x:(OG_W-bw)*S.P.fx,y:(OG_H-bh)*S.P.fy,w:bw,h:bh}}
+function ogPaint(x,S,A){var W=OG_W,H=OG_H,g=ogBgG(S,A.bg);x.clearRect(0,0,W,H);x.fillStyle='#16323a';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(A.bg,g.x,g.y,g.w,g.h);
+ x.fillStyle='rgba(8,24,34,.10)';x.fillRect(0,0,W,H);
+ var rg=x.createRadialGradient(S.L.cx,S.L.cy,60,S.L.cx,S.L.cy,560);rg.addColorStop(0,'rgba(8,24,34,.30)');rg.addColorStop(1,'rgba(8,24,34,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ var b=S.L.s,lw=A.lg.naturalWidth||A.lg.width||300,lh=A.lg.naturalHeight||A.lg.height||300,k=Math.min(b/lw,b/lh);
+ x.save();x.shadowColor='rgba(0,0,0,.40)';x.shadowBlur=28;x.shadowOffsetY=6;
+ if(S.dc){x.fillStyle='#fffaf0';x.beginPath();x.arc(S.L.cx,S.L.cy,b/2+b*.05,0,7);x.fill();x.shadowColor='transparent';k*=.9}
+ var dw=lw*k,dh=lh*k;x.drawImage(A.lg,S.L.cx-dw/2,S.L.cy-dh/2,dw,dh);x.restore();
+ if(S.t){x.save();x.font=OG_F.replace('{s}',S.T.fs);x.fillStyle='#fff';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;
+  var tx=S.T.cx-ogTW(x,S)/2;x.font=OG_F.replace('{s}',S.T.fs);Array.from(S.t).forEach(function(q){x.fillText(q,tx,S.T.cy);tx+=x.measureText(q).width+ogSp(S.T.fs)});x.restore()}}
+/* φτιάχνει την εικόνα και τη βάζει ως εικόνα κοινοποίησης (C.img.og) */
+var ogTm=0,ogSeq=0;
+function ogSched(){clearTimeout(ogTm);ogTm=setTimeout(ogGen,350)}
+function ogAltDef(){try{return seoDef().alt||''}catch(e){return ''}}
+function ogGen(){if(ogMode()!=='auto')return;var S=ogState(),seq=++ogSeq,o=C.ogc||{};
+ if(ogLogoDefault()&&!(o.bg&&o.bg.f)&&!o.alt&&ogSame(S)){if(C.img&&C.img.og)imgSet('og',null);if(C.ogc&&Object.keys(C.ogc).join()==='on')ogPut(null);ogAfter();return Promise.resolve()}
+ if(!C.ogc||!C.ogc.on)ogPut(Object.assign({},C.ogc||{},{on:1}));
+ return ogAssets().then(function(A){if(seq!==ogSeq)return;var c=document.createElement('canvas');c.width=OG_W;c.height=OG_H;ogPaint(c.getContext('2d'),S,A);
+  return new Promise(function(res){c.toBlob(res,'image/jpeg',.86)})}).then(function(b){if(!b||seq!==ogSeq)return;var f=rid();newImg[f]={b:b,t:b};var p={f:f,x:'jpg',w:OG_W,h:OG_H},al=(C.ogc&&C.ogc.alt)||ogAltDef();if(al)p.alt=al;imgSet('og',p);ogAfter()})
+ .catch(function(){var e=document.getElementById('ogErr');if(e){e.hidden=false}})}
+function ogAfter(){try{seoSum()}catch(e){}}
+/* αποθήκευση των ρυθμίσεων στο C.ogc */
+function ogPut(o){var before=JSON.stringify(C.ogc);if(o)C.ogc=o;else delete C.ogc;if(JSON.stringify(C.ogc)!==before){dirty++;stats()}}
+function ogCommit(S){var o=Object.assign({},C.ogc||{}),R=ogRound(S);o.on=1;o.L=R.L;o.T=R.T;o.P=R.P;if(R.dc)o.dc=1;else delete o.dc;if(R.t!==OG_T)o.t=R.t;else delete o.t;
+ if(ogSame(S)){delete o.L;delete o.T;delete o.P}
+ ogPut(o);ogSched()}
+/* αλλαγή λογότυπου: ξαναφτιάχνεται μόνη της */
+(function(){var _is=imgSet;imgSet=function(k,o){var r=_is.apply(this,arguments);if(k==='logo'&&C&&ogMode()==='auto'){ogImgs={};ogSched();if(document.getElementById('ogEd'))setTimeout(ogUI,0)}return r}})();
+/* ---------- ο επεξεργαστής μέσα στο «Google και κοινοποιήσεις» ---------- */
+var OGI={c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10"/></svg>',
+ d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none" opacity=".35"/></svg>',
+ u:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+ r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+ m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>',
+ p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>',
+ i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
+(function(){var _ds=drawSeo;drawSeo=function(){var r=_ds.apply(this,arguments);try{ogUI()}catch(e){if(window.console)console.error(e)}return r}})();
+function ogSeg(m){return '<div class="ogseg" role="radiogroup" aria-label="Εικόνα κοινοποίησης"><button type="button" role="radio" aria-checked="'+(m==='auto')+'" data-ogm="auto">Αυτόματη, με το λογότυπο</button><button type="button" role="radio" aria-checked="'+(m==='own')+'" data-ogm="own">Δική μου εικόνα</button></div>'}
+function ogUI(){var box=$('#seoBox');if(!box||!C)return;var w=box.querySelector('.seoimg');if(!w)return;var m=ogMode();
+ if(m==='own'){var bt=w.querySelector('b');if(bt)bt.insertAdjacentHTML('afterend',ogSeg(m));if(!(C.img&&C.img.og&&C.img.og.f)){var sb=w.querySelector('.seob');if(sb)sb.insertAdjacentHTML('afterend','<p class="note">Ανεβάστε την εικόνα σας με το «Αλλαγή εικόνας». Μέχρι τότε στις κοινοποιήσεις μπαίνει η αρχική εικόνα του site.</p>')}return}
+ var o=C.ogc||{},hasBg=!!(o.bg&&o.bg.f);
+ w.innerHTML='<b>Εικόνα κοινοποίησης</b>'+ogSeg(m)+'<div id="ogEd" class="oged">'+
+  '<div class="ogst" id="ogSt"><canvas id="ogC" width="1200" height="630"></canvas><canvas id="ogO" width="1200" height="630" tabindex="0" aria-label="Επεξεργασία εικόνας κοινοποίησης: σύρετε το λογότυπο ή το κείμενο, τραβήξτε τις γωνίες για το μέγεθος, βελάκια για μετακίνηση, + και − για μέγεθος"></canvas><div class="ogld" id="ogLd">Φόρτωση…</div></div>'+
+  '<p class="note" id="ogErr" hidden>Η εικόνα δεν μπόρεσε να φτιαχτεί (δεν φόρτωσε η φωτογραφία ή το λογότυπο). Δοκιμάστε ξανά ή αλλάξτε φωτογραφία.</p>'+
+  '<div class="ogbar"><button class="ogtb" id="ogBC" type="button">'+OGI.c+'Στο κέντρο</button><button class="ogtb" id="ogBD" type="button" aria-pressed="false">'+OGI.d+'Λευκός κύκλος</button><button class="ogtb" id="ogBU" type="button" disabled>'+OGI.u+'Αναίρεση</button>'+
+  '<span class="ogzg" role="group" aria-label="Ζουμ φωτογραφίας"><span class="ogzl">Φωτογραφία</span><button class="ogzb" id="ogZm" type="button" aria-label="Σμίκρυνση φωτογραφίας" title="Σμίκρυνση">'+OGI.m+'</button><span class="ogzv" id="ogZv" aria-live="polite">100%</span><button class="ogzb" id="ogZp" type="button" aria-label="Μεγέθυνση φωτογραφίας" title="Μεγέθυνση">'+OGI.p+'</button></span>'+
+  '<button class="ogtb" id="ogBR" type="button">'+OGI.r+'Επαναφορά</button></div>'+
+  '<label class="ogtx"><span>Κείμενο</span><input type="text" id="ogTx" maxlength="60" placeholder="(χωρίς κείμενο)"></label>'+
+  '<div class="ogbgr"><span>Φωτογραφία φόντου</span><label class="btn sm">Αλλαγή φωτογραφίας<input type="file" accept="image/*" id="ogBgF" hidden></label>'+(hasBg?'<button type="button" class="btn sm" id="ogBgR">Αρχική φωτογραφία</button>':'')+'</div>'+
+  '<p class="oghint">'+OGI.i+'<span>Σύρετε το λογότυπο, το κείμενο ή τη φωτογραφία. Τραβήξτε μια γωνία για το μέγεθος (στο κινητό και με δύο δάχτυλα). Με το «Φωτογραφία − / +» (ή τη ροδέλα του ποντικιού) διαλέγετε πόσο κοντά δείχνει η φωτογραφία. Κοντά στη μέση «κουμπώνει» στο κέντρο. Αν αλλάξει το λογότυπο, η εικόνα ξαναφτιάχνεται μόνη της.</span></p>'+
+  '<div class="ogsm"><span class="seol">Μικρή προεπισκόπηση (WhatsApp, iMessage)</span><div class="ogsmc"><canvas id="ogP2" width="152" height="152"></canvas><div><b>'+esc((C.seo&&C.seo.t)||seoDef().t)+'</b><small>'+esc(seoHost())+'</small></div></div><p class="hint">Εδώ η εφαρμογή κόβει μόνη της ένα τετράγωνο από τη μέση.</p></div>'+
+  '</div><label class="fl">Τι δείχνει η εικόνα<input type="text" id="ogAlt" maxlength="200" value="'+esc(o.alt||'')+'" placeholder="'+esc(ogAltDef())+'"></label>';
+ ogEd()}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ogm]');if(!b||!C)return;var to=b.getAttribute('data-ogm'),m=ogMode();if(to===m)return;
+ var o=Object.assign({},C.ogc||{});
+ if(to==='auto'){if(C.img&&C.img.og&&C.img.og.f)o.own=C.img.og;o.on=1;ogPut(o);drawSeo();ogSched()}
+ else{clearTimeout(ogTm);ogSeq++;o.on=0;var own=o.own;delete o.own;ogPut(o);imgSet('og',own||null);drawSeo()}});
+document.addEventListener('input',function(e){if(!e.target||e.target.id!=='ogAlt'||!C)return;var o=Object.assign({},C.ogc||{on:1}),v=e.target.value.replace(/\s+/g,' ').slice(0,200);o.on=1;if(v.trim())o.alt=v;else delete o.alt;ogPut(o);
+ if(C.img&&C.img.og&&C.img.og.f){var g=Object.assign({},C.img.og),al=v.trim()||ogAltDef();if(al)g.alt=al;else delete g.alt;C.img.og=g}else ogSched()});
+document.addEventListener('change',function(e){var t=e.target;if(!t||t.id!=='ogBgF'||!C)return;var f=t.files&&t.files[0];t.value='';if(!f||!/^image\//.test(f.type))return;var ed=$('#ogEd');if(ed)ed.classList.add('busy');
+ proc(f,'',2400).then(function(p){var o=Object.assign({},C.ogc||{});o.on=1;o.bg={f:p.f,x:p.x,w:p.w,h:p.h};o.P={fx:.5,fy:.5,z:1};ogPut(o);drawSeo();ogSched()}).catch(function(){if(ed)ed.classList.remove('busy');alert('Η φωτογραφία δεν μπόρεσε να ανοίξει. Δοκιμάστε άλλο αρχείο (JPG ή PNG).')})});
+document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('#ogBgR')||!C)return;var o=Object.assign({},C.ogc||{});delete o.bg;delete o.P;o.on=1;ogPut(o);ogCommit(Object.assign(ogState(),{P:ogDef(false).P}));drawSeo()});
+function ogEd(){var W=OG_W,H=OG_H,c=document.getElementById('ogC'),ov=document.getElementById('ogO');if(!c||!ov)return;var x=c.getContext('2d'),o2=ov.getContext('2d'),A=null;
+ var S=ogState(),sel='L',hov=null,guides=[],hist=[],act=null,ptrs={};
+ function g(i){return document.getElementById(i)}
+ function px(){var r=ov.getBoundingClientRect();return r.width?W/r.width:1}
+ function box(k){if(k==='L'){var r=S.L.s/2+(S.dc?S.L.s*.05:0);return {x:S.L.cx-r,y:S.L.cy-r,w:2*r,h:2*r}}var w=ogTW(x,S),h=S.T.fs*1.3;return {x:S.T.cx-w/2,y:S.T.cy-h/2,w:w,h:h}}
+ function corners(e){var b=box(e),pd=8*px();return [[b.x-pd,b.y-pd],[b.x+b.w+pd,b.y-pd],[b.x-pd,b.y+b.h+pd],[b.x+b.w+pd,b.y+b.h+pd]]}
+ function inBox(e,p){if(e==='T'&&!S.t)return false;var b=box(e),pd=10*px();return p.x>=b.x-pd&&p.x<=b.x+b.w+pd&&p.y>=b.y-pd&&p.y<=b.y+b.h+pd}
+ function hitH(p){if(!sel||(sel==='T'&&!S.t))return -1;var r=16*px(),cs=corners(sel);for(var i=0;i<4;i++)if(Math.hypot(p.x-cs[i][0],p.y-cs[i][1])<=r)return i;return -1}
+ function hit(p){return inBox('T',p)?'T':inBox('L',p)?'L':null}
+ function clampAll(){var b;S.L.s=Math.max(90,Math.min(560,S.L.s));b=box('L');S.L.cx+=Math.max(0,-b.x)-Math.max(0,b.x+b.w-W);S.L.cy+=Math.max(0,-b.y)-Math.max(0,b.y+b.h-H);
+  S.T.fs=Math.max(14,Math.min(64,S.T.fs));if(S.t){b=box('T');if(b.w>W-40){S.T.fs*=(W-40)/b.w;b=box('T')}S.T.cx+=Math.max(0,20-b.x)-Math.max(0,b.x+b.w-(W-20));S.T.cy+=Math.max(0,4-b.y)-Math.max(0,b.y+b.h-(H-4))}
+  S.P.z=Math.max(1,Math.min(4,S.P.z));S.P.fx=Math.max(0,Math.min(1,S.P.fx));S.P.fy=Math.max(0,Math.min(1,S.P.fy))}
+ function snap(e){guides=[];var q=e==='L'?S.L:S.T,t=14*px();
+  if(Math.abs(q.cx-600)<t){q.cx=600;guides.push(['v',600])}else if(e==='T'&&Math.abs(q.cx-S.L.cx)<t){q.cx=S.L.cx;guides.push(['v',S.L.cx])}
+  if(e==='L'&&Math.abs(q.cy-315)<t){q.cy=315;guides.push(['h',315])}}
+ var p1=null,p2=g('ogP2')&&g('ogP2').getContext('2d'),raf=0;
+ function pv(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;if(!A)return;if(p2)p2.drawImage(c,(W-H)/2,0,H,H,0,0,152,152);
+  var fb=document.querySelector('#seoBox .fbc img');if(fb){if(!p1){p1=document.createElement('canvas');p1.width=600;p1.height=315}p1.getContext('2d').drawImage(c,0,0,600,315);try{fb.src=p1.toDataURL('image/jpeg',.8)}catch(e){}}})}
+ function overlay(){o2.clearRect(0,0,W,H);if(!A)return;var k=px();
+  o2.save();o2.strokeStyle='#ffc83d';o2.lineWidth=2*k;o2.setLineDash([6*k,5*k]);guides.forEach(function(gd){o2.beginPath();if(gd[0]==='v'){o2.moveTo(gd[1],0);o2.lineTo(gd[1],H)}else{o2.moveTo(0,gd[1]);o2.lineTo(W,gd[1])}o2.stroke()});o2.restore();
+  [hov!==sel?hov:null,sel].forEach(function(e,i){if(!e||(e==='T'&&!S.t))return;var b=box(e),pd=8*k;o2.save();o2.strokeStyle=i?'#fff':'rgba(255,255,255,.6)';o2.lineWidth=(i?2:1.5)*k;o2.shadowColor='rgba(0,0,0,.5)';o2.shadowBlur=4*k;o2.strokeRect(b.x-pd,b.y-pd,b.w+2*pd,b.h+2*pd);
+   if(i){var hs=11*k;corners(e).forEach(function(q){o2.fillStyle='#fff';o2.beginPath();o2.arc(q[0],q[1],hs/2+k,0,7);o2.fill();o2.shadowColor='transparent';o2.strokeStyle='#0b6a8a';o2.lineWidth=2.5*k;o2.stroke()})}o2.restore()})}
+ function render(){if(!A)return;ogPaint(x,S,A);pv();overlay()}
+ function zl(){g('ogZv').textContent=Math.round(S.P.z*100)+'%';g('ogZm').disabled=S.P.z<=1.001;g('ogZp').disabled=S.P.z>=3.999;g('ogBD').setAttribute('aria-pressed',S.dc?'true':'false')}
+ function zoomAt(z,p){if(!A)return;var q=ogBgG(S,A.bg),u=(p.x-q.x)/q.w,v=(p.y-q.y)/q.h;S.P.z=Math.max(1,Math.min(4,z));var q2=ogBgG(S,A.bg),nx=p.x-u*q2.w,ny=p.y-v*q2.h;S.P.fx=W-q2.w<0?nx/(W-q2.w):.5;S.P.fy=H-q2.h<0?ny/(H-q2.h):.5;clampAll();zl()}
+ function push(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();g('ogBU').disabled=false}
+ function save(){ogCommit(S)}
+ function pt(ev){var r=ov.getBoundingClientRect();return {x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height}}
+ ov.addEventListener('pointerdown',function(ev){if(!A)return;ov.focus({preventScroll:true});ptrs[ev.pointerId]=pt(ev);try{ov.setPointerCapture(ev.pointerId)}catch(e){}ev.preventDefault();
+  var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],e2=act&&act.k==='pan'?'P':(sel||'L');act={k:'pinch',e:e2,d0:Math.hypot(a.x-b.x,a.y-b.y)||1,v0:e2==='L'?S.L.s:e2==='T'?S.T.fs:S.P.z};return}
+  var p=ptrs[ev.pointerId],h=hitH(p);push();
+  if(h>=0){var cs=corners(sel),bx=box(sel);act={k:'rs',e:sel,an:cs[3-h],w0:bx.w,fs0:S.T.fs,sx:h%2?1:-1,sy:h>1?1:-1}}
+  else{var e3=hit(p);if(e3){sel=e3;var q=e3==='L'?S.L:S.T;act={k:'mv',e:e3,dx:p.x-q.cx,dy:p.y-q.cy}}else{var gg=ogBgG(S,A.bg);act={k:'pan',p0:p,fx:S.P.fx,fy:S.P.fy,ex:W-gg.w,ey:H-gg.h};sel=null}}
+  render()});
+ ov.addEventListener('pointermove',function(ev){if(!A)return;var p=pt(ev);if(ptrs[ev.pointerId])ptrs[ev.pointerId]=p;
+  if(!act){var h=hitH(p),e=hit(p);hov=e;ov.style.cursor=h>=0?(h===0||h===3?'nwse-resize':'nesw-resize'):e?'move':'grab';overlay();return}
+  if(act.k==='pinch'){var ids=Object.keys(ptrs);if(ids.length<2)return;var a=ptrs[ids[0]],b=ptrs[ids[1]],r=Math.hypot(a.x-b.x,a.y-b.y)/act.d0;if(act.e==='L')S.L.s=act.v0*r;else if(act.e==='T')S.T.fs=act.v0*r;else zoomAt(act.v0*r,{x:(a.x+b.x)/2,y:(a.y+b.y)/2})}
+  else if(act.k==='mv'){var q=act.e==='L'?S.L:S.T;q.cx=p.x-act.dx;q.cy=p.y-act.dy;snap(act.e)}
+  else if(act.k==='rs'){var dx=(p.x-act.an[0])*act.sx,dy=(p.y-act.an[1])*act.sy,pd=16*px();
+   if(act.e==='L'){var f=S.dc?1.1:1,s=Math.max(90,Math.min(560,(Math.max(dx,dy)-pd)/f)),full=s*f+pd;S.L.s=s;S.L.cx=act.an[0]+act.sx*full/2;S.L.cy=act.an[1]+act.sy*full/2}
+   else{var nw=Math.max(60,dx-pd);S.T.fs=Math.max(14,Math.min(64,act.fs0*nw/act.w0));var b2=box('T');S.T.cx=act.an[0]+act.sx*(b2.w+pd)/2;S.T.cy=act.an[1]+act.sy*(b2.h+pd)/2}}
+  else if(act.k==='pan'){if(act.ex<0)S.P.fx=act.fx+(p.x-act.p0.x)/act.ex;if(act.ey<0)S.P.fy=act.fy+(p.y-act.p0.y)/act.ey;ov.style.cursor='grabbing'}
+  clampAll();zl();render()});
+ function up(ev){delete ptrs[ev.pointerId];if(!Object.keys(ptrs).length){act=null;guides=[];if(hist.length&&hist[hist.length-1]===JSON.stringify(S)){hist.pop();g('ogBU').disabled=!hist.length}else save();render()}else if(act&&act.k==='pinch')act=null}
+ ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up);ov.addEventListener('pointerleave',function(){if(!act){hov=null;overlay()}});
+ var kt=0;function later(){clearTimeout(kt);kt=setTimeout(save,500)}
+ ov.addEventListener('keydown',function(ev){var m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key],e=sel||'L',q=e==='L'?S.L:S.T;
+  if(m){ev.preventDefault();push();var st=ev.shiftKey?40:8;q.cx+=m[0]*st;q.cy+=m[1]*st}
+  else if(ev.key==='+'||ev.key==='='){push();if(e==='L')S.L.s*=1.06;else S.T.fs*=1.06}else if(ev.key==='-'){push();if(e==='L')S.L.s/=1.06;else S.T.fs/=1.06}
+  else if(ev.key==='Tab'&&!ev.shiftKey&&sel!=='T'&&S.t){ev.preventDefault();sel='T'}else return;if(!sel)sel=e;clampAll();render();later()});
+ var wt=0,wto;ov.addEventListener('wheel',function(ev){if(!A)return;ev.preventDefault();var p=pt(ev),e=hit(p),f=Math.exp(-ev.deltaY*(ev.ctrlKey?.01:.0015));if(!wt){push();wt=1}clearTimeout(wto);wto=setTimeout(function(){wt=0;save()},400);
+  if(e==='L')S.L.s*=f;else if(e==='T')S.T.fs*=f;else zoomAt(S.P.z*f,p);clampAll();zl();render()},{passive:false});
+ g('ogBC').addEventListener('click',function(){push();if(sel==='T')S.T.cx=600;else{var dy=S.T.cy-S.L.cy;S.L.cx=600;S.L.cy=315;S.T.cx=600;S.T.cy=315+dy}clampAll();render();save()});
+ g('ogBD').addEventListener('click',function(){push();S.dc=S.dc?0:1;clampAll();zl();render();save()});
+ g('ogBU').addEventListener('click',function(){if(!hist.length)return;S=JSON.parse(hist.pop());this.disabled=!hist.length;g('ogTx').value=S.t;zl();render();save()});
+ g('ogBR').addEventListener('click',function(){push();var P=S.P;S=ogDef(C.ogc&&C.ogc.bg&&C.ogc.bg.f);if(C.ogc&&C.ogc.bg&&C.ogc.bg.f)S.P=P;sel='L';g('ogTx').value=S.t;clampAll();zl();render();save()});
+ g('ogZm').addEventListener('click',function(){push();zoomAt(S.P.z/1.25,{x:600,y:315});render();save()});
+ g('ogZp').addEventListener('click',function(){push();zoomAt(S.P.z*1.25,{x:600,y:315});render();save()});
+ var tp=0,tt=0,tx=g('ogTx');tx.value=S.t;tx.addEventListener('focus',function(){tp=0});tx.addEventListener('input',function(){if(!tp){push();tp=1}S.t=this.value.replace(/\s+/g,' ').trim().slice(0,60);clampAll();render();clearTimeout(tt);tt=setTimeout(save,500)});
+ if(window.ResizeObserver)new ResizeObserver(function(){overlay()}).observe(ov);
+ zl();ogAssets().then(function(a){A=a;var ld=g('ogLd');if(ld)ld.hidden=true;clampAll();render()}).catch(function(){var ld=g('ogLd');if(ld)ld.hidden=true;var er=g('ogErr');if(er)er.hidden=false});
+ window.__ogS=function(){return S}}
 
 /* ===================== Κομμάτια ενοτήτων (πίνακας, κάρτες, πλαίσιο, φωτογραφίες, κουμπί…) και χρώματα ανά ενότητα ===================== */
 var KI={"food": ["Φαγητό", "<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10\"/><path d=\"M17.5 3c-1.7 1.2-2.6 3.3-2.6 6v3h2.6v9\"/>"], "bowl": ["Πιάτο", "<path d=\"M3 11h18a9 9 0 0 1-18 0z\"/><path d=\"M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5\"/>"], "coffee": ["Πρωινό", "<path d=\"M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M16 10h1.5a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M8 3v3M12 3v3\"/>"], "apple": ["Φρούτο", "<path d=\"M12 7c-2-1.5-6-1.3-6 3.5 0 4.2 2.6 9.5 6 9.5s6-5.3 6-9.5C18 5.7 14 5.5 12 7z\"/><path d=\"M12 7c0-2 1-3.5 3-4\"/>"], "water": ["Νερό", "<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>"], "clock": ["Ώρα", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>"], "cal": ["Ημερομηνία", "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>"], "sun": ["Ήλιος", "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>"], "moon": ["Βράδυ", "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>"], "church": ["Ναός", "<path d=\"M12 2.5v4M10.3 4.3h3.4\"/><path d=\"M7.5 11 12 6.5l4.5 4.5\"/><path d=\"M6 21V11h12v10\"/><path d=\"M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21\"/><path d=\"M3 21h18\"/>"], "cross": ["Σταυρός", "<path d=\"M12 3v18M7 8h10\"/>"], "book": ["Βιβλίο", "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11\"/>"], "heart": ["Αγάπη", "<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/>"], "users": ["Παιδιά", "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M15.6 14.1A5 5 0 0 1 21 19\"/>"], "smile": ["Χαρά", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.5a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01\"/>"], "shield": ["Ασφάλεια", "<path d=\"M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z\"/><path d=\"M9 12l2 2 4-4\"/>"], "med": ["Υγεία", "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/><path d=\"M12 8v8M8 12h8\"/>"], "pill": ["Φάρμακα", "<path d=\"M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z\"/><path d=\"m7.5 10.5 6 6\"/>"], "ball": ["Αθλήματα", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7l4 3-1.5 4.5h-5L8 10z\"/><path d=\"M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5 7 18.5M8 10 3.5 8.5\"/>"], "music": ["Μουσική", "<path d=\"M9 18V5.5l11-2.2v12.6\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"15.9\" r=\"2.5\"/>"], "nature": ["Φύση", "<path d=\"m3 19 6-9 4 6 2.5-3.5L21 19z\"/><circle cx=\"16.5\" cy=\"6.5\" r=\"2\"/>"], "tree": ["Δέντρο", "<path d=\"M12 3 6 11h3l-4 6h14l-4-6h3z\"/><path d=\"M12 17v4\"/>"], "tent": ["Σκηνή", "<path d=\"M12 4 3 20h18z\"/><path d=\"M12 4v16M9 20l3-6 3 6\"/>"], "fire": ["Φωτιά", "<path d=\"M12 21a6 6 0 0 0 6-6c0-4-3-6-3-9-2 1.5-3.5 3.5-3.5 6-1-1-1.5-2-1.5-3.5C7.5 10 6 12.5 6 15a6 6 0 0 0 6 6z\"/>"], "bed": ["Ύπνος", "<path d=\"M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5\"/><circle cx=\"7\" cy=\"11\" r=\"1.8\"/>"], "home": ["Κτίριο", "<path d=\"M4 20V9a5 5 0 0 1 10 0\"/><path d=\"M10.5 9h7l-1.2 2.4h-4.6z\"/><path d=\"M12.5 14.5v1M15 14.5v1M17.5 14.5v1M12.5 18v1M15 18v1M17.5 18v1\"/>"], "box": ["Αποθήκη", "<path d=\"M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z\"/><path d=\"M3.5 7.5 12 12l8.5-4.5M12 12v9\"/>"], "bag": ["Τι να πάρω", "<path d=\"M5 8h14l-1 13H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>"], "shirt": ["Ρούχα", "<path d=\"M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z\"/>"], "camera": ["Φωτογραφία", "<path d=\"M4 8h3l2-2.5h6L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>"], "pin": ["Τοποθεσία", "<path d=\"M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.2\"/>"], "bus": ["Λεωφορείο", "<rect x=\"4\" y=\"3.5\" width=\"16\" height=\"14\" rx=\"3\"/><path d=\"M4 10h16\"/><path d=\"M7 17.5V20M17 17.5V20\"/><path d=\"M7.5 13.8h.01M16.5 13.8h.01\"/>"], "car": ["Αυτοκίνητο", "<path d=\"M4 16v-4l2-5h12l2 5v4z\"/><path d=\"M4 16v3h3v-3M17 16v3h3v-3\"/><path d=\"M4 12h16\"/><path d=\"M7.5 14h.01M16.5 14h.01\"/>"], "phone": ["Τηλέφωνο", "<path d=\"M5 3.5h3.5l1.5 4-2 1.5a11 11 0 0 0 7 7l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5.5a2 2 0 0 1 2-2z\"/>"], "mail": ["Email", "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"m3.5 6.5 8.5 6.5 8.5-6.5\"/>"], "doc": ["Έγγραφο", "<path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>"], "clip": ["Οδηγίες", "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16.5\" rx=\"2\"/><path d=\"M9 4.5V3h6v1.5\"/><path d=\"M8.5 10h7M8.5 13.5h7M8.5 17h4\"/>"], "euro": ["Κόστος", "<path d=\"M17 6.5A6.5 6.5 0 1 0 17 17.5\"/><path d=\"M4 10.5h9M4 13.5h9\"/>"], "info": ["Πληροφορία", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5h.01\"/>"], "warn": ["Προσοχή", "<path d=\"M12 3.5 2.5 20h19z\"/><path d=\"M12 10v4.5M12 17.5h.01\"/>"], "check": ["Εντάξει", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 2.8 2.8L16 9.5\"/>"], "star": ["Αστέρι", "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>"]};
