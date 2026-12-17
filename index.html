@@ -289,7 +289,7 @@ img{border-radius:14px}.reel img{border-radius:0}.lb img{border-radius:14px}.sea
 .kblock+.kblock{border-top:0;margin-top:0;padding-top:0}
 #v-epikoinonia>section>.wrap{max-width:1200px}@media (max-width:1180px){.contact{gap:clamp(32px,6vw,72px)}}
 .namesec{border-bottom:1px solid rgba(22,50,58,.14)}
-.metbar{background:var(--foot,#faf7f2);text-align:center;padding:9px 16px;font-size:.9rem}.metbar a{color:var(--sea-d);text-decoration:none;font-weight:700}.metbar a:hover{text-decoration:underline}
+.metbar{background:var(--foot,#faf7f2);text-align:center;padding:9px 16px;font-size:.9rem}.metbar a{color:var(--sea-d);text-decoration:none;font-weight:700}.metbar a:hover{text-decoration:underline}.metbar[hidden]{display:none!important}.metbar .mb-s{display:none}@media (max-width:700px){.metbar .mb-l{display:none}.metbar .mb-s{display:inline}}
 /* Hero σελίδων: φωτογραφία με φωτεινό φίλτρο, τίτλος με υπότιτλο, και στη βάση η κορυφογραμμή του βουνού */
 .hero2{display:flex;align-items:center;justify-content:center;height:clamp(320px,34vw,480px);padding:0 20px 34px;background:#0F2C23}
 .hbg{position:absolute;inset:0;overflow:hidden}
@@ -1501,7 +1501,7 @@ nav a{border-radius:10px}
 (function(){var C=null;function c(){if(C)return C;try{C=JSON.parse(document.getElementById('site-content').textContent||'{}')}catch(e){C={}}return C}
 window.PH=function(k){var t=c().txt,v=t&&t['ph.'+k];if(typeof v==='string'&&v.trim())return v.trim();var e=document.querySelector('#phr [data-t="ph.'+k+'"]');return e?e.textContent:''};
 window.PHF=function(k,y,d){var t=PH(k);if(!y)t=t.replace(/\s*(του\s+)?\{ΕΤΟΣ\}/g,'');return t.replace(/\{ΕΤΟΣ\}/g,y||'').replace(/\{ΗΜΕΡΟΜΗΝΙΑ\}/g,d||'').replace(/\s+([.,])/g,'$1').replace(/\s{2,}/g,' ').trim()}})();</script>
-<div class="metbar"><a data-t="ui.metbar" data-tt="t" href="https://imargolidos.gr" target="_blank" rel="noopener">← Επιστροφή στην ιστοσελίδα της Ιεράς Μητροπόλεως Αργολίδος</a></div>
+<div class="metbar"><a href="https://imargolidos.gr" target="_blank" rel="noopener"><span class="mb-l" data-t="ui.metbar" data-tt="t">← Επιστροφή στην ιστοσελίδα της Ιεράς Μητροπόλεως Αργολίδος</span><span class="mb-s" data-t="ui.metbar.s" data-tt="t">← Ιερά Μητρόπολις Αργολίδος</span></a></div>
 <div class="top"><div class="wrap">
 
 <!-- Σφραγίδα της Κατασκήνωσης με το όνομα της Μητρόπολης από πάνω (δεν είναι σύνδεσμος). Η σφραγίδα της Μητρόπολης ακολουθεί δεξιά. -->
@@ -2679,5 +2679,6 @@ window.addEventListener('load',function(){if(C.stp)stpNum()});
 </script>
 <script>/* παλιοί σύνδεσμοι χάρτη → ο τρέχων */(function(){var O=/^https:\/\/maps\.app\.goo\.gl\/(CR8ofbCYZynYFDyS7|PXmfQs3LCPNyDZnA8)\/?$/;function f(){[].forEach.call(document.querySelectorAll('a[href*="maps.app.goo.gl"]'),function(a){if(O.test(a.getAttribute('href')))a.setAttribute('href','https://maps.app.goo.gl/dx2rrERxNRnhUnhC7')})}f();document.addEventListener('viewshow',f)})();</script>
 <script>/* βελάκια-χαρακτήρες στα κουμπιά → εικονίδιο */(function(){function f(){[].forEach.call(document.querySelectorAll('[data-t="ui.ar.all"],[data-t="ui.pm.all"]'),function(a){var t=a.textContent,n=t.replace(/^\s*[←→]\s*|\s*[←→]\s*$/g,'');if(n!==t)a.textContent=n})}f();document.addEventListener('viewshow',f)})();</script>
+<script>/* λωρίδα Μητρόπολης: απόκρυψη από τη Διαχείριση */(function(){try{var C=JSON.parse(document.getElementById('site-content').textContent||'{}');if(C.nomb){var m=document.querySelector('.metbar');if(m)m.hidden=true}}catch(e){}})();</script>
 </body>
 </html>
