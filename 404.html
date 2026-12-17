@@ -9,10 +9,11 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
 @font-face{font-family:Manrope;src:url(/assets/manrope.woff) format('woff');font-weight:400 800;font-display:swap}
+@font-face{font-family:"Alegreya T";src:url(/assets/font-alegreya-bold.woff) format('woff');font-weight:700;font-display:swap}@font-face{font-family:"Alegreya T";src:url(/assets/font-alegreya-extrabold.woff) format('woff');font-weight:800;font-display:swap}@font-face{font-family:"Open Sans T";src:url(/assets/font-open-sans.woff) format('woff');font-weight:400 700;font-display:swap}@font-face{font-family:"Cardo T";src:url(/assets/font-cardo-bold.woff) format('woff');font-weight:700;font-display:swap}@font-face{font-family:"Cardo T";src:url(/assets/font-cardo-regular.woff) format('woff');font-weight:400;font-display:swap}@font-face{font-family:"GFS Baskerville T";src:url(/assets/font-gfs-baskerville.woff) format('woff');font-weight:400;font-display:swap}@font-face{font-family:"Fira Sans T";src:url(/assets/font-fira-regular.woff) format('woff');font-weight:400;font-display:swap}@font-face{font-family:"Fira Sans T";src:url(/assets/font-fira-semibold.woff) format('woff');font-weight:500 600;font-display:swap}@font-face{font-family:"Fira Sans T";src:url(/assets/font-fira-bold.woff) format('woff');font-weight:700 800;font-display:swap}@font-face{font-family:"Source Sans T";src:url(/assets/font-source-sans.woff) format('woff');font-weight:400 700;font-display:swap}@font-face{font-family:"Roboto T";src:url(/assets/font-roboto.woff) format('woff');font-weight:400 700;font-display:swap}
 :root{--bg:#fffdf8;--ink:#16323a;--muted:#4d6a72;--sea:#bfe7f3;--sea-d:#0b6a8a;--sun:#ffc531;--line:#d9e6e8}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bfont,"Open Sans T",system-ui,-apple-system,"Segoe UI",sans-serif);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .top{display:flex;justify-content:center;padding:22px 20px 0}
 .logo{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
@@ -21,10 +22,10 @@ a{color:inherit}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 20px 24px;position:relative;z-index:1}
 .code{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#fff4d6;color:#7a5600;font-weight:800;font-size:.85rem;letter-spacing:.04em}
 .code i{width:8px;height:8px;border-radius:50%;background:var(--sun);display:block}
-h1{margin:18px 0 10px;font-size:clamp(2rem,6vw,3.2rem);line-height:1.12;font-weight:800;letter-spacing:-.01em}
-.bar{width:64px;height:5px;border-radius:5px;background:var(--sun);margin:0 auto 18px}
+h1{margin:18px 0 10px;font-family:var(--hfont,"Alegreya T",Georgia,"Times New Roman",serif);font-size:clamp(2.1rem,6.4vw,3.4rem);line-height:1.12;font-weight:var(--hw1,800);letter-spacing:0}
+.bar{display:none}
 p.lead{margin:0 auto;max-width:34em;color:var(--muted)}
-.go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:15px 28px;border-radius:999px;background:var(--sun);color:var(--on-sun,var(--ink));font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(255,197,49,.35);box-shadow:0 8px 22px color-mix(in srgb,var(--sun,#ffc531) 35%,transparent);transition:transform .2s,box-shadow .2s}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 26px;border-radius:12px;background:var(--sun);color:var(--on-sun,var(--ink));font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(255,197,49,.35);box-shadow:0 8px 22px color-mix(in srgb,var(--sun,#ffc531) 35%,transparent);transition:transform .2s,box-shadow .2s}
 .go:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,197,49,.45);box-shadow:0 12px 28px color-mix(in srgb,var(--sun,#ffc531) 45%,transparent)}
 .go:focus-visible,.go svg{width:20px;height:20px}
 .scene{position:relative;height:max(110px,min(16vw,240px));flex:none;overflow:hidden}
@@ -59,7 +60,9 @@ p.lead{margin:0 auto;max-width:34em;color:var(--muted)}
  function attr(tag,n){var m=tag.match(new RegExp('\\s'+n+'="([^"]*)"'));return m?m[1]:''}
  try{fetch('/',{credentials:'omit'}).then(function(r){return r.ok?r.text():''}).then(function(h){if(!h)return show();
   /* χρώματα («Εμφάνιση → Χρώματα»): μόνο οι μεταβλητές χρωμάτων, τίποτε άλλο */
-  var th=h.match(/<style id="theme">(:root\{(?:--[a-z0-9-]+:#[0-9a-fA-F]{3,8};?)+\})/);if(th){var st=document.createElement('style');st.textContent=th[1];document.head.appendChild(st)}
+  /* και οι γραμματοσειρές («Εμφάνιση → Γράμματα»): μόνο ονόματα γραμματοσειρών και βάρη, τίποτε άλλο */
+  var th=h.match(/<style id="theme">([^<]*)<\/style>/),dv=[];if(th){th[1].replace(/--([a-z0-9-]+):([^;}]+)/g,function(_,k,v){v=v.trim();if(/^#[0-9a-fA-F]{3,8}$/.test(v)||(/^(hfont|bfont)$/.test(k)&&/^[\w\s",.'-]+$/.test(v)&&!/url/i.test(v))||(/^hw[12]$/.test(k)&&/^\d{3}$/.test(v)))dv.push('--'+k+':'+v);return _});
+   if(dv.length){var st=document.createElement('style');st.textContent=':root{'+dv.join(';')+'}';document.head.appendChild(st)}}
   var m=h.match(/<img\b[^>]*\bdata-img="logo"[^>]*>/),img=document.querySelector('.logo img');
   if(m&&img){var u=abs(attr(m[0],'src')),a=attr(m[0],'alt');if(u&&u!==img.getAttribute('src')){img.onload=img.onerror=show;img.src=u;if(a)img.alt=a.replace(/&quot;/g,'"')}else show()}else show();
   [['link[rel="icon"][sizes="32x32"]',/<link rel="icon" type="image\/png" sizes="32x32" href="([^"]*)"/],['link[rel="icon"][sizes="192x192"]',/<link rel="icon" type="image\/png" sizes="192x192" href="([^"]*)"/],['link[rel="apple-touch-icon"]',/<link rel="apple-touch-icon" href="([^"]*)"/]].forEach(function(x){var mm=h.match(x[1]),el=document.querySelector(x[0]),u=mm&&abs(mm[1]);if(el&&u)el.setAttribute('href',u)})

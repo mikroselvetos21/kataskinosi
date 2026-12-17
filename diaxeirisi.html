@@ -2956,7 +2956,7 @@ function themeCSS(T){if(!T||typeof T!=='object')return '';var v=[],x,g=function(
  if((x=g('foot')))v.push('--foot:'+x,'--foot2:'+cmix(x,'#000000',.03));if((x=g('reg')))v.push('--reg:'+x);
  var css=v.length?':root{'+v.join(';')+'}':'';
  var fv=[];if(T.hf&&TFONT[T.hf]&&T.hf!==TFDEF.hf){var hw=TFONT[T.hf][2]||700;fv.push('--hfont:'+TFONT[T.hf][1],'--hw1:'+hw,'--hw2:'+hw);css+='.cap .ct,.hero2 h1,.post h1,.view h2,.mbox h2,.site-f .fname{font-family:'+TFONT[T.hf][1]+';font-weight:'+hw+'}'}
- if(T.bf&&TFONT[T.bf]&&T.bf!==TFDEF.bf){fv.push('--bfont:'+TFONT[T.bf][1]);css+='body{font-family:'+TFONT[T.bf][1]+'}'}if(fv.length)css=':root{'+fv.join(';')+'}'+css;
+ if(T.bf&&TFONT[T.bf]&&T.bf!==TFDEF.bf){fv.push('--bfont:'+TFONT[T.bf][1]);css+='body{font-family:'+TFONT[T.bf][1]+'}'}if(fv.length)css+=':root{'+fv.join(';')+'}';
  if(T.fs===1)css+='html{font-size:106.25%}body{font-size:19px}';else if(T.fs===2)css+='html{font-size:112.5%}body{font-size:20px}';
  return css}
 function themeApply(h){var css=themeCSS(C&&C.theme),re=/<style id="theme">[^<]*<\/style>/;if(re.test(h))return h.replace(re,function(){return '<style id="theme">'+css+'</style>'});
@@ -3509,6 +3509,11 @@ HSEC.push(['#flD','Εγγραφές','έντυπα έντυπο pdf αρχεία
    on:1  → η εικόνα φτιάχνεται εδώ (φωτογραφία + λογότυπο + κείμενο) και μπαίνει στο C.img.og.
    on:0  → «Δική μου εικόνα» (όπως πριν). Η δική τους εικόνα κρατιέται στο own όσο είναι στην αυτόματη. */
 var OG_W=1200,OG_H=630,OG_T='ΙΕΡΑ ΜΗΤΡΟΠΟΛΙΣ ΑΡΓΟΛΙΔΟΣ',OG_BG='assets/p0898.webp',OG_F='700 {s}px OGManrope, Manrope, system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+/* το κείμενο της εικόνας κοινοποίησης γράφεται με τη γραμματοσειρά των τίτλων του site (Εμφάνιση → Γράμματα τίτλων) */
+var OGFF={alegreya:['assets/font-alegreya-bold.woff',700],cardo:['assets/font-cardo-bold.woff',700],gfs:['assets/font-gfs-baskerville.woff',400],fira:['assets/font-fira-bold.woff',700],opensans:['assets/font-open-sans.woff',700],manrope:['assets/manrope.woff',700]};
+function ogFK(){var h=C&&C.theme&&C.theme.hf;return h&&TFONT[h]?h:TFDEF.hf}
+function ogF(s){var k=ogFK(),f=OGFF[k],w=f?f[1]:700;return w+' '+s+'px '+(f?'"OGT-'+k+'", ':'')+TFONT[k][1]}
+var ogTried={};
 function ogDef(bg){return {L:{cx:600,cy:310,s:300},T:{cx:600,cy:118,fs:26},P:{fx:.5,fy:bg?.5:.74,z:1},dc:0,t:OG_T}}
 function ogN(v,a,b,d){v=+v;return isFinite(v)?Math.max(a,Math.min(b,v)):d}
 function ogState(){var o=C.ogc||{},D=ogDef(o.bg&&o.bg.f),L=o.L||{},T=o.T||{},P=o.P||{};
@@ -3530,13 +3535,13 @@ function ogBgURL(){var b=C.ogc&&C.ogc.bg;return b&&b.f?src(b):imgDefURL(OG_BG)}
 var ogImgs={};
 function ogLoad(u){if(!u)return Promise.reject(new Error('nourl'));if(ogImgs[u])return ogImgs[u];
  var p=new Promise(function(res,rej){var im=new Image();if(!/^(data|blob):/.test(u))im.crossOrigin='anonymous';im.onload=function(){res(im)};im.onerror=function(){delete ogImgs[u];rej(new Error('img'))};im.src=u});return ogImgs[u]=p}
-var ogFontP=null;
-function ogFont(){if(ogFontP)return ogFontP;ogFontP=new Promise(function(res){try{var u=imgDefURL('assets/manrope.woff');if(!u||!window.FontFace)return res();
- var ff=new FontFace('OGManrope','url('+u+')',{weight:'200 800'});ff.load().then(function(f){document.fonts.add(f);res()},function(){res()})}catch(e){res()}});
- return ogFontP}
+var ogFontP={};
+function ogFont(){var k=ogFK(),f=OGFF[k];if(!f)return Promise.resolve();if(ogFontP[k])return ogFontP[k];ogFontP[k]=new Promise(function(res){try{var u=imgDefURL(f[0]);if(!u||!window.FontFace)return res();
+ var ff=new FontFace('OGT-'+k,'url('+u+')',{weight:String(f[1])});ff.load().then(function(x){document.fonts.add(x);res()},function(){res()})}catch(e){res()}});
+ return ogFontP[k]}
 function ogAssets(){return Promise.all([ogLoad(ogBgURL()),ogLoad(ogLogoURL()),ogFont()]).then(function(r){return {bg:r[0],lg:r[1]}})}
 function ogSp(fs){return fs*.2}
-function ogTW(x,S){if(!S.t)return 0;x.font=OG_F.replace('{s}',S.T.fs);var w=-ogSp(S.T.fs);Array.from(S.t).forEach(function(q){w+=x.measureText(q).width+ogSp(S.T.fs)});return w}
+function ogTW(x,S){if(!S.t)return 0;x.font=ogF(S.T.fs);var w=-ogSp(S.T.fs);Array.from(S.t).forEach(function(q){w+=x.measureText(q).width+ogSp(S.T.fs)});return w}
 function ogBgG(S,bg){var s=Math.max(OG_W/bg.naturalWidth,OG_H/bg.naturalHeight)*S.P.z,bw=bg.naturalWidth*s,bh=bg.naturalHeight*s;return {x:(OG_W-bw)*S.P.fx,y:(OG_H-bh)*S.P.fy,w:bw,h:bh}}
 function ogPaint(x,S,A){var W=OG_W,H=OG_H,g=ogBgG(S,A.bg);x.clearRect(0,0,W,H);x.fillStyle='#16323a';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(A.bg,g.x,g.y,g.w,g.h);
  x.fillStyle='rgba(8,24,34,.10)';x.fillRect(0,0,W,H);
@@ -3545,24 +3550,27 @@ function ogPaint(x,S,A){var W=OG_W,H=OG_H,g=ogBgG(S,A.bg);x.clearRect(0,0,W,H);x
  x.save();x.shadowColor='rgba(0,0,0,.40)';x.shadowBlur=28;x.shadowOffsetY=6;
  if(S.dc){x.fillStyle='#fffaf0';x.beginPath();x.arc(S.L.cx,S.L.cy,b/2+b*.05,0,7);x.fill();x.shadowColor='transparent';k*=.9}
  var dw=lw*k,dh=lh*k;x.drawImage(A.lg,S.L.cx-dw/2,S.L.cy-dh/2,dw,dh);x.restore();
- if(S.t){x.save();x.font=OG_F.replace('{s}',S.T.fs);x.fillStyle='#fff';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;
-  var tx=S.T.cx-ogTW(x,S)/2;x.font=OG_F.replace('{s}',S.T.fs);Array.from(S.t).forEach(function(q){x.fillText(q,tx,S.T.cy);tx+=x.measureText(q).width+ogSp(S.T.fs)});x.restore()}}
+ if(S.t){x.save();x.font=ogF(S.T.fs);x.fillStyle='#fff';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;
+  var tx=S.T.cx-ogTW(x,S)/2;x.font=ogF(S.T.fs);Array.from(S.t).forEach(function(q){x.fillText(q,tx,S.T.cy);tx+=x.measureText(q).width+ogSp(S.T.fs)});x.restore()}}
 /* φτιάχνει την εικόνα και τη βάζει ως εικόνα κοινοποίησης (C.img.og) */
 var ogTm=0,ogSeq=0;
 function ogSched(){clearTimeout(ogTm);ogTm=setTimeout(ogGen,350)}
 function ogAltDef(){try{return seoDef().alt||''}catch(e){return ''}}
 function ogGen(){if(ogMode()!=='auto')return;var S=ogState(),seq=++ogSeq,o=C.ogc||{};
- if(ogLogoDefault()&&!(o.bg&&o.bg.f)&&!o.alt&&ogSame(S)){if(C.img&&C.img.og)imgSet('og',null);if(C.ogc&&Object.keys(C.ogc).join()==='on')ogPut(null);ogAfter();return Promise.resolve()}
- if(!C.ogc||!C.ogc.on)ogPut(Object.assign({},C.ogc||{},{on:1}));
+ if(ogFK()==='manrope'&&ogLogoDefault()&&!(o.bg&&o.bg.f)&&!o.alt&&ogSame(S)){if(C.img&&C.img.og)imgSet('og',null);if(C.ogc&&Object.keys(C.ogc).filter(function(k){return k!=='fk'}).join()==='on')ogPut(null);ogAfter();return Promise.resolve()}
+ var fk=ogFK();if(!C.ogc||!C.ogc.on||C.ogc.fk!==fk)ogPut(Object.assign({},C.ogc||{},{on:1,fk:fk}));
  return ogAssets().then(function(A){if(seq!==ogSeq)return;var c=document.createElement('canvas');c.width=OG_W;c.height=OG_H;ogPaint(c.getContext('2d'),S,A);
   return new Promise(function(res){c.toBlob(res,'image/jpeg',.86)})}).then(function(b){if(!b||seq!==ogSeq)return;var f=rid();newImg[f]={b:b,t:b};var p={f:f,x:'jpg',w:OG_W,h:OG_H},al=(C.ogc&&C.ogc.alt)||ogAltDef();if(al)p.alt=al;imgSet('og',p);ogAfter()})
  .catch(function(){var e=document.getElementById('ogErr');if(e){e.hidden=false}})}
 function ogAfter(){try{seoSum()}catch(e){}}
 /* αποθήκευση των ρυθμίσεων στο C.ogc */
 function ogPut(o){var before=JSON.stringify(C.ogc);if(o)C.ogc=o;else delete C.ogc;if(JSON.stringify(C.ogc)!==before){dirty++;stats()}}
-function ogCommit(S){var o=Object.assign({},C.ogc||{}),R=ogRound(S);o.on=1;o.L=R.L;o.T=R.T;o.P=R.P;if(R.dc)o.dc=1;else delete o.dc;if(R.t!==OG_T)o.t=R.t;else delete o.t;
+function ogCommit(S){var o=Object.assign({},C.ogc||{}),R=ogRound(S);o.on=1;o.fk=ogFK();o.L=R.L;o.T=R.T;o.P=R.P;if(R.dc)o.dc=1;else delete o.dc;if(R.t!==OG_T)o.t=R.t;else delete o.t;
  if(ogSame(S)){delete o.L;delete o.T;delete o.P}
  ogPut(o);ogSched()}
+/* αλλαγή γραμματοσειράς τίτλων: η εικόνα κοινοποίησης ξαναφτιάχνεται μόνη της· και μία φορά στο άνοιγμα, αν είχε φτιαχτεί με άλλη γραμματοσειρά */
+(function(){var _l=lkSet;lkSet=function(k,v){var r=_l.apply(this,arguments);if(k==='hf'&&C&&ogMode()==='auto'){ogSched();if(document.getElementById('ogEd'))setTimeout(ogUI,0)}return r}})();
+(function(){var _r=renderAll;renderAll=function(){var r=_r.apply(this,arguments);try{var k=ogFK();if(C&&ogMode()==='auto'&&!ogTried[k]&&((C.ogc&&C.ogc.fk)||'manrope')!==k){ogTried[k]=1;ogSched()}}catch(e){}return r}})();
 /* αλλαγή λογότυπου: ξαναφτιάχνεται μόνη της */
 (function(){var _is=imgSet;imgSet=function(k,o){var r=_is.apply(this,arguments);if(k==='logo'&&C&&ogMode()==='auto'){ogImgs={};ogSched();if(document.getElementById('ogEd'))setTimeout(ogUI,0)}return r}})();
 /* ---------- ο επεξεργαστής μέσα στο «Google και κοινοποιήσεις» ---------- */
