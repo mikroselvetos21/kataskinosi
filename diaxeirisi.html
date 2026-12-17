@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com https://i.ytimg.com; font-src 'self' blob: data: https://raw.githubusercontent.com; media-src 'self' blob: data: https:; connect-src 'self' blob: data: https://script.google.com https://script.googleusercontent.com https://api.web3forms.com https://api.github.com https://raw.githubusercontent.com https://www.youtube.com https://i.ytimg.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com https://i.ytimg.com; font-src 'self' blob: data: https://raw.githubusercontent.com; media-src 'self' blob: data: https:; connect-src 'self' blob: data: https://script.google.com https://script.googleusercontent.com https://api.github.com https://raw.githubusercontent.com https://www.youtube.com https://i.ytimg.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style id="afs">html{display:none!important}</style><script>if(window.self===window.top){var _a=document.getElementById("afs");_a.parentNode.removeChild(_a)}else{try{window.top.location=window.self.location.href}catch(e){}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1107,7 +1107,7 @@ details.imgg .imgl{margin-top:8px}
  <form id="ghform" class="conn" autocomplete="off">
   <div class="f"><label class="l" for="ghRepo">Repository στο GitHub</label><input type="text" id="ghRepo" value="mikroselvetos21/kataskinosi" spellcheck="false"></div>
   <div class="f"><label class="l" for="ghTok">Κλειδί πρόσβασης</label><input type="password" id="ghTok" placeholder="github_pat_…" spellcheck="false" autocomplete="off"></div>
-  <label class="chk"><input type="checkbox" id="ghRem" checked> Να το θυμάται αυτή η συσκευή (μην το επιλέγετε σε κοινόχρηστο υπολογιστή)</label>
+  <label class="chk"><input type="checkbox" id="ghRem"> Να το θυμάται αυτή η συσκευή (μην το επιλέγετε σε κοινόχρηστο υπολογιστή)</label>
   <div><button type="submit" class="btn primary" id="ghGo">Σύνδεση</button></div>
   <details class="how"><summary>Πώς φτιάχνω κλειδί πρόσβασης; (μία φορά)</summary><ol>
    <li>Συνδεθείτε στο <b>github.com</b> με τον λογαριασμό του site.</li>
@@ -1347,14 +1347,14 @@ function ghConnect(repo,tok,rem){
  GH={repo:repo.trim().replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\.git$/i,'').replace(/\/+$/,''),tok:tok.trim(),branch:'main',head:''};$('#openerr').textContent='';$('#ghGo').disabled=true;$('#ghGo').textContent='Σύνδεση…';
  return api('').then(function(r){GH.branch=r.default_branch||'main';if(r.full_name&&/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(r.full_name))GH.repo=r.full_name;if(r.permissions&&!r.permissions.push){var e=new Error('ro');e.status=403;throw e}return api('git/ref/heads/'+GH.branch)})
  .then(function(r){GH.head=r.object.sha;return api('contents/index.html?ref='+GH.head,{raw:1})})
- .then(function(t){if(!useIndex(t))return;readBase();try{if(rem)localStorage.setItem('thavor_gh',JSON.stringify({repo:GH.repo,tok:GH.tok}));else localStorage.removeItem('thavor_gh')}catch(e){}start('gh')})
+ .then(function(t){if(!useIndex(t))return;readBase();try{var _gv=JSON.stringify({repo:GH.repo,tok:GH.tok});if(rem){localStorage.setItem('thavor_gh',_gv);sessionStorage.removeItem('thavor_gh')}else{sessionStorage.setItem('thavor_gh',_gv);localStorage.removeItem('thavor_gh')}}catch(e){}start('gh')})
  .catch(function(e){$('#openerr').textContent=ghErr(e);GH=null})
  .then(function(){$('#ghGo').disabled=false;$('#ghGo').textContent='Σύνδεση'});
 }
 $('#ghform').addEventListener('submit',function(e){e.preventDefault();var t=$('#ghTok').value;if(!t.trim()){$('#openerr').textContent='Επικολλήστε το κλειδί πρόσβασης.';return}ghConnect($('#ghRepo').value,t,$('#ghRem').checked)});
-$('#logout').addEventListener('click',function(){if((dirty||(draft&&dDirty))&&!confirm('Υπάρχουν αλλαγές που δεν δημοσιεύτηκαν. Να γίνει αποσύνδεση;'))return;try{localStorage.removeItem('thavor_gh')}catch(e){}dirty=0;location.reload()});
+$('#logout').addEventListener('click',function(){if((dirty||(draft&&dDirty))&&!confirm('Υπάρχουν αλλαγές που δεν δημοσιεύτηκαν. Να γίνει αποσύνδεση;'))return;try{localStorage.removeItem('thavor_gh')}catch(e){}try{sessionStorage.removeItem('thavor_gh')}catch(e){}dirty=0;location.reload()});
 function repoHere(){try{var m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);if(!m)return '';var seg=location.pathname.split('/').filter(Boolean);var r=seg.length>1?seg[0]:m[1]+'.github.io';return /^[A-Za-z0-9._-]+$/.test(r)?m[1]+'/'+r:''}catch(e){return ''}}
-(function(){var rh=repoHere();if(rh)$('#ghRepo').value=rh;try{var s=JSON.parse(localStorage.getItem('thavor_gh')||'null');if(s&&s.tok){var r=rh||s.repo;$('#ghRepo').value=r;$('#ghTok').value=s.tok;ghConnect(r,s.tok,true)}}catch(e){}})();
+(function(){var rh=repoHere();if(rh)$('#ghRepo').value=rh;try{var ss=null,s=null;try{ss=JSON.parse(sessionStorage.getItem('thavor_gh')||'null')}catch(e){}if(!(ss&&ss.tok))s=JSON.parse(localStorage.getItem('thavor_gh')||'null');var o=ss&&ss.tok?ss:s;if(o&&o.tok){var r=rh||o.repo,rm=!(ss&&ss.tok);$('#ghRepo').value=r;$('#ghTok').value=o.tok;$('#ghRem').checked=rm;ghConnect(r,o.tok,rm)}}catch(e){}})();
 
 window.addEventListener('beforeunload',function(e){if(dirty||(draft&&dDirty)||busy){e.preventDefault();e.returnValue=''}});
 
