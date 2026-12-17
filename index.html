@@ -1502,6 +1502,10 @@ nav a{border-radius:10px}
 @keyframes kbz{from{transform:scale(1)}to{transform:scale(1.07)}}
 .reel.still .slide .ph,.reel.nokb .slide .ph{transform:none;animation:none}
 @media (prefers-reduced-motion:reduce){.reel .slide .ph{transform:none;animation:none}}
+
+/* Φωτογραφία επικεφαλίδας ανά σελίδα: η Διαχείριση γράφει --hpkat κ.λπ. στο <style id="pics">· αν λείπει, μένει το κοινό --hero */
+.hbg::before{background-image:var(--hpg,var(--hero))}
+#v-kat .hbg{--hpg:var(--hpkat)}#v-steleh .hbg{--hpg:var(--hpsteleh)}#v-fotografies .hbg{--hpg:var(--hpfoto)}#v-nea .hbg{--hpg:var(--hpnea)}#v-egrafes .hbg{--hpg:var(--hpegr)}#v-epikoinonia .hbg{--hpg:var(--hpepik)}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
