@@ -1572,6 +1572,7 @@ S.slice(0,24).forEach(function(o){if(!o||typeof o!=='object')return;var row,b=St
 window.__STF=1;
 })();
 </script>
+<script>/* «Πίσω» κλείνει το ανοιχτό παράθυρο */(function(){var cur=null;window.__ovOpen=function(n,f){try{if(!(history.state&&history.state.ov===n))history.pushState({ov:n},'',location.href)}catch(e){}cur={n:n,f:f}};window.__ovClose=function(n){if(cur&&cur.n===n)cur=null;try{if(history.state&&history.state.ov===n)history.back()}catch(e){}};window.__ovDrop=function(n){if(cur&&cur.n===n)cur=null;try{if(history.state&&history.state.ov===n)history.replaceState(null,'',location.href)}catch(e){}};window.addEventListener('popstate',function(){var c=cur;cur=null;if(c)c.f()})})();</script>
 <script>
 (function(){
 var views=document.querySelectorAll('.view'),links=document.querySelectorAll('nav a'),curV=null,T0=document.title;
@@ -1598,7 +1599,7 @@ document.addEventListener('click',function(e){
  var a=e.target.closest('[data-go]');if(!a)return;
  e.preventDefault();var t=a.getAttribute('href').slice(1),sec=a.getAttribute('data-sec');
  if(viewFor(t)===curV){window.scrollTo({top:secY(sec),behavior:'smooth'});return}
- try{location.hash=t}catch(x){}
+ try{if(history.state&&history.state.ov){history.replaceState(null,'',location.href);location.replace('#'+t)}else location.hash=t}catch(x){}
  show(t,sec);
 });
 window.addEventListener('hashchange',function(){var b=!FWD;FWD=0;show(location.hash.slice(1),null,b)});
@@ -1612,8 +1613,8 @@ var up=document.querySelector('.ftop');if(up)up.addEventListener('click',functio
 var cnt=document.createElement('p');cnt.className='lbn';lb.appendChild(cnt);
 function full(u){return String(u||'').replace(/_t\.(webp|jpe?g|png)(\?.*)?$/i,'.$1')}
 function show(i){if(!lst.length)return;cur=(i+lst.length)%lst.length;var g=lst[cur];im.src=g.u;im.alt=g.a||'';if(cap){cap.textContent=g.c||'';cap.hidden=!g.c}var one=lst.length<2;bp.hidden=one;bn.hidden=one;cnt.hidden=one;cnt.textContent=(cur+1)+' / '+lst.length}
-function openL(L,i,from){if(!L||!L.length)return;lst=L;ret=from||null;show(i||0);lb.classList.add('on');document.documentElement.classList.add('lbon');try{lb.querySelector('.x').focus({preventScroll:true})}catch(e){}}
-function close(){if(!lb.classList.contains('on'))return;lb.classList.remove('on');document.documentElement.classList.remove('lbon');im.removeAttribute('src');if(ret&&ret.focus)try{ret.focus({preventScroll:true})}catch(e){}ret=null}
+function openL(L,i,from){if(!L||!L.length)return;lst=L;ret=from||null;show(i||0);lb.classList.add('on');window.__ovOpen&&__ovOpen('lb',function(){close(1)});document.documentElement.classList.add('lbon');try{lb.querySelector('.x').focus({preventScroll:true})}catch(e){}}
+function close(p){if(!lb.classList.contains('on'))return;lb.classList.remove('on');if(p!==1&&window.__ovClose)__ovClose('lb');document.documentElement.classList.remove('lbon');im.removeAttribute('src');if(ret&&ret.focus)try{ret.focus({preventScroll:true})}catch(e){}ret=null}
 window.__lbOpen=openL;
 /* ποια στοιχεία είναι φωτογραφίες: εικόνες και φόντα-φωτογραφίες μέσα στις σελίδες· όχι τα μεγάλα φόντα των επικεφαλίδων, όχι λογότυπα, εικονίδια, κάρτες-σύνδεσμοι και βίντεο */
 var SKIP='.hero2,.reel,.page-h,header,footer,a,button,input,label,summary,select,textarea,.vgate,.pvideo,.lb,.mapph,[data-nozoom]';
@@ -1650,11 +1651,11 @@ async function dlMed(a){var href=a.getAttribute('href'),name=a.getAttribute('dow
 }
 var tm=document.getElementById('terms'),opener=null;
 if(tm){var x=tm.querySelector('.mx');
-function shut(){tm.classList.remove('on');document.documentElement.classList.remove('mdon');if(opener&&opener.offsetParent)opener.focus()}
-document.addEventListener('click',function(e){var b=e.target.closest('#opterms,[data-terms]');if(!b)return;opener=b;tm.classList.add('on');document.documentElement.classList.add('mdon');tm.querySelector('.mbody').scrollTop=0;x.focus()});
+function shut(p){if(!tm.classList.contains('on'))return;tm.classList.remove('on');document.documentElement.classList.remove('mdon');if(p!==1&&window.__ovClose)__ovClose('terms');if(opener&&opener.offsetParent)opener.focus()}
+document.addEventListener('click',function(e){var b=e.target.closest('#opterms,[data-terms]');if(!b)return;opener=b;tm.classList.add('on');document.documentElement.classList.add('mdon');window.__ovOpen&&__ovOpen('terms',function(){shut(1)});tm.querySelector('.mbody').scrollTop=0;x.focus()});
 x.addEventListener('click',shut);
 tm.addEventListener('click',function(e){if(e.target===tm)shut()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tm.classList.contains('on'))shut()})}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tm.classList.contains('on'))shut()});document.addEventListener('keydown',function(e){if(e.key!=='Tab'||!tm.classList.contains('on'))return;var F=[].filter.call(tm.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(q){return q.offsetParent!==null});if(!F.length)return;var a=F[0],z=F[F.length-1],ae=document.activeElement;if(!tm.contains(ae)){e.preventDefault();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();a.focus()}});window.addEventListener('hashchange',function(){if(tm.classList.contains('on'))shut(1)})}
 })();
 (function(){var f=document.getElementById('cf');if(!f)return;
 /* Παραλήπτες: κάθε περίοδος στο δικό της Αρχηγείο· η «Γενική ερώτηση» πηγαίνει και στα δύο. */
@@ -1812,12 +1813,12 @@ document.addEventListener('click',function(e){var b=e.target.closest('.mg-btn');
 (function(){var h=document.documentElement,bt=document.querySelector('.burger'),nv=document.getElementById('mnav');if(!bt||!nv)return;
 var ms=nv.querySelector('.mseal'),sl=document.querySelector('.top .seal img');if(ms&&sl){var c=sl.cloneNode();c.alt='';ms.appendChild(c)}
 var ml=nv.querySelector('.mlogo'),lg=document.querySelector('.top .logo');if(ml&&lg)[].slice.call(lg.childNodes).forEach(function(n){var k=n.cloneNode(true);if(k.removeAttribute)k.removeAttribute('id');if(k.tagName==='IMG')k.alt='';ml.appendChild(k)});
-function open(){h.classList.add('mopen');bt.setAttribute('aria-expanded','true');var a=nv.querySelector('a');setTimeout(function(){(nv.querySelector('a[aria-current=page]')||a).focus()},50)}
-function close(back){if(!h.classList.contains('mopen'))return;h.classList.remove('mopen');bt.setAttribute('aria-expanded','false');if(back)bt.focus()}
+function open(){h.classList.add('mopen');window.__ovOpen&&__ovOpen('menu',function(){close(true,'pop')});bt.setAttribute('aria-expanded','true');var a=nv.querySelector('a');setTimeout(function(){(nv.querySelector('a[aria-current=page]')||a).focus()},50)}
+function close(back,how){if(!h.classList.contains('mopen'))return;h.classList.remove('mopen');if(window.__ovClose){if(how==='drop')__ovDrop('menu');else if(!how)__ovClose('menu')}bt.setAttribute('aria-expanded','false');if(back)bt.focus()}
 bt.addEventListener('click',open);nv.querySelector('.mclose').addEventListener('click',function(){close(true)});
-nv.addEventListener('click',function(e){if(e.target.closest('a'))close(false)});
+nv.addEventListener('click',function(e){if(e.target.closest('a'))close(false,'nav')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true)});
-window.addEventListener('resize',function(){if(innerWidth>1140)close(false)});})();
+window.addEventListener('resize',function(){if(innerWidth>1140)close(false,'drop')});})();
 /* ===== Νέα, άρθρα, ανακοινώσεις και φωτογραφίες άλμπουμ.
    Το περιεχόμενο βρίσκεται στο <script id="site-content"> και το γράφει το εργαλείο diaxeirisi.html.
    Οι φωτογραφίες είναι στον φάκελο photos/ (μεγάλη: ΟΝΟΜΑ.webp, μικρογραφία: ΟΝΟΜΑ_t.webp) και τα συνημμένα στον φάκελο files/. ===== */
