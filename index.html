@@ -1581,14 +1581,18 @@ function secY(id){var el=id&&document.getElementById(id);return el?Math.round(el
 /* Αλλαγή σελίδας: εμφανίζεται κατευθείαν στην κορυφή ή στην ενότητα (data-sec) που ζητήθηκε */
 function ttl(v){v=v||curV;if(!v||v.id==='v-arxiki')return T0;var h=v.querySelector('.hin h1')||v.querySelector('h1')||v.querySelector('h2');return (h?h.textContent.trim()+' · ':'')+T0}
 window.__ttl=function(){return ttl()};window.__T0=T0;
-function show(t,sec){
+var POS={},curK=null,FWD=0;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){FWD=1;clearTimeout(FWD.t);setTimeout(function(){FWD=0},900)}},true);
+function show(t,sec,back){
  var v=viewFor(t);
  if(v===curV){if(sec)jump(secY(sec));return}
+ if(curV&&curK!=null)POS[curK]=window.scrollY;curK=t||'arxiki';
  curV=v;if(v.id!=='v-arthro')document.title=ttl(v);
  [].forEach.call(document.querySelectorAll('.view'),function(x){x.classList.toggle('on',x===v)});
  [].forEach.call(document.querySelectorAll('nav a'),function(a){var k=(a.getAttribute('href')||'#').slice(1)||'arxiki';var id=v.id.slice(2),par={'arthro':'nea','pm-1':'fotografies','pm-2':'fotografies','pm-3':'fotografies','pm-4':'fotografies','pm-5':'fotografies','pm-6':'fotografies'};a.setAttribute('aria-current',(k===id||(par[id]||(/^pm-/.test(id)?'fotografies':''))===k&&a.parentNode.className!=='sub')?'page':'false')});
  jump(secY(sec));
  document.dispatchEvent(new CustomEvent('viewshow',{detail:v}));
+ var py=back&&!sec?POS[curK]:null;if(py>0){jump(py);setTimeout(function(){if(curV===v)jump(py)},120)}
 }
 document.addEventListener('click',function(e){
  var a=e.target.closest('[data-go]');if(!a)return;
@@ -1597,7 +1601,7 @@ document.addEventListener('click',function(e){
  try{location.hash=t}catch(x){}
  show(t,sec);
 });
-window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+window.addEventListener('hashchange',function(){var b=!FWD;FWD=0;show(location.hash.slice(1),null,b)});
 show(location.hash.slice(1));
 /* Footer: οι σφραγίδες της Κατασκήνωσης και της Μητρόπολης (ίδιες εικόνες με την κεφαλίδα) και κουμπί επιστροφής στην κορυφή */
 (function(){var fs=document.querySelector('.fseal'),hs=document.querySelector('.top .logo img')||document.querySelector('.seal img');if(fs&&hs&&!fs.firstChild){var im=hs.cloneNode(false);im.alt='';fs.appendChild(im)}
