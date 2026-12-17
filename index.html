@@ -1461,9 +1461,17 @@ nav a{border-radius:10px}
 .view .per .prd-f.hcal .pcal{grid-column:1/-1;justify-self:start;margin-left:0}
 /* Ιατρική βεβαίωση / Όροι: το εικονίδιο κοντά στον τίτλο */
 .dch{grid-template-columns:24px minmax(0,1fr);gap:12px}
-/* «‹ Τα Νέα μας» / «‹ Φωτογραφίες»: μικρό κουμπί με απαλό φόντο, ώστε να φαίνεται ότι πατιέται */
-#v-arthro .back,[id^="v-pm-"] .back{margin-left:0;padding:8px 14px 8px 8px;background:#e4f0f3;color:var(--sea-d);font-size:.98rem}
-#v-arthro .back:hover,#v-arthro .back:focus-visible,[id^="v-pm-"] .back:hover,[id^="v-pm-"] .back:focus-visible{background:#d3e7ec;color:var(--sea-dd,#085a75)}
+/* «‹ Τα Νέα μας» / «‹ Φωτογραφίες»: μπλε κείμενο· στον υπολογιστή στο αριστερό περιθώριο της σελίδας, ώστε το περιεχόμενο να ξεκινά πιο ψηλά */
+#v-arthro .back,[id^="v-pm-"] .back{color:var(--sea-d);font-size:1rem}
+#v-arthro .back svg,[id^="v-pm-"] .back svg{stroke-width:2.6}
+#v-arthro .back:hover,#v-arthro .back:focus-visible,[id^="v-pm-"] .back:hover,[id^="v-pm-"] .back:focus-visible{background:#e8f2f5;color:var(--sea-dd,#085a75)}
+@media (min-width:1180px){
+ #v-arthro section,[id^="v-pm-"] section{position:relative}
+ #v-arthro .back,[id^="v-pm-"] .back{position:absolute;z-index:1;left:max(8px,calc((100% - 1160px)/2 - 12px));margin:0}
+ [id^="v-pm-"] .wrap>h2{padding-left:170px;padding-right:170px}
+ #v-arthro .back{margin-top:-10px}
+}
+@media (max-width:1179px){#v-arthro .back,[id^="v-pm-"] .back{margin-bottom:14px}}
 </style>
 <style id="theme"></style>
 </head>
