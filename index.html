@@ -125,7 +125,7 @@ details.q .a h4{margin:18px 0 6px;color:var(--sea-d);font-size:1.05rem}
 .lb button[hidden],.lb .lbn[hidden]{display:none}
 .lb img{object-fit:contain;touch-action:pan-y}
 .lb .lbn{position:absolute;top:22px;left:50%;transform:translateX(-50%);margin:0;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem;font-variant-numeric:tabular-nums}
-html.lbon{overflow:hidden}
+html.lbon{overflow:hidden}html.mdon{overflow:hidden}#terms{overscroll-behavior:contain}#terms .mbody{overscroll-behavior:contain}
 /* ίδια συμπεριφορά σε κάθε φωτογραφία που ανοίγει: δείκτης μεγέθυνσης και η φωτογραφία μεγαλώνει λίγο μέσα στο πλαίσιό της */
 .zph,.th{cursor:zoom-in}.th:not(:has(img)){cursor:default}
 .zph:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
@@ -1650,8 +1650,8 @@ async function dlMed(a){var href=a.getAttribute('href'),name=a.getAttribute('dow
 }
 var tm=document.getElementById('terms'),opener=null;
 if(tm){var x=tm.querySelector('.mx');
-function shut(){tm.classList.remove('on');if(opener&&opener.offsetParent)opener.focus()}
-document.addEventListener('click',function(e){var b=e.target.closest('#opterms,[data-terms]');if(!b)return;opener=b;tm.classList.add('on');tm.querySelector('.mbody').scrollTop=0;x.focus()});
+function shut(){tm.classList.remove('on');document.documentElement.classList.remove('mdon');if(opener&&opener.offsetParent)opener.focus()}
+document.addEventListener('click',function(e){var b=e.target.closest('#opterms,[data-terms]');if(!b)return;opener=b;tm.classList.add('on');document.documentElement.classList.add('mdon');tm.querySelector('.mbody').scrollTop=0;x.focus()});
 x.addEventListener('click',shut);
 tm.addEventListener('click',function(e){if(e.target===tm)shut()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tm.classList.contains('on'))shut()})}
