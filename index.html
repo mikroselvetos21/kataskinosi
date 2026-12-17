@@ -1493,6 +1493,14 @@ nav a{border-radius:10px}
 @media (min-width:901px){.sidecar .side{align-self:center;min-height:0;aspect-ratio:4/3}}
 @media (max-width:900px){.sidecar{padding:14px 26px 18px;scroll-padding-left:26px}.sidecar .side{border-width:6px;transform:rotate(-1.5deg)}.sidecar .s2,.sidecar .s3{transform:rotate(1.5deg)}.sidecar .s4{transform:rotate(-1.2deg)}}
 @media (prefers-reduced-motion:reduce){.sidecar .side{transition:none}}
+/* Κεντρικές φωτογραφίες της Αρχικής: απαλό ζουμ όσο φαίνεται κάθε φωτογραφία (Διαχείριση → Εμφάνιση → Κίνηση: μπορεί να κλείσει) */
+.reel .slide{overflow:hidden}
+.reel .slide .ph{transform:scale(1.07);transform-origin:50% 60%;will-change:transform}
+.reel .slide.on .ph{animation:kbz 7.6s cubic-bezier(.25,.1,.35,1) both}
+.reel.paused .slide.on .ph{animation-play-state:paused}
+@keyframes kbz{from{transform:scale(1)}to{transform:scale(1.07)}}
+.reel.still .slide .ph,.reel.nokb .slide .ph{transform:none;animation:none}
+@media (prefers-reduced-motion:reduce){.reel .slide .ph{transform:none;animation:none}}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
@@ -2680,5 +2688,6 @@ window.addEventListener('load',function(){if(C.stp)stpNum()});
 <script>/* παλιοί σύνδεσμοι χάρτη → ο τρέχων */(function(){var O=/^https:\/\/maps\.app\.goo\.gl\/(CR8ofbCYZynYFDyS7|PXmfQs3LCPNyDZnA8)\/?$/;function f(){[].forEach.call(document.querySelectorAll('a[href*="maps.app.goo.gl"]'),function(a){if(O.test(a.getAttribute('href')))a.setAttribute('href','https://maps.app.goo.gl/dx2rrERxNRnhUnhC7')})}f();document.addEventListener('viewshow',f)})();</script>
 <script>/* βελάκια-χαρακτήρες στα κουμπιά → εικονίδιο */(function(){function f(){[].forEach.call(document.querySelectorAll('[data-t="ui.ar.all"],[data-t="ui.pm.all"]'),function(a){var t=a.textContent,n=t.replace(/^\s*[←→]\s*|\s*[←→]\s*$/g,'');if(n!==t)a.textContent=n})}f();document.addEventListener('viewshow',f)})();</script>
 <script>/* λωρίδα Μητρόπολης: απόκρυψη από τη Διαχείριση */(function(){try{var C=JSON.parse(document.getElementById('site-content').textContent||'{}');if(C.nomb){var m=document.querySelector('.metbar');if(m)m.hidden=true}}catch(e){}})();</script>
+<script>/* ζουμ φωτογραφιών αρχικής: κλείσιμο από τη Διαχείριση */(function(){try{var C=JSON.parse(document.getElementById('site-content').textContent||'{}'),r=document.querySelector('.reel');if(r)r.classList.toggle('nokb',!!C.nokb)}catch(e){}})();</script>
 </body>
 </html>
