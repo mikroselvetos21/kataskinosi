@@ -1447,11 +1447,9 @@ nav a{border-radius:10px}
 .view .fac h3,.view .kpts h3,.view .season h3,.view .tl h3,.view .kitc h3,.view .regcontacts .rccard h3,.view .reg .sbody h4,.artgrid .artcard h3{font-size:1.1rem}
 @media (min-width:701px){.pmgrid .pm h3{font-size:1.1rem}}
 @media (max-width:700px){.hnews .artcard h3{font-size:1rem}}
-/* 6) Άλμπουμ: ο τίτλος πάντα στην κορυφή· το «Χ φωτογραφίες» στην ίδια ευθεία με τον τίτλο */
-.pmgrid .pm h3{align-items:flex-start}
-.pmgrid .pm .pmn{padding-left:20px;padding-right:20px}
-@media (max-width:700px){.pmgrid .pm .pmn{padding-left:14px;padding-right:14px}}
-@media (max-width:420px){.pmgrid .pm .pmn{padding-left:12px;padding-right:10px}}
+/* 6) Άλμπουμ: μόνο ο τίτλος, στο κέντρο (χωρίς μετρητή φωτογραφιών) */
+.pmgrid .pm .pmn,.pmgrid .pm .more{display:none}
+.pmgrid .pm h3{justify-content:center;align-items:center;text-align:center;text-wrap:balance}
 /* 7) Τα τελευταία εικονίδια σε κουτάκι (άδειο άλμπουμ, «Τι δεν χρειάζεται να φέρουν») */
 .ai,.nbi,.nri{width:auto;height:auto;background:none;border-radius:0}
 .ai svg{width:34px;height:34px}
