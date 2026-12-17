@@ -1854,19 +1854,15 @@ var payload=JSON.stringify({period:PL,name:v('name'),email:v('email'),phone:v('p
 function post(url,body,ms){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},ms);
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:body,signal:ac?ac.signal:undefined}).then(function(r){return r.json().catch(function(){return {success:false,message:'HTTP '+r.status}})}).then(function(d){return {ok:!!d&&(d.success===true||d.success==='true'),m:String(d&&d.message||'')}}).catch(function(x){return {ok:false,m:x&&x.name==='AbortError'?'timeout':'network'}}).finally(function(){clearTimeout(tm)})}
 var P=JSON.parse(payload);
-/* Για κάθε παραλήπτη: αποστολή μέσω Web3Forms, με αναμονή έως 15 δευτερόλεπτα. */
 /* Google Script της Κατασκήνωσης: τα email των Αρχηγείων είναι αποθηκευμένα μέσα στο script, όχι εδώ */
 var GS=(function(){try{var u=(JSON.parse(document.getElementById('site-content').textContent).mail||{}).u;return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(u||'')?u:''}catch(e){return ''}})();
 function postGS(url,body,ms){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},ms);
  return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow',signal:ac?ac.signal:undefined}).then(function(r){return r.json().catch(function(){return {ok:false,error:'HTTP '+r.status}})}).then(function(d){return {ok:!!d&&d.ok===true,m:String(d&&d.error||'')}}).catch(function(x){return {ok:false,m:x&&x.name==='AbortError'?'timeout':'network'}}).finally(function(){clearTimeout(tm)})}
 var res;
 if(GS){res=[await postGS(GS,JSON.stringify({action:'send',period:per,to:CFTO,name:P.name,email:P.email,phone:P.phone,subject:v('subject'),message:P.message,consent:!!(f.elements.ok&&f.elements.ok.checked),botcheck:!!(f.elements.botcheck&&f.elements.botcheck.checked)}),25000)]}
-else{if(!T.length)throw new Error('no recipients');
-res=await Promise.all(T.map(function(R){
- var wb=JSON.stringify({access_key:R.k,subject:subj,from_name:'Κατασκήνωση ΘΑΒΩΡ · Φόρμα επικοινωνίας',replyto:P.email||undefined,botcheck:false,'Αφορά':PL,'Ονοματεπώνυμο':P.name,'Email':P.email,'Τηλέφωνο':P.phone,'Μήνυμα':P.message});
- return post('https://api.web3forms.com/submit',wb,15000)}))}
+else throw new Error('no script');
 okSend=res.some(function(x){return x.ok});
-var why=res.filter(function(x){return !x.ok}).map(function(x){return x.m}).join(' | ');if(why)try{console.warn(GS?'Google Script:':'Web3Forms:',why)}catch(e4){}
+var why=res.filter(function(x){return !x.ok}).map(function(x){return x.m}).join(' | ');if(why)try{console.warn('Google Script:',why)}catch(e4){}
 needAct=/activ/i.test(why);tooMany=/too_many/.test(why);
 if(okSend){lastSent=Date.now();try{localStorage.setItem(LK,String(lastSent))}catch(e3){}t0=0;f.reset();msg.style.color='#1a7a3a';msg.textContent=PH('cf.ok');mt=setTimeout(function(){msg.classList.add('out');mt=setTimeout(function(){msg.textContent='';msg.classList.remove('out')},400)},4600);cool();return}
 throw new Error('fail')
