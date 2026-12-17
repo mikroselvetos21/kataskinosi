@@ -1,10 +1,13 @@
 Γραμματοσειρές του site (άδεια SIL Open Font License 1.1 — https://openfontlicense.org)
 
+font-alegreya-bold.woff: Alegreya — Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+font-alegreya-extrabold.woff: Alegreya ExtraBold — Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
 font-cardo-bold.woff: Cardo — Copyright (c) 2002-2011, David J. Perry (hospes02@scholarsfonts.net)
 font-cardo-regular.woff: Cardo — Copyright (c) 2002-2011, David J. Perry (hospes02@scholarsfonts.net)
 font-fira-bold.woff: Fira Sans — Digitized data copyright 2012-2016, The Mozilla Foundation and Telefonica S.A.
 font-fira-regular.woff: Fira Sans — Digitized data copyright 2012-2016, The Mozilla Foundation and Telefonica S.A.
 font-fira-semibold.woff: Fira Sans SemiBold — Digitized data copyright 2012-2016, The Mozilla Foundation and Telefonica S.A.
 font-gfs-baskerville.woff: GFS Baskerville — Copyright (c) Greek Font Society, 2007. All rights reserved.
+font-open-sans.woff: Open Sans — Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
 font-roboto.woff: Roboto — Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
 font-source-sans.woff: Source Sans 3 ExtraLight — © 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’
