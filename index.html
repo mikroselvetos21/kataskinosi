@@ -1504,6 +1504,34 @@ nav a{border-radius:10px}
 /* Φωτογραφία επικεφαλίδας ανά σελίδα: η Διαχείριση γράφει --hpkat κ.λπ. στο <style id="pics">· αν λείπει, μένει το κοινό --hero */
 .hbg::before{background-image:var(--hpg,var(--hero))}
 #v-kat .hbg{--hpg:var(--hpkat)}#v-steleh .hbg{--hpg:var(--hpsteleh)}#v-fotografies .hbg{--hpg:var(--hpfoto)}#v-nea .hbg{--hpg:var(--hpnea)}#v-egrafes .hbg{--hpg:var(--hpegr)}#v-epikoinonia .hbg{--hpg:var(--hpepik)}
+
+/* ===== ΔΕΙΓΜΑ Α · Ζεστό και φιλικό (κρεμ κάρτα, κίτρινη κορδέλα, χρώμα ανά περίοδο) ===== */
+.cform{background:linear-gradient(180deg,#fff8e8 0,#fff 170px);border:1px solid #f1e3bf;border-top:5px solid var(--sun)}
+.view .cform .chead h3{font-size:1.4rem}
+.cform label.f,.cform .seg legend{color:var(--ink);font-weight:700}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform textarea{background:#fff;border:1.5px solid #e8dcc0;border-radius:16px}
+.cform input[type=text]:hover,.cform input[type=email]:hover,.cform input[type=tel]:hover,.cform textarea:hover{border-color:#d9c48f}
+.cform input:focus,.cform textarea:focus{border-color:var(--sea-d);background:#fff;box-shadow:0 0 0 4px rgba(255,197,49,.38)}
+.cform input::placeholder{color:#b5a98c}
+.cform .fld svg{color:#c99a2e}
+.cform .fld:focus-within svg{color:var(--sea-d)}
+.segs span{background:#fff;border:1.5px solid #e8dcc0;border-radius:16px;color:var(--ink)}
+.segs label:hover span{border-color:#d9c48f;background:#fffaf0}
+.segs label:nth-child(1) input:checked+span{background:#0b6a8a;border-color:#0b6a8a;color:#fff;box-shadow:0 8px 18px rgba(11,106,138,.25)}
+.segs label:nth-child(2) input:checked+span{background:#b0336a;border-color:#b0336a;color:#fff;box-shadow:0 8px 18px rgba(176,51,106,.25)}
+.segs label:nth-child(3) input:checked+span{background:#5a6b2a;border-color:#5a6b2a;color:#fff;box-shadow:0 8px 18px rgba(90,107,42,.25)}
+.cform .chk{background:#fff4d6;color:#5b4b1e;border-radius:16px}
+.cform .chk input{border-color:#d9c48f}
+.cform .chk a{color:var(--sea-d)}
+.cform .btn{border-radius:14px;box-shadow:0 8px 20px rgba(199,140,0,.28)}
+.view .cform .fmsg{background:#fff4d6}
+
+/* --- Δείγμα Α: κάρτα χάρτη στο ίδιο στυλ --- */
+.cmap{background:linear-gradient(180deg,#fff8e8 0,#fff 170px);border:1px solid #f1e3bf;border-top:5px solid var(--sun)}
+.view .contact .cmap>h3{font-size:1.4rem}
+.contact .mapbox{border:1.5px solid #d6e2e4;border-radius:16px}
+.mapgate{background:linear-gradient(150deg,#e6f3f7,#e3f1ea)}
+.cmap .btn{border-radius:14px}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
