@@ -1584,6 +1584,12 @@ nav a{border-radius:10px}
 #v-fotografies .pmgrid .pm:nth-child(6n+6){--t:1.1deg}
 #v-fotografies .pmgrid .pm:hover,#v-fotografies .pmgrid .pm:focus-visible{transform:rotate(calc(var(--t,-1.8deg)*var(--k)))}
 @media (max-width:560px){#v-fotografies .pmgrid{--k:.7;padding:8px 4px}}
+
+/* --- Καρτέλες Νέων: σκίαση στο κάτω μέρος (εκεί που είναι η περιγραφή), στο χρώμα της κάθε κάρτας --- */
+.artgrid .artcard .artbody{background:linear-gradient(180deg,#fff 0,var(--t2) 100%);background:linear-gradient(180deg,#fff 0,color-mix(in srgb,var(--t1) 60%,#fff) 100%);border-top:1px solid rgba(22,50,58,.06)}
+@media (min-width:701px){
+.hnews .artcard .artbody{background:linear-gradient(180deg,#fff 0,var(--t2) 100%);background:linear-gradient(180deg,#fff 0,color-mix(in srgb,var(--t1) 60%,#fff) 100%);border-top:1px solid rgba(22,50,58,.06)}
+}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
