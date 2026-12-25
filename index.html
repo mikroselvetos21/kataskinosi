@@ -1598,6 +1598,9 @@ nav a{border-radius:10px}
 /* «Κατασκηνωτικές περίοδοι»: ίδιος τίτλος με τις υπόλοιπες ενότητες */
 #v-egrafes #per-h{display:block;font-family:var(--hfont,"Alegreya T",Georgia,serif);font-weight:var(--hw2,700);font-size:clamp(1.5rem,4.2vw,2.1rem);line-height:1.2;color:var(--sea-d);text-align:center;margin:36px auto 26px}
 #v-egrafes #per-h svg{display:none}#v-egrafes #per-h::before{display:none}
+/* Φωτογραφία-φόντο που δεν έχει φορτώσει ακόμη */
+.lz{background-image:none!important}
+.slide div.ph.lz{background-image:linear-gradient(170deg,#7fa3ab,#3f6a70 55%,#24474c)!important}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
@@ -2000,10 +2003,12 @@ slides.forEach(function(sl,i){
  var d=document.createElement('button');d.type='button';d.className='rdot';d.setAttribute('aria-label','Φωτογραφία '+(i+1)+' από '+n);d.innerHTML='<i></i>';
  var ttl=fc&&fc.querySelector('.ct');if(ttl)d.title=ttl.textContent;
  d.addEventListener('click',function(){go(i)});
- d.querySelector('i').addEventListener('animationend',function(){if(i===cur)go(cur+1)});
+ d.querySelector('i').addEventListener('animationend',function(){if(i===cur)auto()});
  box.appendChild(d);dots.push(d);
 });
 if(n<2)R.querySelector('.rbar').style.display='none';
+/* αυτόματη εναλλαγή: μόνο σε φωτογραφία που έχει φορτώσει· αλλιώς μένει η τωρινή */
+function auto(){var j=1;if(window.__phReady)while(j<n&&!__phReady((cur+j)%n))j++;for(var k=1;k<n;k++)if(window.__phWant&&!__phReady((cur+k)%n))__phWant((cur+k)%n);go(j<n?cur+j:cur)}
 function go(i){
  cur=(i+n)%n;
  slides.forEach(function(s,k){s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',k===cur?'false':'true')});
@@ -2270,6 +2275,69 @@ window.addEventListener('resize',relayout);
 if(window.ResizeObserver)new ResizeObserver(relayout).observe(document.body);
 enter(document.querySelector('.view.on'));
 H.classList.add('fx-ready');
+})();
+</script>
+<script>
+/* Φόρτωση φωτογραφιών-φόντων: πρώτα όσες φαίνονται, οι υπόλοιπες όταν πλησιάζει ο επισκέπτης.
+   Αν μια φωτογραφία αποτύχει ή κολλήσει, ξαναζητείται μόνη της. Το καρουζέλ προχωρά μόνο σε φωτογραφία που έχει φορτώσει. */
+(function(){
+var Q='.slide div.ph[style],.tmpf,.sidecar .side',H=document.documentElement,M={},WAIT=[1500,4000,10000],STALL=15000;
+function arr(q,r){return [].slice.call((r||document).querySelectorAll(q))}
+function again(u,k){return /^https?:/i.test(u)||/^file:/i.test(u)?u.replace(/([?&])rt=\d+/,'')+(u.replace(/([?&])rt=\d+/,'').indexOf('?')<0?'?':'&')+'rt='+k:u}
+/* load(u): δίνει τη διεύθυνση που φόρτωσε, ή '' αν απέτυχαν όλες οι προσπάθειες. from=1: κατευθείαν νέα αίτηση, η πρώτη έχει ήδη γίνει */
+function load(u,from){var key=(from||0)+u;return M[key]||(M[key]=new Promise(function(res){
+ var done=false,k=from||0,live=0;
+ function end(v){if(done)return;done=true;if(!v)delete M[key];res(v)}
+ function go(){if(done)return;var i=new Image(),a=k?again(u,k):u,over=false,t=0;k++;live++;
+  function next(d){if(over||done)return;over=true;clearTimeout(t);if(k<=WAIT.length)setTimeout(go,d)}
+  i.onload=function(){clearTimeout(t);end(a)};
+  i.onerror=function(){live--;next(WAIT[k-1]||0);if(k>WAIT.length){if(live)setTimeout(function(){end('')},STALL);else end('')}};
+  t=setTimeout(function(){next(0);if(k>WAIT.length)setTimeout(function(){end('')},STALL)},STALL*k);i.src=a}
+ go()}))}
+function urlOf(el,ps){var m=(getComputedStyle(el,ps||null).backgroundImage||'').match(/url\("([^"]+)"\)/);return m&&!/^data:/i.test(m[1])?m[1]:''}
+function ensure(el){if(el.__ph)return el.__ph;
+ var lz=el.classList.contains('lz');if(lz)el.classList.remove('lz');var u=urlOf(el);if(lz&&u)el.classList.add('lz');
+ if(!u)return Promise.resolve(true);
+ return el.__ph=load(u).then(function(ok){if(ok&&ok!==u&&urlOfNow(el,u))el.style.backgroundImage='url("'+ok+'")';el.classList.remove('lz');if(!ok)el.__ph=null;return !!ok})}
+/* μην αλλάξεις φόντο που στο μεταξύ άλλαξε */
+function urlOfNow(el,u){var lz=el.classList.contains('lz');el.classList.remove('lz');var n=urlOf(el);if(lz)el.classList.add('lz');return n===u}
+var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+ var c=e.target.closest('.car,.sidecar');ensure(e.target).then(function(){if(c)arr(Q,c).forEach(ensure)})})},{rootMargin:'500px 0px'}):null;
+var slides=arr('.reel .slide').map(function(s){return s.querySelector('div.ph[style]')});
+if(io&&window.Promise)arr(Q).forEach(function(el){el.classList.add('lz')});
+window.__phReady=function(i){var p=slides[i];return !p||!p.classList.contains('lz')&&p.__ok!==false};
+window.__phWant=function(i){var p=slides[i];return p?ensure(p).then(function(ok){p.__ok=ok;return ok}):Promise.resolve(true)};
+function reel(){var i=0;(function n(){if(i>=slides.length)return;__phWant(i++).then(n)})()}
+function sweep(){var v=document.querySelector('.view.on');if(!v)return;
+ if(io)arr(Q,v).forEach(function(el){if(!el.closest('.slide')&&!el.__ph)io.observe(el)});
+ if(io2)arr('img',v).forEach(function(g){if(!g.__io){g.__io=1;io2.observe(g)}});
+ var h=v.querySelector('.hbg'),u=h&&urlOf(h,'::before');if(u)load(u).then(function(ok){if(ok&&ok!==u)h.style.setProperty('--hpg','url("'+ok+'")')});
+ if(v.id==='v-arxiki')reel()}
+function all(){arr('.lz').forEach(function(el){el.classList.remove('lz')})}
+/* μεγέθυνση και εκτύπωση: χρειάζονται όλες οι φωτογραφίες της σελίδας */
+window.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.view');if(v&&!e.target.closest('.reel'))arr('.lz',v).forEach(function(el){if(!el.closest('.slide'))el.classList.remove('lz')})},true);
+window.addEventListener('beforeprint',all);
+/* απλές εικόνες (img) που απέτυχαν ή κόλλησαν στη μέση: η νέα φορτώνει στο παρασκήνιο και μπαίνει στη θέση τους μόλις είναι ολόκληρη */
+function ok(g){return g.complete&&g.naturalWidth>0}
+function img(g){if(!g||g.tagName!=='IMG'||g.__rt||g.hasAttribute('onerror')||!g.closest('.view'))return;var u=g.src;if(!/^(https?|file):/i.test(u))return;
+ g.__rt=1;setTimeout(function(){if(ok(g)||g.src!==u){g.__rt=0;return}
+  load(u,1).then(function(n){g.__rt=n?0:2;if(n&&g.src===u&&!ok(g)){g.removeAttribute('srcset');g.src=n}})},g.complete?WAIT[0]:0)}
+document.addEventListener('error',function(e){img(e.target)},true);
+var io2=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var g=e.target;io2.unobserve(g);setTimeout(function(){if(!g.complete)img(g)},STALL)})},{rootMargin:'300px 0px'}):null;
+arr('.view img').forEach(function(g){if(g.complete&&g.getAttribute('src')&&!g.naturalWidth)img(g)});
+/* γραμματοσειρές που απέτυχαν ή κόλλησαν: ξαναζητούνται έως τρεις φορές */
+function fonts(k){if(!document.fonts||!window.FontFace)return;var bad={},n=0,left=0;
+ document.fonts.forEach(function(f){if(!f.__rt&&(f.status==='error'||f.status==='loading'))bad[f.family.replace(/["']/g,'')+'|'+f.weight]=1;if(f.status==='loading')left++});
+ arr('style').forEach(function(st){var rs;try{rs=st.sheet.cssRules}catch(e){return}[].forEach.call(rs||[],function(c){if(c.type!==5)return;var d=c.style,fam=d.getPropertyValue('font-family').replace(/["']/g,''),w=d.getPropertyValue('font-weight')||'normal',m=d.getPropertyValue('src').match(/url\(["']?([^"')]+)["']?\)/);
+  if(!m||/^data:/i.test(m[1])||!bad[fam+'|'+w]||F[fam+w])return;
+  var f=new FontFace(fam,'url("'+again(new URL(m[1],document.baseURI).href,k)+'")',{weight:w,style:d.getPropertyValue('font-style')||'normal',display:'swap'});f.__rt=1;n++;
+  f.load().then(function(){if(!F[fam+w]){F[fam+w]=1;document.fonts.add(f)}},function(){})})});
+ if(k<3&&(n||left||k===1))setTimeout(function(){fonts(k+1)},k*8000)}
+var F={};setTimeout(function(){fonts(1)},6000);
+/* επιστροφή στη σελίδα ή στη σύνδεση: άλλη μία προσπάθεια για όσες λείπουν */
+window.addEventListener('online',function(){arr('.view img').forEach(function(g){if(g.__rt===2&&!ok(g)){g.__rt=0;img(g)}});fonts(1);sweep()});
+document.addEventListener('viewshow',sweep);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sweep);else sweep();
 })();
 </script>
 <!-- Φωτογραφίες του σχεδίου: αρχεία στον φάκελο assets/ (ανεβαίνει στο GitHub δίπλα στο index.html) -->
