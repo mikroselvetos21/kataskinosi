@@ -1584,16 +1584,28 @@ nav a{border-radius:10px}
  @media (min-width:701px){.hnews .artcard .artbody{background:linear-gradient(#fff,color-mix(in srgb,var(--t1) 60%,#fff))}}
 }
 
-/* Μενού υπολογιστή: χειρόγραφος κύκλος στην ενεργή ενότητα */
-@keyframes navdraw{from{clip-path:inset(-10% 100% -10% -5%)}to{clip-path:inset(-10% -5% -10% -5%)}}
-@media (min-width:1141px){
- #mnav>a[aria-current=page]{position:relative;background:none;color:var(--ink)}
- #mnav>a[aria-current=page]::before{--c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M28 13C62 3 130 1 168 9c26 6 31 21 20 32-15 14-62 17-100 16C44 56 8 49 5 32 2 15 44 5 104 5c28 0 52 3 68 9' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");content:"";position:absolute;inset:-5px -10px;background:#f2a900;-webkit-mask:var(--c) center/100% 100% no-repeat;mask:var(--c) center/100% 100% no-repeat;transform:rotate(-1.4deg);pointer-events:none;animation:navdraw .6s ease-out both}
- #mnav>a.reglink{margin-left:10px}
- #mnav>a.reglink[aria-current=page]{background:none;border-color:transparent;color:var(--reg,#c00000)}
- #mnav>a.reglink[aria-current=page]::before{inset:-7px -12px;background:var(--reg,#c00000)}
-}
-@media (prefers-reduced-motion:reduce){#mnav>a[aria-current=page]::before{animation:none}[id^="v-pm-"] .album .th{transition:none}}
+@media (prefers-reduced-motion:reduce){[id^="v-pm-"] .album .th{transition:none}}
+/* 1. Κεφαλίδα που μένει στην κορυφή, σε μικρότερο ύψος, όταν κατεβαίνει η σελίδα */
+@keyframes stkIn{from{top:-80px}to{top:0}}
+html.stk body{padding-top:var(--toph,150px)}
+html.stk .top{position:fixed;top:0;left:0;right:0;z-index:90;padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(22,50,58,.08);animation:stkIn .25s ease}
+html.stk .top .wrap{padding-top:4px;padding-bottom:4px}
+html.stk .top .logo{padding:2px 0}html.stk .top .logo .lcap{display:none}
+html.stk .top .logo img{width:54px}html.stk .top .seal{padding:2px 0}html.stk .top .seal img{height:54px}
+html.stk .kmedia.sticky{top:142px}
+@media (prefers-reduced-motion:reduce){html.stk .top{animation:none}}
+@media print{html.stk .top{position:static}html.stk body{padding-top:0}.secnav{display:none}}
+/* 2. Σύνδεσμοι προς τις ενότητες, στις μεγάλες σελίδες */
+.secnav{position:sticky;top:0;z-index:30;background:var(--sec1,#fff);padding:10px 0}
+html.stk .secnav{top:calc(64px + env(safe-area-inset-top,0px));box-shadow:0 1px 0 var(--line)}
+.secnav .sni{display:flex;gap:8px;max-width:1200px;margin:0 auto;padding:2px 20px;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+.secnav .sni::-webkit-scrollbar{display:none}
+.secnav button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:.94rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.secnav button:hover{border-color:var(--sea-d)}
+.secnav button[aria-current=true]{background:var(--sea-d);border-color:var(--sea-d);color:#fff}
+/* 3. «Κατασκηνωτικές περίοδοι»: ίδιος τίτλος με τις υπόλοιπες ενότητες */
+#v-egrafes #per-h{display:block;font-family:var(--hfont,"Alegreya T",Georgia,serif);font-weight:var(--hw2,700);font-size:clamp(1.5rem,4.2vw,2.1rem);line-height:1.2;color:var(--sea-d);text-align:center;margin:36px auto 26px}
+#v-egrafes #per-h svg{display:none}#v-egrafes #per-h::before{display:none}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
@@ -2778,5 +2790,19 @@ window.addEventListener('load',function(){if(C.stp)stpNum()});
 <script>/* βελάκια-χαρακτήρες στα κουμπιά → εικονίδιο */(function(){function f(){[].forEach.call(document.querySelectorAll('[data-t="ui.ar.all"],[data-t="ui.pm.all"]'),function(a){var t=a.textContent,n=t.replace(/^\s*[←→]\s*|\s*[←→]\s*$/g,'');if(n!==t)a.textContent=n})}f();document.addEventListener('viewshow',f)})();</script>
 <script>/* λωρίδα Μητρόπολης: απόκρυψη από τη Διαχείριση */(function(){try{var C=JSON.parse(document.getElementById('site-content').textContent||'{}');if(C.nomb){var m=document.querySelector('.metbar');if(m)m.hidden=true}}catch(e){}})();</script>
 <script>/* ζουμ φωτογραφιών αρχικής: κλείσιμο από τη Διαχείριση · η φωτογραφία που έρχεται ξεκινά το ζουμ από την αρχή */(function(){var r=document.querySelector('.reel');if(!r)return;try{var C=JSON.parse(document.getElementById('site-content').textContent||'{}');r.classList.toggle('nokb',!!C.nokb)}catch(e){}if(!window.MutationObserver)return;new MutationObserver(function(L){L.forEach(function(m){var s=m.target;if(m.attributeName!=='class'||!s.classList||!s.classList.contains('slide'))return;var was=/(^|\s)on(\s|$)/.test(m.oldValue||''),is=s.classList.contains('on');if(is&&!was){var p=s.querySelector('.ph');if(p){p.style.animation='none';void p.offsetWidth;p.style.animation=''}}})}).observe(r,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})})();</script>
+<script>
+/* Κεφαλίδα που ακολουθεί + σύνδεσμοι ενοτήτων */
+(function(){var H=document.documentElement,top=document.querySelector('.top');if(!top)return;
+var L={'v-egrafes':[['#per-h','Περίοδοι'],['.regcontacts','Υπεύθυνοι'],['.reg h2','Οδηγίες αίτησης'],['#e-efodia h2','Εφόδια']],
+ 'v-kat':[['#k-orama h2','Το όραμα'],['#k-topothesia h2','Τοποθεσία'],['#k-egkatastaseis h2','Εγκαταστάσεις'],['#k-psyxagogia h2','Δραστηριότητες'],['#k-prosvasi h2','Πρόσβαση']]},bars={},lim=0,tk=0;
+Object.keys(L).forEach(function(id){var v=document.getElementById(id),h=v&&v.querySelector('.hero2');if(!h)return;var n=document.createElement('div');n.className='secnav';n.setAttribute('role','navigation');n.setAttribute('aria-label','Ενότητες της σελίδας');var i=document.createElement('div');i.className='sni';n.appendChild(i);
+ bars[id]=L[id].map(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.addEventListener('click',function(){var t=v.querySelector(x[0]);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-150,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});i.appendChild(b);return {b:b,s:x[0],v:v}});h.insertAdjacentElement('afterend',n)});
+function meas(){if(H.classList.contains('stk'))return;H.style.setProperty('--toph',top.offsetHeight+'px');lim=top.getBoundingClientRect().bottom+window.scrollY}
+function upd(){tk=0;meas();if(!H.classList.contains('mopen'))H.classList.toggle('stk',window.scrollY>lim+40);
+ var on=document.querySelector('.view.on'),B=on&&bars[on.id];if(!B)return;var cur=null;B.forEach(function(x){var t=x.v.querySelector(x.s),ok=t&&t.offsetParent!==null;x.b.hidden=!ok;if(ok&&t.getBoundingClientRect().top<200)cur=x});
+ B.forEach(function(x){var c=x===cur;if((x.b.getAttribute('aria-current')==='true')!==c){x.b.setAttribute('aria-current',c);if(c){var p=x.b.parentNode;p.scrollTo({left:x.b.offsetLeft-p.offsetLeft-20,behavior:'smooth'})}}})}
+function req(){if(!tk){tk=1;requestAnimationFrame(upd)}}
+window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',function(){H.classList.remove('stk');req()});document.addEventListener('viewshow',req);window.addEventListener('load',req);req()})();
+</script>
 </body>
 </html>
