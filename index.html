@@ -1585,11 +1585,18 @@ nav a{border-radius:10px}
 }
 
 @media (prefers-reduced-motion:reduce){[id^="v-pm-"] .album .th{transition:none}}
-/* Σύνδεσμοι προς τις ενότητες, στις μεγάλες σελίδες */
-.secnav{background:var(--sec1,#fff);padding:18px 0 0}
-.secnav .sni{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1200px;margin:0 auto;padding:2px 20px}
-.secnav button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:.94rem;font-weight:700;cursor:pointer;transition:border-color .2s,color .2s}
-.secnav button:hover{border-color:var(--sea-d);color:var(--sea-d)}
+/* Σύνδεσμοι ενοτήτων: ακολουθούν στην κορυφή της οθόνης, μόνο μέσα στη σελίδα τους */
+.secnav{position:sticky;top:0;z-index:15;margin-top:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;background:var(--sec1,#fff);transition:box-shadow .2s}
+.secnav.stuck{box-shadow:0 1px 0 var(--line),0 8px 20px rgba(22,50,58,.07)}
+.secnav .sni{position:relative;display:flex;justify-content:safe center;gap:8px;max-width:1200px;margin:0 auto;padding:2px 20px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.secnav .sni::-webkit-scrollbar{display:none}
+.secnav button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:.94rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.secnav button:hover{border-color:var(--sea-d)}
+.secnav button[aria-current=true]{background:var(--sea-d);border-color:var(--sea-d);color:#fff}
+.secnav button:focus-visible{outline-offset:-3px}
+@media (max-width:560px){.secnav{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}.secnav button{padding:0 14px;font-size:.9rem}}
+:is(#v-kat,#v-egrafes) :is(section,[id],h2){scroll-margin-top:76px}
+#v-kat .kmedia.sticky{top:88px}
 @media print{.secnav{display:none}}
 /* «Κατασκηνωτικές περίοδοι»: ίδιος τίτλος με τις υπόλοιπες ενότητες */
 #v-egrafes #per-h{display:block;font-family:var(--hfont,"Alegreya T",Georgia,serif);font-weight:var(--hw2,700);font-size:clamp(1.5rem,4.2vw,2.1rem);line-height:1.2;color:var(--sea-d);text-align:center;margin:36px auto 26px}
@@ -1803,7 +1810,7 @@ window.__STF=1;
 var views=document.querySelectorAll('.view'),links=document.querySelectorAll('nav a'),curV=null,T0=document.title;
 function viewFor(t){if(t==='polymesa')t='fotografies';if(t&&window.__NH&&window.__NH[t])t='';if(t&&/^arthro-\d+$/.test(t))return document.getElementById('v-arthro');return document.getElementById('v-'+(t||'arxiki'))||document.getElementById('v-arxiki')}
 function jump(y){var h=document.documentElement,sb=h.style.scrollBehavior;h.style.scrollBehavior='auto';getComputedStyle(h).scrollBehavior;window.scrollTo(0,y);h.style.scrollBehavior=sb}
-function secY(id){var el=id&&document.getElementById(id);return el?Math.round(el.getBoundingClientRect().top+window.scrollY):0}
+function secY(id){var el=id&&document.getElementById(id);if(!el)return 0;var v=el.closest('.view'),n=v&&v.querySelector('.secnav');/* χώρος για τη γραμμή με τους συνδέσμους ενοτήτων */return Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-(n?n.offsetHeight-36:0)))}
 /* Αλλαγή σελίδας: εμφανίζεται κατευθείαν στην κορυφή ή στην ενότητα (data-sec) που ζητήθηκε */
 function ttl(v){v=v||curV;if(!v||v.id==='v-arxiki')return T0;var h=v.querySelector('.hin h1')||v.querySelector('h1')||v.querySelector('h2');return (h?h.textContent.trim()+' · ':'')+T0}
 window.__ttl=function(){return ttl()};window.__T0=T0;
@@ -2779,15 +2786,22 @@ window.addEventListener('load',function(){if(C.stp)stpNum()});
 <script>/* λωρίδα Μητρόπολης: απόκρυψη από τη Διαχείριση */(function(){try{var C=JSON.parse(document.getElementById('site-content').textContent||'{}');if(C.nomb){var m=document.querySelector('.metbar');if(m)m.hidden=true}}catch(e){}})();</script>
 <script>/* ζουμ φωτογραφιών αρχικής: κλείσιμο από τη Διαχείριση · η φωτογραφία που έρχεται ξεκινά το ζουμ από την αρχή */(function(){var r=document.querySelector('.reel');if(!r)return;try{var C=JSON.parse(document.getElementById('site-content').textContent||'{}');r.classList.toggle('nokb',!!C.nokb)}catch(e){}if(!window.MutationObserver)return;new MutationObserver(function(L){L.forEach(function(m){var s=m.target;if(m.attributeName!=='class'||!s.classList||!s.classList.contains('slide'))return;var was=/(^|\s)on(\s|$)/.test(m.oldValue||''),is=s.classList.contains('on');if(is&&!was){var p=s.querySelector('.ph');if(p){p.style.animation='none';void p.offsetWidth;p.style.animation=''}}})}).observe(r,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})})();</script>
 <script>
-/* Σύνδεσμοι ενοτήτων στις μεγάλες σελίδες */
+/* Σύνδεσμοι ενοτήτων στις μεγάλες σελίδες: ακολουθούν και δείχνουν πού βρίσκεται ο επισκέπτης */
 (function(){
 var L={'v-egrafes':[['#per-h','Περίοδοι'],['.regcontacts','Υπεύθυνοι'],['.reg h2','Οδηγίες αίτησης'],['#e-efodia h2','Εφόδια']],
- 'v-kat':[['#k-orama h2','Το όραμα'],['#k-topothesia h2','Τοποθεσία'],['#k-egkatastaseis h2','Εγκαταστάσεις'],['#k-psyxagogia h2','Δραστηριότητες'],['#k-prosvasi h2','Πρόσβαση']]},B=[];
+ 'v-kat':[['#k-orama h2','Το όραμα'],['#k-topothesia h2','Τοποθεσία'],['#k-egkatastaseis h2','Εγκαταστάσεις'],['#k-psyxagogia h2','Δραστηριότητες'],['#k-prosvasi h2','Πρόσβαση']]},P={},tk=0;
+function calm(){return matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}
 Object.keys(L).forEach(function(id){var v=document.getElementById(id),h=v&&v.querySelector('.hero2');if(!h)return;var n=document.createElement('div');n.className='secnav';n.setAttribute('role','navigation');n.setAttribute('aria-label','Ενότητες της σελίδας');var i=document.createElement('div');i.className='sni';n.appendChild(i);
- L[id].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.addEventListener('click',function(){var t=v.querySelector(x[0]);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-32,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});i.appendChild(b);B.push({b:b,s:x[0],v:v})});h.insertAdjacentElement('afterend',n)});
-/* Κουμπί χωρίς ενότητα στη σελίδα δεν εμφανίζεται */
-function upd(){B.forEach(function(x){if(!x.v.classList.contains('on'))return;var t=x.v.querySelector(x.s);x.b.hidden=!(t&&t.offsetParent!==null)})}
-document.addEventListener('viewshow',function(){requestAnimationFrame(upd)});window.addEventListener('load',upd);upd()})();
+ P[id]={v:v,n:n,i:i,b:L[id].map(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.addEventListener('click',function(){var t=v.querySelector(x[0]);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-n.offsetHeight-20,behavior:calm()})});i.appendChild(b);return {b:b,s:x[0]}})};h.insertAdjacentElement('afterend',n)});
+function upd(){tk=0;var on=document.querySelector('.view.on'),p=on&&P[on.id];if(!p)return;
+ var r=p.n.getBoundingClientRect(),line=r.height+40,end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2,cur=null;
+ p.n.classList.toggle('stuck',r.top<=0);
+ p.b.forEach(function(x){var t=p.v.querySelector(x.s),ok=!!(t&&t.offsetParent!==null);x.b.hidden=!ok;if(ok&&(t.getBoundingClientRect().top<=line||end))cur=x});
+ p.b.forEach(function(x){var c=x===cur;if((x.b.getAttribute('aria-current')==='true')===c)return;if(!c){x.b.removeAttribute('aria-current');return}
+  x.b.setAttribute('aria-current','true');p.i.scrollTo({left:x.b.offsetLeft-(p.i.clientWidth-x.b.offsetWidth)/2,behavior:calm()})});
+ if(!cur&&p.i.scrollLeft)p.i.scrollTo({left:0,behavior:'instant'})}
+function req(){if(!tk){tk=1;requestAnimationFrame(upd)}}
+window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);document.addEventListener('viewshow',req);window.addEventListener('load',req);req()})();
 </script>
 </body>
 </html>
