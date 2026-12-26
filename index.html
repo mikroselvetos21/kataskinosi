@@ -68,7 +68,16 @@ document.addEventListener('DOMContentLoaded',U.fix);
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/hero.jpg" as="image" data-img="hero">
+<!-- Φωτογραφίες του σχεδίου: αρχεία στον φάκελο assets/ (ανεβαίνει στο GitHub δίπλα στο index.html) -->
+<style id="pics">:root{--hero:url("assets/hero.jpg");--p0898:url("assets/p0898.webp");--p0064:url("assets/p0064.webp");--p0028:url("assets/p0028.webp");--p0065:url("assets/p0065.webp");}</style>
+<script>document.documentElement.classList.add('pics')</script>
+<script>
+/* Πρώτα η φωτογραφία που φαίνεται πρώτη: στην Αρχική η 1η του καρουζέλ, στις άλλες σελίδες το φόντο της επικεφαλίδας.
+   Η διεύθυνση διαβάζεται από το <style id="pics">, που το γράφει η Διαχείριση. ar0 = άνοιγμα στην Αρχική: η φωτογραφία δεν περιμένει την υπόλοιπη σελίδα. */
+(function(){var H=document.documentElement,k=window.__U?__U.key():'',ar=!k||k==='arxiki',m=getComputedStyle(H).getPropertyValue(ar?'--p0898':'--hero').match(/url\(["']?([^"')]+)/);
+if(ar){H.classList.add('ar0','arw');setTimeout(function(){H.classList.remove('arw')},5000)}/* arw: ο τίτλος και τα κουμπιά περιμένουν τη φωτογραφία, το πολύ 5 δευτερόλεπτα */
+if(m&&!/^(data|blob):/.test(m[1])){var l=document.createElement('link');l.rel='preload';l.as='image';if(ar)l.setAttribute('fetchpriority','high');l.href=m[1];document.head.appendChild(l)}})();
+</script>
 <meta name="theme-color" content="#ffffff">
 <script>document.documentElement.classList.add('fx');setTimeout(function(){document.documentElement.classList.add('fx-ready')},3000)</script>
 <style>
@@ -377,7 +386,11 @@ footer.site-f::before{content:"";position:absolute;left:0;right:0;top:-29px;heig
 @keyframes pageIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.metbar{animation:none;opacity:1}}
 /* Fade: κάθε στοιχείο εμφανίζεται από το μηδέν όποτε μπαίνει στην οθόνη — σε όλες τις σελίδες εκτός από τις Εγγραφές */
-.fx:not(.fx-ready) main,.fx:not(.fx-ready) footer.site-f{opacity:0}
+.fx:not(.fx-ready):not(.ar0) main,.fx:not(.fx-ready) footer.site-f{opacity:0}
+.ar0.fx:not(.fx-ready) main .view>:not(.reel),.ar0.fx:not(.fx-ready) .reel>:not(.stage){opacity:0}
+.ar0.arw .view>.reel>:not(.stage):not(.sr){visibility:hidden;animation:none}
+.ar0.fx .reel>.stage{animation:fxIn .6s ease backwards}
+.ar0 .view>.reel.fade>.stage{opacity:1;animation:fxIn .6s ease backwards}
 .fade:not(.in){opacity:0}
 .fade.in{animation:fxIn .9s cubic-bezier(.2,0,.5,1) backwards}
 @keyframes fxIn{from{opacity:0}to{opacity:1}}
@@ -1744,6 +1757,9 @@ window.PHF=function(k,y,d){var t=PH(k);if(!y)t=t.replace(/\s*(του\s+)?\{ΕΤ�
 <!-- Κάθε φωτογραφία είναι ένα <figure class="slide">: η εικόνα (img class="ph") και η λεζάντα της (τίτλος .ct, υπότιτλος .cs) -->
 <div class="stage" id="reel">
 <figure class="slide on"><div class="ph" role="img" aria-label="Ηλιοβασίλεμα πάνω από τις κορυφές των βουνών γύρω από την Κατασκήνωση" style="background-image:var(--p0898)"></div><figcaption><span class="ct" data-t="arxiki.tfvo0p3" data-tt="t">Κατασκήνωση «ΘΑΒΩΡ»</span><span class="cs" data-t="arxiki.t1llwc9a" data-tt="t">Ιερά Μητρόπολις Αργολίδος · Όρος Φαρμακάς, 1.050 μ.</span></figcaption></figure>
+<script>/* 1η φωτογραφία: φαίνεται μόλις κατέβει ολόκληρη· ως τότε το απαλό φόντο. Αν αποτύχει, την ξαναζητά ο κώδικας «Φόρτωση φωτογραφιών-φόντων» */
+(function(){if(!document.documentElement.classList.contains('ar0'))return;var p=document.querySelector('.reel .slide.on div.ph[style]'),m=p&&getComputedStyle(p).backgroundImage.match(/url\("([^"]+)"\)/);if(!m)return;
+var i=new Image();function ok(){p.__in=1;p.classList.remove('lz');document.documentElement.classList.remove('arw')}i.src=m[1];if(i.complete&&i.naturalWidth)ok();else{p.classList.add('lz');i.onload=ok}})()</script>
 <figure class="slide"><div class="ph" role="img" aria-label="Οι αθλητικοί χώροι της Κατασκήνωσης μέσα στο ελατοδάσος, από ψηλά" style="background-image:var(--p0064)"></div><figcaption><span class="ct" data-t="arxiki.t1ppo3gq" data-tt="t">Στην καρδιά του ελατοδάσους</span><span class="cs" data-t="arxiki.txx4d4e" data-tt="t">Δροσερά πρωινά και καθαρός αέρας, μακριά από τη ζέστη της πόλης</span></figcaption></figure>
 <figure class="slide"><div class="ph" role="img" aria-label="Παιδιά παίζουν ποδόσφαιρο, μπάσκετ και βόλεϊ στα γήπεδα της Κατασκήνωσης" style="background-image:var(--p0028)"></div><figcaption><span class="ct" data-t="arxiki.t735xeu" data-tt="t">Παίζοντας μαθαίνουμε τη ζωή</span><span class="cs" data-t="arxiki.tget841" data-tt="t">Αθλήματα, παιχνίδια, θέατρο και μουσικές βραδιές</span></figcaption></figure>
 <figure class="slide"><div class="ph tmpf" style="background-image:var(--p0064)"></div><figcaption><span class="ct" data-t="arxiki.t1yc8x77" data-tt="t">Με πίστη και αδελφοσύνη</span><span class="cs" data-t="arxiki.t1num31w" data-tt="t">Η Θεία Λειτουργία στον Ιερό Ναό Αγίας Παρασκευής της Κατασκήνωσης</span></figcaption></figure>
@@ -2373,14 +2389,14 @@ function check(){
  groups.forEach(function(g){
   var top=Infinity,bot=-Infinity,anyIn=false,allIn=true;
   g.m.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<top)top=r.top;if(r.bottom>bot)bot=r.bottom;if(el.classList.contains('in'))anyIn=true;else allIn=false});
-  if(anyIn&&(bot<=0||top>=vh)){g.m.forEach(function(el){el.classList.remove('in');el.style.animationDelay=''});return}
+  if(anyIn&&(bot<=0||top>=vh)){if(g.m[0].classList.contains('reel'))H.classList.remove('ar0');g.m.forEach(function(el){el.classList.remove('in');el.style.animationDelay=''});return}
   if(!allIn&&(top<vh-M||end&&top<vh)&&bot>M){var d=Math.min(n++,5)*0.15+'s';g.m.forEach(function(el){if(!el.classList.contains('in')){el.style.animationDelay=d;el.classList.add('in')}})}
  });
 }
 function sched(){if(!raf)raf=requestAnimationFrame(check)}
 function relayout(){dirty=true;sched()}
 function enter(v){
- if(!v||v===cur)return;cur=v;
+ if(!v||v===cur)return;if(cur||v.id!=='v-arxiki')H.classList.remove('ar0');cur=v;
  els.forEach(function(el){el.classList.remove('fade','in');el.style.animationDelay=''});
  els=collect(v);
  els.forEach(function(el){el.classList.add('fade')});
@@ -2416,13 +2432,13 @@ function urlOf(el,ps){var m=(getComputedStyle(el,ps||null).backgroundImage||'').
 function ensure(el){if(el.__ph)return el.__ph;
  var lz=el.classList.contains('lz');if(lz)el.classList.remove('lz');var u=urlOf(el);if(lz&&u)el.classList.add('lz');
  if(!u)return Promise.resolve(true);
- return el.__ph=load(u).then(function(ok){if(ok&&ok!==u&&urlOfNow(el,u))el.style.backgroundImage='url("'+ok+'")';el.classList.remove('lz');if(!ok)el.__ph=null;return !!ok})}
+ return el.__ph=load(u).then(function(ok){if(ok&&ok!==u&&urlOfNow(el,u))el.style.backgroundImage='url("'+ok+'")';el.classList.remove('lz');if(!ok)el.__ph=null;else if(el===slides[0])H.classList.remove('arw');return !!ok})}
 /* μην αλλάξεις φόντο που στο μεταξύ άλλαξε */
 function urlOfNow(el,u){var lz=el.classList.contains('lz');el.classList.remove('lz');var n=urlOf(el);if(lz)el.classList.add('lz');return n===u}
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
  var c=e.target.closest('.car,.sidecar');ensure(e.target).then(function(){if(c)arr(Q,c).forEach(ensure)})})},{rootMargin:'500px 0px'}):null;
 var slides=arr('.reel .slide').map(function(s){return s.querySelector('div.ph[style]')});
-if(io&&window.Promise)arr(Q).forEach(function(el){el.classList.add('lz')});
+if(io&&window.Promise)arr(Q).forEach(function(el){if(!el.__in)el.classList.add('lz')});
 window.__phReady=function(i){var p=slides[i];return !p||!p.classList.contains('lz')&&p.__ok!==false};
 window.__phWant=function(i){var p=slides[i];return p?ensure(p).then(function(ok){p.__ok=ok;return ok}):Promise.resolve(true)};
 function reel(){var i=0;(function n(){if(i>=slides.length)return;__phWant(i++).then(n)})()}
@@ -2458,9 +2474,6 @@ document.addEventListener('viewshow',sweep);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sweep);else sweep();
 })();
 </script>
-<!-- Φωτογραφίες του σχεδίου: αρχεία στον φάκελο assets/ (ανεβαίνει στο GitHub δίπλα στο index.html) -->
-<style id="pics">:root{--hero:url("assets/hero.jpg");--p0898:url("assets/p0898.webp");--p0064:url("assets/p0064.webp");--p0028:url("assets/p0028.webp");--p0065:url("assets/p0065.webp");}</style>
-<script>document.documentElement.classList.add('pics')</script>
 
 <script>
 /* Λίστα εφοδίων «για τη βαλίτσα»: ο γονέας τσεκάρει ό,τι έβαλε (τα τικ μένουν στη δική του συσκευή) και μπορεί να εκτυπώσει καθαρή λίστα */
