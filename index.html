@@ -1648,6 +1648,19 @@ nav a{border-radius:10px}
  .sidewrap .sidecar{margin:-16px -20px -40px;padding:16px 0 40px;border-radius:0;overflow-x:auto;overflow-y:hidden}
  .sidewrap .sidecar .side{flex:0 0 calc(100% - 40px);margin:0 20px;border-radius:14px;scroll-snap-align:center}
 }
+/* «Η Κατασκήνωση» στο κινητό: τα καρουζέλ σαν πολαρόιντ, ίδια με το «Γιατί ΘΑΒΩΡ» της Αρχικής (λευκό περίγραμμα, λίγο γερμένα, σκιά).
+   Η κλίση ακολουθεί τη φωτογραφία (data-k, μπαίνει από το script των καρουζέλ), ώστε να μην αλλάζει στον συνεχή κύκλο */
+@media (max-width:860px){
+ #v-kat .rw:has(>.car>.kslide){display:flow-root;min-width:0}
+ #v-kat .kmedia>.rw:has(>.car>.kslide){width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+ #v-kat .rw>.car:has(>.kslide){margin:-16px -20px -40px;padding:16px 0 40px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+ #v-kat .car>.kslide{flex:0 0 calc(100% - 40px);margin:0 20px;scroll-snap-align:center;border:6px solid #fff;border-radius:14px;box-shadow:0 2px 4px rgba(22,50,58,.06),0 12px 26px rgba(22,50,58,.14);transform:rotate(-1.5deg)}
+ #v-kat .car>.kslide:is([data-k="2"],[data-k="3"]),#v-kat .kcar>.kslide:is(:nth-child(4n+2),:nth-child(4n+3)){transform:rotate(1.5deg)}
+ #v-kat .car>.kslide[data-k="4"],#v-kat .kcar>.kslide:nth-child(4n+4){transform:rotate(-1.2deg)}
+ /* ό,τι ακολουθεί μένει πάνω από τον χώρο της σκιάς, για να πατιέται κανονικά */
+ #v-kat .rw:has(>.car>.kslide)~*{position:relative;z-index:1}
+ #v-kat .kmedia>.rw+.maplink{margin-top:26px}
+}
 /* Εγγραφές: ίδιο, μεγαλύτερο κενό ανάμεσα στις ενότητες (--eg) και μικρότερο στα υποθέματα (--es) */
 #v-egrafes{--eg:104px;--es:64px}
 @media (max-width:700px){#v-egrafes{--eg:76px;--es:52px}}
@@ -2074,6 +2087,7 @@ if(TOS.length)bx.appendChild(ea);bx.appendChild(cb);msg.appendChild(bx);btn.disa
 (function(){
 document.querySelectorAll('.car:not(.kcar)').forEach(function(t){
 var items=[].slice.call(t.children),n=items.length;if(n<2)return;
+items.forEach(function(e,i){if(e.classList.contains('kslide'))e.setAttribute('data-k',i%4+1)});
 var pre=items.map(function(e){var c=e.cloneNode(true);c.setAttribute('aria-hidden','true');return c}),post=items.map(function(e){var c=e.cloneNode(true);c.setAttribute('aria-hidden','true');return c}),ready=false,setW=0,step=0,tm;
 pre.forEach(function(c){t.insertBefore(c,items[0])});post.forEach(function(c){t.appendChild(c)});
 function pos(el){return el.getBoundingClientRect().left-t.getBoundingClientRect().left+t.scrollLeft}
