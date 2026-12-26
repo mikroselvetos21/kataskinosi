@@ -1636,6 +1636,21 @@ nav a{border-radius:10px}
 .view .cmap .mapbtns .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 12px;font-size:.88rem;white-space:nowrap;box-sizing:border-box}
 @media (max-width:1000px){.mapbtns{flex-direction:column}}
 @media (max-width:800px){.maps2{grid-template-rows:auto auto}.contact .maps2 .mapbox+.mapbox{min-height:400px}}
+/* Εγγραφές στο κινητό: τα βήματα και οι κατηγορίες εφοδίων ανοίγουν με ένα πάτημα στον τίτλο τους */
+.acc-b{display:none}
+@media screen and (max-width:700px){
+ .acc-h{position:relative;padding-right:34px}
+ .acc-h::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:700;line-height:1;color:var(--sea-d);pointer-events:none}
+ .acc.open>.acc-h::after{content:"\2212"}
+ .acc-b{display:block;position:absolute;inset:-14px -16px;width:auto;margin:0;padding:0;border:0;border-radius:18px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .acc-b:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+ .acc:not(.open)>:not(.acc-h){display:none!important}
+ #v-egrafes .acc:not(.open)>.acc-h>:is(h3,h4){margin-bottom:0;margin-top:0}
+ .kitc.acc{margin-bottom:12px;padding:16px 18px}
+ .kitc.acc>.acc-h{min-height:28px}
+ .steps .step{padding-bottom:12px}
+ .steps .sn{pointer-events:none}
+}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
@@ -2905,6 +2920,16 @@ function upd(){tk=0;var on=document.querySelector('.view.on'),p=on&&P[on.id];if(
  if(!cur&&p.i.scrollLeft)p.i.scrollTo({left:0,behavior:'instant'})}
 function req(){if(!tk){tk=1;requestAnimationFrame(upd)}}
 window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);document.addEventListener('viewshow',req);window.addEventListener('load',req);req()})();
+</script>
+<script>
+/* Εγγραφές στο κινητό: βήματα και εφόδια κλειστά, ανοίγουν από τον τίτλο. Στα «Κείμενα» της Διαχείρισης και στην εκτύπωση μένουν ανοιχτά */
+(function(){if(document.documentElement.classList.contains('txedit'))return;
+function run(){[].forEach.call(document.querySelectorAll('#v-egrafes .steps .sbody,#v-egrafes .kit .kitc'),function(b,i){
+ var h=b.querySelector('h3,h4');if(!h||b.classList.contains('acc')||!h.nextElementSibling)return;
+ var w=document.createElement('div'),t=document.createElement('button');w.className='acc-h';h.parentNode.insertBefore(w,h);w.appendChild(h);
+ if(!h.id)h.id='acc-'+i;t.type='button';t.className='acc-b';t.setAttribute('aria-labelledby',h.id);t.setAttribute('aria-expanded','false');w.appendChild(t);b.classList.add('acc');
+ t.addEventListener('click',function(){t.setAttribute('aria-expanded',b.classList.toggle('open')?'true':'false')})})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 </script>
 </body>
 </html>
