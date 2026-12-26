@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow" data-noidx>
-<meta name="site-urls" content="{&quot;kat&quot;:&quot;kataskinosi/&quot;,&quot;egrafes&quot;:&quot;eggrafes/&quot;,&quot;fotografies&quot;:&quot;fotografies/&quot;,&quot;nea&quot;:&quot;nea/&quot;,&quot;epikoinonia&quot;:&quot;epikoinonia/&quot;,&quot;gdpr&quot;:&quot;gdpr/&quot;,&quot;pm-1&quot;:&quot;fotografies/1/&quot;,&quot;pm-2&quot;:&quot;fotografies/2/&quot;,&quot;pm-3&quot;:&quot;fotografies/3/&quot;,&quot;pm-4&quot;:&quot;fotografies/4/&quot;,&quot;pm-5&quot;:&quot;fotografies/5/&quot;,&quot;pm-6&quot;:&quot;fotografies/6/&quot;}">
+<meta name="site-urls" content="{&quot;kat&quot;:&quot;kataskinosi&quot;,&quot;egrafes&quot;:&quot;eggrafes&quot;,&quot;fotografies&quot;:&quot;fotografies&quot;,&quot;nea&quot;:&quot;nea&quot;,&quot;epikoinonia&quot;:&quot;epikoinonia&quot;,&quot;gdpr&quot;:&quot;gdpr&quot;,&quot;pm-1&quot;:&quot;fotografies/1&quot;,&quot;pm-2&quot;:&quot;fotografies/2&quot;,&quot;pm-3&quot;:&quot;fotografies/3&quot;,&quot;pm-4&quot;:&quot;fotografies/4&quot;,&quot;pm-5&quot;:&quot;fotografies/5&quot;,&quot;pm-6&quot;:&quot;fotografies/6&quot;}">
 <script>
-/* ===== Χωριστή διεύθυνση για κάθε σελίδα (π.χ. /eggrafes/, /nea/123.html) =====
+/* ===== Χωριστή διεύθυνση για κάθε σελίδα (π.χ. /eggrafes, /nea/123.html) =====
    Τις σελίδες και τη λίστα τους (site-urls, εδώ πάνω) τις γράφει η Διαχείριση στη «Δημοσίευση στο site».
    Όσο η λίστα είναι άδεια (ή στην προεπισκόπηση), το site δουλεύει με τις παλιές διευθύνσεις #...
    Οι παλιές διευθύνσεις (#egrafes, #arthro-123) δουλεύουν πάντα: μετατρέπονται στις νέες. */
 (function(){
 var M={},V={},k;try{M=JSON.parse(document.querySelector('meta[name="site-urls"]').content||'{}')}catch(e){}
-for(k in M)V[M[k]]=k;
+for(k in M)V[M[k].replace(/\/$/,'')]=k;/* site-urls: χωρίς κάθετο στο τέλος */
 var U=window.__U={on:/^https?:$/.test(location.protocol)&&Object.keys(M).length>0},b=document.querySelector('base'),L=location,last;
 var root=U.root=b?b.href:L.href.split(/[?#]/)[0].replace(/[^\/]*$/,'');
 function norm(t){t=t==='polymesa'?'fotografies':t;return t==='arxiki'?'':t||''}
 function known(t){return !!M[t]||/^arthro-\d+$/.test(t)}
 U.url=function(t){t=norm(t);return !U.on?'#'+t:!t?root:M[t]?root+M[t]:/^arthro-\d+$/.test(t)?root+'nea/'+t.slice(7)+'.html':root+'#'+t};
-U.key=function(){if(!U.on)return L.hash.slice(1);var p=L.href.split(/[?#]/)[0].slice(root.length),m=p.match(/^nea\/(\d+)(?:\.html)?$/);return m?'arthro-'+m[1]:V[p]||V[p+'/']||V[p.replace(/index\.html$/,'')]||L.hash.slice(1)};
+U.key=function(){if(!U.on)return L.hash.slice(1);var p=L.href.split(/[?#]/)[0].slice(root.length),m=p.match(/^nea\/(\d+)(?:\.html)?$/);return m?'arthro-'+m[1]:V[p.replace(/(^|\/)index\.html$/,'').replace(/\.html$/,'').replace(/\/$/,'')]||L.hash.slice(1)};
 /* το «κλειδί» ενός συνδέσμου (#egrafes → egrafes), και αφού ο σύνδεσμος πάρει την κανονική του διεύθυνση */
 U.k=function(a){return a.getAttribute('data-k')||(a.getAttribute('href')||'#').slice(1)};
 U.sel=function(t){return ':is([href="#'+t+'"],[data-k="'+t+'"])'};
@@ -27,6 +27,8 @@ if(!b){b=document.createElement('base');b.href=root;document.head.insertBefore(b
 function fire(){try{window.dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}}
 function old(){var t=norm(L.hash.slice(1));if(known(t)&&L.href.split(/[?#]/)[0].slice(root.length).replace('index.html','')==='')try{history.replaceState(history.state,'',U.url(t).replace(/$/,L.search))}catch(e){}}
 old();last=U.key();
+/* /eggrafes/ ή /eggrafes.html → /eggrafes */
+if(last&&known(last)&&L.href.split(/[?#]/)[0]!==U.url(last))try{history.replaceState(history.state,'',U.url(last)+L.search+L.hash)}catch(e){}
 window.addEventListener('hashchange',function(){old();last=U.key()});
 window.addEventListener('popstate',function(){old();if(U.key()!==last){last=U.key();setTimeout(fire,0)}});
 U.go=function(t,rep){try{history[rep?'replaceState':'pushState'](null,'',U.url(t))}catch(e){}last=U.key();setTimeout(fire,0)};
