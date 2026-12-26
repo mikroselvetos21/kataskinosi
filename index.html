@@ -3,6 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow" data-noidx>
+<meta name="site-urls" content="{&quot;kat&quot;:&quot;kataskinosi/&quot;,&quot;egrafes&quot;:&quot;eggrafes/&quot;,&quot;fotografies&quot;:&quot;fotografies/&quot;,&quot;nea&quot;:&quot;nea/&quot;,&quot;epikoinonia&quot;:&quot;epikoinonia/&quot;,&quot;gdpr&quot;:&quot;gdpr/&quot;,&quot;pm-1&quot;:&quot;fotografies/1/&quot;,&quot;pm-2&quot;:&quot;fotografies/2/&quot;,&quot;pm-3&quot;:&quot;fotografies/3/&quot;,&quot;pm-4&quot;:&quot;fotografies/4/&quot;,&quot;pm-5&quot;:&quot;fotografies/5/&quot;,&quot;pm-6&quot;:&quot;fotografies/6/&quot;}">
+<script>
+/* ===== Χωριστή διεύθυνση για κάθε σελίδα (π.χ. /eggrafes/, /nea/123.html) =====
+   Τις σελίδες και τη λίστα τους (site-urls, εδώ πάνω) τις γράφει η Διαχείριση στη «Δημοσίευση στο site».
+   Όσο η λίστα είναι άδεια (ή στην προεπισκόπηση), το site δουλεύει με τις παλιές διευθύνσεις #...
+   Οι παλιές διευθύνσεις (#egrafes, #arthro-123) δουλεύουν πάντα: μετατρέπονται στις νέες. */
+(function(){
+var M={},V={},k;try{M=JSON.parse(document.querySelector('meta[name="site-urls"]').content||'{}')}catch(e){}
+for(k in M)V[M[k]]=k;
+var U=window.__U={on:/^https?:$/.test(location.protocol)&&Object.keys(M).length>0},b=document.querySelector('base'),L=location,last;
+var root=U.root=b?b.href:L.href.split(/[?#]/)[0].replace(/[^\/]*$/,'');
+function norm(t){t=t==='polymesa'?'fotografies':t;return t==='arxiki'?'':t||''}
+function known(t){return !!M[t]||/^arthro-\d+$/.test(t)}
+U.url=function(t){t=norm(t);return !U.on?'#'+t:!t?root:M[t]?root+M[t]:/^arthro-\d+$/.test(t)?root+'nea/'+t.slice(7)+'.html':root+'#'+t};
+U.key=function(){if(!U.on)return L.hash.slice(1);var p=L.href.split(/[?#]/)[0].slice(root.length),m=p.match(/^nea\/(\d+)(?:\.html)?$/);return m?'arthro-'+m[1]:V[p]||V[p+'/']||V[p.replace(/index\.html$/,'')]||L.hash.slice(1)};
+/* το «κλειδί» ενός συνδέσμου (#egrafes → egrafes), και αφού ο σύνδεσμος πάρει την κανονική του διεύθυνση */
+U.k=function(a){return a.getAttribute('data-k')||(a.getAttribute('href')||'#').slice(1)};
+U.sel=function(t){return ':is([href="#'+t+'"],[data-k="'+t+'"])'};
+U.fix=U.go=function(){};
+if(!U.on)return;
+if(!b){b=document.createElement('base');b.href=root;document.head.insertBefore(b,document.head.firstChild)}
+function fire(){try{window.dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}}
+function old(){var t=norm(L.hash.slice(1));if(known(t)&&L.href.split(/[?#]/)[0].slice(root.length).replace('index.html','')==='')try{history.replaceState(history.state,'',U.url(t).replace(/$/,L.search))}catch(e){}}
+old();last=U.key();
+window.addEventListener('hashchange',function(){old();last=U.key()});
+window.addEventListener('popstate',function(){old();if(U.key()!==last){last=U.key();setTimeout(fire,0)}});
+U.go=function(t,rep){try{history[rep?'replaceState':'pushState'](null,'',U.url(t))}catch(e){}last=U.key();setTimeout(fire,0)};
+U.fix=function(){[].forEach.call(document.querySelectorAll('a[data-go][href^="#"]'),function(a){var t=a.getAttribute('href').slice(1);if(t&&U.url(t).indexOf('#')<0){a.setAttribute('data-k',t);a.setAttribute('href',U.url(t))}})};
+/* canonical και og:url της σελίδας που φαίνεται */
+var host=null;
+document.addEventListener('viewshow',function(){var c=document.querySelector('link[rel="canonical"]'),g=document.querySelector('meta[property="og:url"]'),u=U.url(U.key()).split('#')[0].slice(root.length);
+ if(host===null){var h=c?c.getAttribute('href'):'';host=h.slice(-u.length)===u&&u?h.slice(0,-u.length):(h.match(/^https?:\/\/[^\/]+\/(?:[^\/.]+\/)?$/)?h:root);}
+ if(c)c.setAttribute('href',host+u);if(g)g.setAttribute('content',host+u);setTimeout(U.fix,0)});
+/* σύνδεσμοι μέσα στη σελίδα που δεν είναι αλλαγή σελίδας (#κάτι): μένουν στην ίδια διεύθυνση */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]:not([data-go])');if(!a||e.defaultPrevented)return;e.preventDefault();var x=document.getElementById(a.getAttribute('href').slice(1));if(x)x.scrollIntoView()});
+document.addEventListener('DOMContentLoaded',U.fix);
+})();
+</script>
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-d0="Κατασκήνωση Ι.Μ. Αργολίδος ΘΑΒΩΡ">Κατασκήνωση Ι. Μ. Αργολίδος ΘΑΒΩΡ</title>
@@ -1785,13 +1823,13 @@ function gtag(){window.dataLayer.push(arguments)}
 function info(){
  var v=document.querySelector('.view.on');if(!v)return null;
  var id=v.id.slice(2),path=id==='arxiki'?'':id,title;
- if(id==='arthro'){var m=location.hash.match(/^#arthro-(\d+)$/);path='arthro-'+(m?m[1]:'');title=document.title.split(' · ')[0]}
+ if(id==='arthro'){var m=__U.key().match(/^arthro-(\d+)$/);path='arthro-'+(m?m[1]:'');title=document.title.split(' · ')[0]}
  else{var h=v.querySelector('.hin h1')||v.querySelector('h1');title=id==='arxiki'?'Αρχική':(h?h.textContent.trim():id)}
  return {path:path,title:title};
 }
 function pv(){
  if(!on)return;var x=info();if(!x||x.path===last)return;last=x.path;
- gtag('event','page_view',{page_title:x.title,page_location:location.origin+location.pathname.replace(/[^\/]*$/,'')+x.path});
+ gtag('event','page_view',{page_title:x.title,page_location:__U.on?__U.url(x.path):location.origin+location.pathname.replace(/[^\/]*$/,'')+x.path});
 }
 function start(){
  if(preview)return;on=true;window['ga-disable-'+GA]=false;last=null;
@@ -1865,27 +1903,29 @@ function secY(id){var el=id&&document.getElementById(id);if(!el)return 0;var v=e
 function ttl(v){v=v||curV;if(!v||v.id==='v-arxiki')return T0;var h=v.querySelector('.hin h1')||v.querySelector('h1')||v.querySelector('h2');return (h?h.textContent.trim()+' · ':'')+T0}
 window.__ttl=function(){return ttl()};window.__T0=T0;
 var POS={},curK=null,FWD=0;
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){FWD=1;clearTimeout(FWD.t);setTimeout(function(){FWD=0},900)}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"],a[data-k]');if(a){FWD=1;clearTimeout(FWD.t);setTimeout(function(){FWD=0},900)}},true);
 function show(t,sec,back){
  var v=viewFor(t);
  if(v===curV){if(sec)jump(secY(sec));return}
  if(curV&&curK!=null)POS[curK]=window.scrollY;curK=t||'arxiki';
  curV=v;if(v.id!=='v-arthro')document.title=ttl(v);
  [].forEach.call(document.querySelectorAll('.view'),function(x){x.classList.toggle('on',x===v)});
- [].forEach.call(document.querySelectorAll('nav a'),function(a){var k=(a.getAttribute('href')||'#').slice(1)||'arxiki';var id=v.id.slice(2),par={'arthro':'nea','pm-1':'fotografies','pm-2':'fotografies','pm-3':'fotografies','pm-4':'fotografies','pm-5':'fotografies','pm-6':'fotografies'};a.setAttribute('aria-current',(k===id||(par[id]||(/^pm-/.test(id)?'fotografies':''))===k&&a.parentNode.className!=='sub')?'page':'false')});
+ [].forEach.call(document.querySelectorAll('nav a'),function(a){var k=__U.k(a)||'arxiki';var id=v.id.slice(2),par={'arthro':'nea','pm-1':'fotografies','pm-2':'fotografies','pm-3':'fotografies','pm-4':'fotografies','pm-5':'fotografies','pm-6':'fotografies'};a.setAttribute('aria-current',(k===id||(par[id]||(/^pm-/.test(id)?'fotografies':''))===k&&a.parentNode.className!=='sub')?'page':'false')});
  jump(secY(sec));
  document.dispatchEvent(new CustomEvent('viewshow',{detail:v}));
  var py=back&&!sec?POS[curK]:null;if(py>0){jump(py);setTimeout(function(){if(curV===v)jump(py)},120)}
 }
 document.addEventListener('click',function(e){
  var a=e.target.closest('[data-go]');if(!a)return;
- e.preventDefault();var t=a.getAttribute('href').slice(1),sec=a.getAttribute('data-sec');
+ if(__U.on&&(e.ctrlKey||e.metaKey||e.shiftKey))return;
+ e.preventDefault();var t=__U.k(a),sec=a.getAttribute('data-sec');
  if(viewFor(t)===curV){window.scrollTo({top:secY(sec),behavior:'smooth'});return}
- try{if(history.state&&history.state.ov){history.replaceState(null,'',location.href);location.replace('#'+t)}else location.hash=t}catch(x){}
+ if(__U.on)__U.go(t,history.state&&history.state.ov);
+ else try{if(history.state&&history.state.ov){history.replaceState(null,'',location.href);location.replace('#'+t)}else location.hash=t}catch(x){}
  show(t,sec);
 });
-window.addEventListener('hashchange',function(){var b=!FWD;FWD=0;show(location.hash.slice(1),null,b)});
-show(location.hash.slice(1));
+window.addEventListener('hashchange',function(){var b=!FWD;FWD=0;show(__U.key(),null,b)});
+show(__U.key());
 /* Footer: οι σφραγίδες της Κατασκήνωσης και της Μητρόπολης (ίδιες εικόνες με την κεφαλίδα) και κουμπί επιστροφής στην κορυφή */
 (function(){var fs=document.querySelector('.fseal'),hs=document.querySelector('.top .logo img')||document.querySelector('.seal img');if(fs&&hs&&!fs.firstChild){var im=hs.cloneNode(false);im.alt='';fs.appendChild(im)}
  var fm=document.querySelector('.fmet'),ms=document.querySelector('.top .seal img');if(fm&&ms&&!fm.firstChild){var m2=ms.cloneNode(false);m2.alt='';fm.appendChild(m2)}
@@ -2206,7 +2246,7 @@ function news(){
  /* Στο κινητό οι αναρτήσεις φαίνονται ως λίστα: το είδος (Ανακοίνωση, Άρθρο, Νέα) μπαίνει πάνω από τον τίτλο */
  [].forEach.call(document.querySelectorAll('.artcard'),function(c){var t=c.getAttribute('data-type'),b=c.querySelector('.artbody');if(t&&b&&!b.querySelector('.hnt')){var x=document.createElement('span');x.className='hnt';x.textContent=t;b.insertBefore(x,b.firstChild)}})})();
 /* Κοινοποίηση άρθρου: στο κινητό ανοίγει το μενού κοινοποίησης της συσκευής· στον υπολογιστή εμφανίζονται κουμπιά για Viber, WhatsApp, Facebook, email και αντιγραφή συνδέσμου */
-function shareURL(id){return location.href.split('#')[0].replace(/[^\/]*$/,'')+'nea/'+encodeURIComponent(id)+'.html'}
+function shareURL(id){return __U.root+'nea/'+encodeURIComponent(id)+'.html'}
 function shareBox(a){var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
  u=shareURL(a.id),t=a.title||document.title,ut=encodeURIComponent(t+' '+u);
  if(navigator.share)return '<div class="pshare"><button type="button" class="rbtn ghostd" data-share="'+esc(a.id)+'">'+SV+'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Κοινοποίηση</button><span class="pshare-m" role="status" aria-live="polite"></span></div>';
@@ -2273,7 +2313,7 @@ function albums(){
 }
 news();albums();
 var cur=null;
-function route(){var m=location.hash.match(/^#arthro-(\d+)$/),on=document.getElementById('v-arthro').classList.contains('on');if(m&&on){if(cur!==m[1]){cur=m[1];article(cur)}}else{cur=null;var t2=window.__ttl?window.__ttl():T0;if(document.title!==t2)document.title=t2}}
+function route(){var m=__U.key().match(/^arthro-(\d+)$/),on=document.getElementById('v-arthro').classList.contains('on');if(m&&on){if(cur!==m[1]){cur=m[1];article(cur)}}else{cur=null;var t2=window.__ttl?window.__ttl():T0;if(document.title!==t2)document.title=t2}}
 document.addEventListener('viewshow',route);window.addEventListener('hashchange',route);route();
 })();
 /* Fade σε κάθε σκρολάρισμα: ένα στοιχείο κρύβεται όταν βγει εντελώς από την οθόνη και ξαναεμφανίζεται από το μηδέν όταν ξαναμπεί.
@@ -2608,7 +2648,7 @@ if(N&&typeof N==='object'&&N.on&&String(N.t||'').trim()){
  var SV=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'},
   IC=SV('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>'),
   AND=/Android/i.test(navigator.userAgent||'');
- var url=location.href.split('#')[0]+'#egrafes',nm=ph('per.calt','Κατασκήνωση «ΘΑΒΩΡ»');
+ var url=__U.on?__U.url('egrafes'):location.href.split('#')[0]+'#egrafes',nm=ph('per.calt','Κατασκήνωση «ΘΑΒΩΡ»');
  [].forEach.call(document.querySelectorAll('#v-egrafes .pergrid .per'),function(li,i){var p=P[i]||{},a=dd(p.a),b=dd(p.b),f=li.querySelector('.prd-f');if(!a||!b||b<a||!f)return;
   var e=new Date(b.getFullYear(),b.getMonth(),b.getDate()+1),h=li.querySelector('.prd-h h4'),w=li.querySelector('.prd-who'),
    ti=nm+' · '+(h?h.textContent.replace(/\s+/g,' ').trim():'Περίοδος')+(w&&w.textContent.trim()?' ('+w.textContent.trim()+')':''),id='pcal'+i;
@@ -2748,7 +2788,7 @@ window.__pagesSet=function(Ps){window.__PGS=Ps||null;
 /* αναπτυσσόμενο υπομενού στον υπολογιστή */
 (function(){var dd=document.createElement('div');dd.className='xdd';dd.setAttribute('role','menu');(document.querySelector('.top')||document.body).appendChild(dd);var tm=null,cur=null;
  function wide(){return window.matchMedia('(min-width:1141px)').matches}
- function open(pa){if(!wide())return;clearTimeout(tm);var k=(pa.getAttribute('href')||'').slice(1),L=[].slice.call(document.querySelectorAll('#mnav a.msub[data-sub="'+k+'"]'));if(!L.length)return;cur=pa;
+ function open(pa){if(!wide())return;clearTimeout(tm);var k=__U.k(pa),L=[].slice.call(document.querySelectorAll('#mnav a.msub[data-sub="'+k+'"]'));if(!L.length)return;cur=pa;
   dd.innerHTML='';L.forEach(function(a){var c=a.cloneNode(true);c.className='';c.removeAttribute('data-sub');c.setAttribute('role','menuitem');c.setAttribute('aria-current',a.getAttribute('aria-current')||'false');dd.appendChild(c)});
   var r=pa.getBoundingClientRect();dd.style.top=Math.round(r.bottom+6)+'px';dd.style.left=Math.round(Math.max(8,Math.min(r.left,window.innerWidth-dd.offsetWidth-8)))+'px';dd.classList.add('on');dd.style.left=Math.round(Math.max(8,Math.min(r.left,window.innerWidth-dd.offsetWidth-8)))+'px'}
  function later(){clearTimeout(tm);tm=setTimeout(pgHide,220)}
@@ -2756,10 +2796,10 @@ window.__pagesSet=function(Ps){window.__PGS=Ps||null;
  document.addEventListener('focusin',function(e){var pa=e.target.closest&&e.target.closest('#mnav a.hassub');if(pa)open(pa);else if(!(e.target.closest&&e.target.closest('.xdd')))pgHide()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('on')){pgHide();if(cur)cur.focus()}else if(e.key==='ArrowDown'&&e.target===cur&&dd.classList.contains('on')){e.preventDefault();var f=dd.querySelector('a');if(f)f.focus()}});
  dd.addEventListener('click',function(){setTimeout(pgHide,0)});window.addEventListener('scroll',function(){if(dd.classList.contains('on'))pgHide()},{passive:true});window.addEventListener('resize',pgHide);
- document.addEventListener('viewshow',function(ev){var v=ev.detail;if(!v||!wide())return;var m=v.classList&&v.classList.contains('xpage')&&document.querySelector('#mnav a.msub[href="#'+v.id.slice(2)+'"]');if(m){var pa=document.querySelector('#mnav>a[href="#'+m.getAttribute('data-sub')+'"]');if(pa)pa.setAttribute('aria-current','page')}})})();
+ document.addEventListener('viewshow',function(ev){var v=ev.detail;if(!v||!wide())return;var m=v.classList&&v.classList.contains('xpage')&&document.querySelector('#mnav a.msub'+__U.sel(v.id.slice(2)));if(m){var pa=document.querySelector('#mnav>a'+__U.sel(m.getAttribute('data-sub')));if(pa)pa.setAttribute('aria-current','page')}})})();
 if(C.pages)window.__pagesSet(C.pages);
 
-if(T&&window.__ttl&&!/^#arthro-/.test(location.hash))try{document.title=window.__ttl()}catch(e){}
+if(T&&window.__ttl&&!/^arthro-/.test(__U.key()))try{document.title=window.__ttl()}catch(e){}
 if(T)[].forEach.call(document.querySelectorAll('.reel .slide'),function(sl,i){var ct=sl.querySelector('.ct'),d=document.querySelectorAll('.rdot')[i];if(ct&&d)d.title=ct.textContent});
 })();
 </script>
@@ -2808,7 +2848,7 @@ function navApply(){var nav=document.getElementById('mnav');if(!nav)return;var H
  var by={},grp={};tops.forEach(function(a){var k=key(a),g=[a],n=a.nextElementSibling;while(n&&n.classList.contains('msub')){g.push(n);n=n.nextElementSibling}by[k]=a;grp[k]=g});
  ord.forEach(function(k){(grp[k]||[]).forEach(function(e){nav.insertBefore(e,foot)})});
  Object.keys(H).forEach(function(k){[].forEach.call(document.querySelectorAll('a[href="#'+k+'"]'),function(a){var li=a.closest('.site-f li');(li||a).setAttribute('data-navhid','')})});
- var cur=(location.hash||'').slice(1);if(H[cur]&&!ED){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}try{window.dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}}}
+ var cur=__U.key();if(H[cur]&&!ED&&__U.on)__U.go('',1);else if(H[cur]&&!ED){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}try{window.dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}}}
 window.__navApply=navApply;
 window.__navSet=function(N){NAV=N&&typeof N==='object'?N:null;var H={};(NAV&&Array.isArray(NAV.h)?NAV.h:[]).forEach(function(k){if(NB[k])H[k]=1});window.__NH=H;
  if(window.__pagesSet)window.__pagesSet(window.__PGS||null);else navApply()};
