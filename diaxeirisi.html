@@ -2179,7 +2179,7 @@ var GRL={'α':'a','β':'v','γ':'g','δ':'d','ε':'e','ζ':'z','η':'i','θ':'th
 function pgLat(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[α-ως]/g,function(c){return GRL[c]||''}).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,'')}
 function pgOld(o){return (C0.pages||[]).filter(function(x){return x&&x.id===o.id&&x.sl})[0]||null}
 function pgSlug(o){var p=pgOld(o);if(p){o.sl=p.sl;return}var b=pgLat(o.t)||'selida',sl=b,n=2;while(PG.some(function(x){return x!==o&&x.sl===sl}))sl=b+'-'+(n++);o.sl=sl}
-function pgURL(o){return (siteBase()||'')+(MODE==='gh'&&sitePg()?pgDir(o.sl)+'/':'#p-'+o.sl)}
+function pgURL(o){return (siteBase()||'')+(MODE==='gh'&&sitePg()?pgDir(o.sl)+pgSl():'#p-'+o.sl)}
 function pgLive(){var W=prevW();try{if(W&&W.__pagesSet)W.__pagesSet(C.pages||null)}catch(e){}}
 function pgCommit(){if(!PG)return;PG.forEach(pgSlug);setKey('pages',PG.length?clone(PG):null,!PG.length);if(!PG.length)delete C.pages;pgLive();pgSum()}
 var pgCommitD=deb(pgCommit,450);
@@ -2696,7 +2696,8 @@ function card(a,B){var url=B+'nea/'+a.id+'.html',P=(a.photos||[])[0],img=P&&a.og
  (sitePg()?loader('../','arthro-'+a.id):'<scr'+'ipt>if(!/bot|crawl|spider|slurp|preview|facebookexternalhit|embed|whatsapp|viber|telegram|discord|skype/i.test(navigator.userAgent))location.replace('+JSON.stringify(back)+')<\/script>\n')+
  '<style>body{font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#16323a}img{max-width:100%;height:auto;border-radius:16px}a{color:#0b6a8a}h1{line-height:1.25}.m{color:#5b7279}</style>\n</head><body>\n'+
  '<p><a href="'+esc(back)+'">← Το άρθρο στο site της Κατασκήνωσης «ΘΑΒΩΡ»</a></p>\n<article><p class="m">'+esc(a.type)+' · '+esc(fmt(a.date))+'</p><h1>'+T+'</h1>'+(P&&!inlSet(a)[P.f]?'<img src="../photos/'+encodeURIComponent(P.f)+'.'+(P.x||'webp')+'" alt="'+esc(P.alt||a.title)+'">':'')+(a.html!=null?figs(sanitize(a.html),a,'../'):md(a.text))+'</article>\n</body></html>\n'}
-/* ===== Χωριστή διεύθυνση για κάθε σελίδα: /eggrafes/, /nea/ κ.λπ. =====
+/* ===== Χωριστή διεύθυνση για κάθε σελίδα: /eggrafes, /nea κ.λπ. =====
+   Κάθε σελίδα γράφεται δύο φορές, ως eggrafes.html (ανοίγει στο /eggrafes) και ως eggrafes/index.html (για όποιον γράψει /eggrafes/).
    Κάθε μία είναι ένα μικρό αρχείο με δικό της τίτλο και περιγραφή (για Google, Viber, Facebook). Στον επισκέπτη φορτώνει
    το κανονικό site από το index.html, στη σωστή σελίδα και χωρίς να αλλάξει η διεύθυνση. Έτσι το σχέδιο και το περιεχόμενο υπάρχουν μία φορά. */
 var PGU={kat:'kataskinosi',egrafes:'eggrafes',steleh:'stelechi',fotografies:'fotografies',nea:'nea',epikoinonia:'epikoinonia',gdpr:'gdpr'},
@@ -2710,6 +2711,8 @@ var PGU={kat:'kataskinosi',egrafes:'eggrafes',steleh:'stelechi',fotografies:'fot
  URLTAG=/<meta name="site-urls" content="[^"]*">/;
 /* το σχέδιο (index.html) υποστηρίζει χωριστές διευθύνσεις; Αν όχι, όλα γίνονται όπως παλιά */
 function sitePg(){return URLTAG.test(indexText)}
+/* σχέδιο της πρώτης έκδοσης (με / στο τέλος): μέχρι να περαστεί το νέο index.html, οι διευθύνσεις μένουν όπως ήταν */
+function pgSl(){return indexText.indexOf('site-urls: χωρίς κάθετο')<0?'/':''}
 function pgDir(sl){return Object.keys(PGU).some(function(k){return PGU[k]===sl})||/^(photos|files|assets|google-script|diaxeirisi.*|index|404)$/.test(sl)?'p-'+sl:sl}
 function loader(R,k){return '<style>.ld body *{display:none}.ld body:after{content:"Φόρτωση…";display:block;text-align:center;padding-top:30vh;opacity:0;animation:l .3s 1s forwards}@keyframes l{to{opacity:.6}}</style>\n<scr'+'ipt>(function(){var R=new URL('+JSON.stringify(R)+',location.href).href,K='+JSON.stringify(k)+',H=document.documentElement;H.className="ld";function plain(){H.className=""}var t=setTimeout(plain,12000);'+
  'var ready=new Promise(function(r){if(document.readyState!=="loading")r();else document.addEventListener("DOMContentLoaded",r)});'+
@@ -2719,19 +2722,19 @@ function loader(R,k){return '<style>.ld body *{display:none}.ld body:after{conte
  'h=a.replace("<head>",function(){return "<head><base href=\\""+R.replace(/"/g,"%22")+"\\">"})+own+h.slice(i);document.open();document.write(h);document.close()})}).catch(function(){clearTimeout(t);plain()})})()<\/script>\n'}
 /* όλες οι σελίδες που πρέπει να υπάρχουν: κλειδί, φάκελος, τίτλος, περιγραφή. Όσες είναι κρυφές από το μενού δεν γράφονται. */
 function sitePages(h){var D=new DOMParser().parseFromString(h,'text/html'),X=C.txt||{},L=[];
- Object.keys(PGU).forEach(function(k){if(navHid(k))return;var e=D.querySelector('#v-'+k+' .hin h1')||D.querySelector('#v-'+k+' h1');if(!e)return;var o=X[e.getAttribute('data-t')];L.push({k:k,p:PGU[k]+'/',t:o!=null&&String(o).trim()?plain(o):e.textContent.trim(),d:PGD[k]})});
- if(!navHid('fotografies'))albCur().forEach(function(a){var n=String(a.n||'').trim();if(n&&/^pm-\d{1,3}$/.test(a.k))L.push({k:a.k,p:'fotografies/'+a.k.slice(3)+'/',t:n,d:n+': φωτογραφίες από την Κατασκήνωση «ΘΑΒΩΡ» της Ιεράς Μητροπόλεως Αργολίδος.'})});
- (C.pages||[]).slice(0,12).forEach(function(o){if(!o||o.off||!/^[a-z0-9-]{1,48}$/.test(o.sl||''))return;var t=String(o.t||'').trim()||'Σελίδα',b=(o.B||[]).map(function(x){return plain(x&&x.h||'')}).filter(Boolean)[0]||'',d=String(o.s||'').trim()||b||t+': Κατασκήνωση «ΘΑΒΩΡ» της Ιεράς Μητροπόλεως Αργολίδος.';L.push({k:'p-'+o.sl,p:pgDir(o.sl)+'/',t:t,d:d.length>160?d.slice(0,157).replace(/\s+\S*$/,'')+'…':d})});
+ Object.keys(PGU).forEach(function(k){if(navHid(k))return;var e=D.querySelector('#v-'+k+' .hin h1')||D.querySelector('#v-'+k+' h1');if(!e)return;var o=X[e.getAttribute('data-t')];L.push({k:k,p:PGU[k]+pgSl(),t:o!=null&&String(o).trim()?plain(o):e.textContent.trim(),d:PGD[k]})});
+ if(!navHid('fotografies'))albCur().forEach(function(a){var n=String(a.n||'').trim();if(n&&/^pm-\d{1,3}$/.test(a.k))L.push({k:a.k,p:'fotografies/'+a.k.slice(3)+pgSl(),t:n,d:n+': φωτογραφίες από την Κατασκήνωση «ΘΑΒΩΡ» της Ιεράς Μητροπόλεως Αργολίδος.'})});
+ (C.pages||[]).slice(0,12).forEach(function(o){if(!o||o.off||!/^[a-z0-9-]{1,48}$/.test(o.sl||''))return;var t=String(o.t||'').trim()||'Σελίδα',b=(o.B||[]).map(function(x){return plain(x&&x.h||'')}).filter(Boolean)[0]||'',d=String(o.s||'').trim()||b||t+': Κατασκήνωση «ΘΑΒΩΡ» της Ιεράς Μητροπόλεως Αργολίδος.';L.push({k:'p-'+o.sl,p:pgDir(o.sl)+pgSl(),t:t,d:d.length>160?d.slice(0,157).replace(/\s+\S*$/,'')+'…':d})});
  return L}
-function sitePgDoc(o,L,h,B){var up=o.p.replace(/[^\/]+\//g,'../'),T0=plain((h.match(/<title[^>]*>([\s\S]*?)<\/title>/)||[])[1]||'Κατασκήνωση Ι. Μ. Αργολίδος ΘΑΒΩΡ'),T=esc(o.t+' · '+T0),u=esc(B+o.p),im=(h.match(/<meta property="og:image" content="([^"]*)"/)||[])[1]||esc(ogURL(B));
+function sitePgDoc(o,L,h,B,dir){var up=(o.p.replace(/\/$/,'')+(dir?'/':'')).replace(/[^\/]+$/,'').replace(/[^\/]+\//g,'../')||'./',T0=plain((h.match(/<title[^>]*>([\s\S]*?)<\/title>/)||[])[1]||'Κατασκήνωση Ι. Μ. Αργολίδος ΘΑΒΩΡ'),T=esc(o.t+' · '+T0),u=esc(B+o.p),im=(h.match(/<meta property="og:image" content="([^"]*)"/)||[])[1]||esc(ogURL(B));
  return '<!DOCTYPE html>\n<html lang="el"><head><meta charset="utf-8">\n'+(C.noidx?'<meta name="robots" content="noindex, nofollow">\n':'')+'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+T+'</title>\n<meta name="description" content="'+esc(o.d)+'">\n<link rel="canonical" href="'+u+'">\n'+
  '<meta property="og:type" content="website">\n<meta property="og:locale" content="el_GR">\n<meta property="og:site_name" content="Κατασκήνωση Ι.Μ. Αργολίδος ΘΑΒΩΡ">\n<meta property="og:title" content="'+T+'">\n<meta property="og:description" content="'+esc(o.d)+'">\n<meta property="og:url" content="'+u+'">\n<meta property="og:image" content="'+im+'">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'+
  loader(up,o.k)+'<style>body{font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#16323a}a{color:#0b6a8a}</style>\n</head><body>\n<h1>'+esc(o.t)+'</h1>\n<p>'+esc(o.d)+'</p>\n'+
- (o.k==='nea'?'<ul>'+sorted().filter(function(a){return !a.dr&&!atFut(a)}).map(function(a){return '<li><a href="'+a.id+'.html">'+esc(a.title)+'</a></li>'}).join('')+'</ul>\n':'')+
+ (o.k==='nea'?'<ul>'+sorted().filter(function(a){return !a.dr&&!atFut(a)}).map(function(a){return '<li><a href="'+up+'nea/'+a.id+'.html">'+esc(a.title)+'</a></li>'}).join('')+'</ul>\n':'')+
  '<nav><a href="'+up+'">Αρχική</a>'+L.filter(function(x){return x!==o}).map(function(x){return ' · <a href="'+up+x.p+'">'+esc(x.t)+'</a>'}).join('')+'</nav>\n</body></html>\n'}
 function urlsPut(h,L){var M={};(L||[]).forEach(function(o){M[o.k]=o.p});var s=L&&L.length?esc(JSON.stringify(M)):'';return String(h).replace(URLTAG,function(){return '<meta name="site-urls" content="'+s+'">'})}
 /* οι σελίδες που είχαν δημοσιευτεί την προηγούμενη φορά, από το sitemap.xml: όσες δεν υπάρχουν πια σβήνονται */
-function sitePgOld(have){return have['sitemap.xml']?api('contents/sitemap.xml?ref='+GH.head,{raw:1}).then(function(x){var o={};String(x).replace(/<loc>https?:\/\/[^<]*<\/loc>/g,function(l){var u=l.slice(5,-6),p=u.indexOf(siteBase())===0?u.slice(siteBase().length):'';if(/^[a-z0-9-]+\/([a-z0-9-]+\/)?$/.test(p)&&!/^(photos|files|assets)\//.test(p))o[p+'index.html']=1;return l});return o}):Promise.resolve({})}
+function sitePgOld(have){return have['sitemap.xml']?api('contents/sitemap.xml?ref='+GH.head,{raw:1}).then(function(x){var o={};String(x).replace(/<loc>https?:\/\/[^<]*<\/loc>/g,function(l){var u=l.slice(5,-6),p=u.indexOf(siteBase())===0?u.slice(siteBase().length):'';p=p.replace(/\/$/,'');if(/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(p)&&!/^(photos|files|assets|index|404|diaxeirisi)(\/|$)/.test(p))o[p+'.html']=o[p+'/index.html']=1;return l});return o}):Promise.resolve({})}
 function sitemap(B,L){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+esc(B)+'</loc></url>\n'+(L||[]).map(function(o){return '<url><loc>'+esc(B+o.p)+'</loc></url>\n'}).join('')+sorted().filter(function(a){return !a.dr&&!atFut(a)}).map(function(a){return '<url><loc>'+esc(B+'nea/'+a.id+'.html')+'</loc><lastmod>'+esc(a.date)+'</lastmod></url>\n'}).join('')+'</urlset>\n'}
 function gitSha(u){if(!(window.crypto&&crypto.subtle))return Promise.resolve('');var h=new TextEncoder().encode('blob '+u.length+'\0'),all=new Uint8Array(h.length+u.length);all.set(h);all.set(u,h.length);
  return crypto.subtle.digest('SHA-1',all).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')},function(){return ''})}
@@ -2755,7 +2758,7 @@ function cards(have,B){var PL=[],OLD={},up=[],keep={'sitemap.xml':1},te=new Text
   return function(){return photoBlob(P,have).then(shareImg).then(function(bl){if(!bl)return;a.og=ogKey(P);up.push({path:jp,get:function(){return bytes(bl)}})}).catch(function(){if(a.og!==ogKey(P))delete a.og})}}).filter(Boolean);
  return jobs.reduce(function(pr,j){return pr.then(j)},Promise.resolve()).then(function(){return sitePgOld(have)}).then(function(o){OLD=o;
   var ih=sitePg()?buildIndex():'';PL=ih?sitePages(ih):[];
-  var files=C.articles.filter(function(a){return !a.dr}).map(function(a){return {path:'nea/'+a.id+'.html',u:te.encode(atFut(a)?cardSoon(a,B):card(a,B))}});PL.forEach(function(o){keep[o.p+'index.html']=1;files.push({path:o.p+'index.html',u:te.encode(sitePgDoc(o,PL,ih,B))})});files.push({path:'sitemap.xml',u:te.encode(sitemap(B,PL))});
+  var files=C.articles.filter(function(a){return !a.dr}).map(function(a){return {path:'nea/'+a.id+'.html',u:te.encode(atFut(a)?cardSoon(a,B):card(a,B))}});PL.forEach(function(o){(pgSl()?[1]:[0,1]).forEach(function(d){var f=o.p.replace(/\/$/,'')+(d?'/index.html':'.html');keep[f]=1;files.push({path:f,u:te.encode(sitePgDoc(o,PL,ih,B,d))})})});files.push({path:'sitemap.xml',u:te.encode(sitemap(B,PL))});
   return Promise.all(files.map(function(f){return gitSha(f.u).then(function(sh){if(!sh||have[f.path]!==sh)up.push({path:f.path,get:function(){return Promise.resolve(f.u)}})})}))})
  .then(function(){return {up:up,keep:keep,pg:PL,old:OLD}})}
 function shareUrl(a){return siteBase()+'nea/'+a.id+'.html'}
