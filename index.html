@@ -1601,6 +1601,13 @@ nav a{border-radius:10px}
 /* Φωτογραφία-φόντο που δεν έχει φορτώσει ακόμη */
 .lz{background-image:none!important}
 .slide div.ph.lz{background-image:linear-gradient(170deg,#7fa3ab,#3f6a70 55%,#24474c)!important}
+/* «Γιατί ΘΑΒΩΡ» στο κινητό: κινείται μόνο δεξιά-αριστερά· αόρατο περιθώριο γύρω, ώστε να χωρούν ολόκληρες η κλίση, η λευκή κορνίζα και η σκιά */
+@media (max-width:900px){
+ .namesec .name3{grid-template-columns:minmax(0,1fr)}
+ .sidewrap{min-width:0}
+ .sidewrap .sidecar{margin:-16px -20px -40px;padding:16px 0 40px;border-radius:0;overflow-x:auto;overflow-y:hidden}
+ .sidewrap .sidecar .side{flex:0 0 calc(100% - 40px);margin:0 20px;border-radius:14px;scroll-snap-align:center}
+}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 </head>
