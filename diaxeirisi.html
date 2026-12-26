@@ -703,6 +703,8 @@ details.imgg .imgl{margin-top:8px}
 
 .savebar .undoall{margin-left:auto;background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .savebar .undoall[hidden]{display:none}
+/* όσο ανεβαίνει η δημοσίευση στο GitHub δεν υπάρχει αναίρεση */
+body.pub .savebar .undoall,body.pub #undo{display:none}
 .savebar .undoall+.btn{margin-left:10px}
 #keyWarn{margin:0 0 12px}
 @media (max-width:700px){.savebar #chg{flex-basis:100%}.savebar .undoall{margin-left:0}.savebar .undoall+.btn{margin-left:auto}}
@@ -1366,7 +1368,7 @@ function sorted(){return C.articles.slice().sort(function(a,b){return (b.pin?1:0
 function renderAll(){albSync();renderArts();renderAlbs();if($('#albMgr'))drawAlbMgr();if(!$('#tab-reg').hidden)drawReg();if(!$('#tab-staff').hidden)drawStaff();if(!$('#tab-txt').hidden)txOpenTab();if(!$('#tab-ann').hidden)drawAnn();stats()}
 function stats(){if(dirty&&!busy&&C&&C0&&!realDirty())dirty=0;var ua=$('#undoAll');if(ua)ua.hidden=!(dirty&&!draft&&!busy);if(MODE){$('#savebar').hidden=!!draft;$('#tplbox').hidden=!!draft}var n=C.articles.length,ph=0;C.articles.forEach(function(a){ph+=(a.photos||[]).length});Object.keys(C.albums).forEach(function(k){ph+=(C.albums[k]||[]).length});
  var nd=C.articles.filter(function(a){return a.dr}).length;$('#stats').textContent=n+(n===1?' ανάρτηση':' αναρτήσεις')+(nd?' ('+nd+(nd===1?' πρόχειρο)':' πρόχειρα)'):'')+' · '+ph+(ph===1?' φωτογραφία':' φωτογραφίες');
- $('#chg').innerHTML=busy?'<span class="chx">Επεξεργασία φωτογραφιών… περιμένετε</span><span class="chm">Περιμένετε…</span>':draft&&dirty?'<span class="chx">Αποθηκεύστε ή ακυρώστε πρώτα την ανάρτηση</span><span class="chm">Αποθηκεύστε πρώτα την ανάρτηση</span>':dirty?'<b>'+(+dirty)+'</b>'+(dirty===1?' αλλαγή':' αλλαγές')+'<span class="chx">'+(MODE==='gh'?' για δημοσίευση':' για αποθήκευση')+'</span>':'Δεν υπάρχουν αλλαγές';$('#savebar').classList.toggle('hot',!!dirty&&!busy&&!draft);$('#save').disabled=!dirty||busy>0||!!draft;
+ $('#chg').innerHTML=busy?'<span class="chx">Επεξεργασία φωτογραφιών… περιμένετε</span><span class="chm">Περιμένετε…</span>':draft&&dirty?'<span class="chx">Αποθηκεύστε ή ακυρώστε πρώτα την ανάρτηση</span><span class="chm">Αποθηκεύστε πρώτα την ανάρτηση</span>':dirty?'<b>'+(+dirty)+'</b>'+(dirty===1?' αλλαγή':' αλλαγές')+'<span class="chx">'+(MODE==='gh'?' για δημοσίευση':' για αποθήκευση')+'</span>':'Δεν υπάρχουν αλλαγές';$('#savebar').classList.toggle('hot',!!dirty&&!busy&&!draft);$('#save').disabled=!dirty||busy>0||!!draft||PUB;
  var sb=$('#edit button[type=submit]');if(sb){sb.disabled=busy>0;sb.textContent=busy>0?'Περιμένετε…':'Αποθήκευση'}homeUpd();mUpd()}
 /* Αναζήτηση χωρίς τόνους και κεφαλαία (π.χ. «εγγραφες» βρίσκει «Εγγραφές») */
 function nz(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s.replace(/ς/g,'σ')}
@@ -2382,7 +2384,7 @@ window.addEventListener('change',function(e){var up=e.target.closest&&e.target.c
 /* ===================== Αναίρεση όλων ===================== */
 function cNorm(o){if(Array.isArray(o))return o.map(cNorm);if(o&&typeof o==='object'){var r={};Object.keys(o).sort().forEach(function(k){var v=cNorm(o[k]);if(v==null||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))return;r[k]=v});return r}return o}
 function realDirty(){return !!tplNew||JSON.stringify(cNorm(C))!==JSON.stringify(cNorm(C0))}
-$('#undoAll').addEventListener('click',function(){if(draft||busy)return;
+$('#undoAll').addEventListener('click',function(){if(draft||busy||PUB)return;
  if(!confirm('Να ακυρωθούν όλες οι αλλαγές που δεν έχουν δημοσιευτεί;\n\nΤο site δεν αλλάζει· η Διαχείριση γυρίζει σε ό,τι είναι τώρα δημοσιευμένο.'))return;
  C=clone(C0);if(tplNew){indexText=indexText0;tplNew=false}dirty=0;undoS=null;$('#undo').hidden=true;try{if(albDlg)albClose()}catch(e){}
  renderAll();if(!$('#tab-img').hidden)drawImg();stats();homeUpd();
@@ -2720,7 +2722,10 @@ function cards(have,B){var up=[],keep={'sitemap.xml':1},te=new TextEncoder();
   return Promise.all(files.map(function(f){return gitSha(f.u).then(function(sh){if(!sh||have[f.path]!==sh)up.push({path:f.path,get:function(){return Promise.resolve(f.u)}})})}))})
  .then(function(){return {up:up,keep:keep}})}
 function shareUrl(a){return siteBase()+'nea/'+a.id+'.html'}
+var PUB=false;
+function pubOn(v){PUB=v;document.body.classList.toggle('pub',v)}
 function publish(btn,again){
+ pubOn(true);
  var R=refs(),html='',base='',tree=null,step=0,total=0,miss=[];
  function say(t){btn.textContent=t}
  say('Έλεγχος…');
@@ -2750,10 +2755,10 @@ function publish(btn,again){
  .then(function(){say('Ολοκλήρωση…');return api('git/trees',{method:'POST',body:{base_tree:base,tree:tree}})})
  .then(function(t){return api('git/commits',{method:'POST',body:{message:summary(),tree:t.sha,parents:[GH.head]}})})
  .then(function(c){return api('git/refs/heads/'+GH.branch,{method:'PATCH',body:{sha:c.sha,force:false}}).then(function(){return c})})
- .then(function(c){GH.head=c.sha;indexText=html;C0=clone(C);tplNew=false;newImg={};newPdf={};dirty=0;stats();btn.innerHTML=SAVE_H.gh;renderAll();
+ .then(function(c){GH.head=c.sha;indexText=html;C0=clone(C);tplNew=false;newImg={};newPdf={};dirty=0;pubOn(false);stats();btn.innerHTML=SAVE_H.gh;renderAll();
   var site=siteBase();
   var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Δημοσιεύτηκε!'+(again?' (μαζί με αλλαγές που είχε κάνει άλλος στο μεταξύ)':'')+'</b><p style="margin:6px 0 0">Συνήθως σε 1–2 λεπτά οι αλλαγές φαίνονται στο site: <a href="'+site+'#nea" target="_blank" rel="noopener">άνοιγμα του site ↗</a>. Αν δεν τις δείτε, ανανεώστε τη σελίδα σε λίγα λεπτά.</p>'+(miss.length?'<p style="margin:10px 0 0;color:#9a3412"><b>Προσοχή:</b> το site χρειάζεται '+(miss.length===1?'ένα αρχείο που δεν υπάρχει':'αρχεία που δεν υπάρχουν')+' στο GitHub: '+miss.map(esc).join(', ')+'. Ανεβάστε '+(miss.length===1?'το':'τα')+' στο GitHub με «Add file → Upload files».</p>':'');box.scrollIntoView({behavior:'smooth',block:'nearest'})})
- .catch(function(e){if(e.retry){publish(btn,true);return}btn.disabled=false;btn.innerHTML=SAVE_H.gh;var box=$('#donebox');box.className='done bad';box.hidden=false;
+ .catch(function(e){if(e.retry){publish(btn,true);return}pubOn(false);btn.disabled=false;btn.innerHTML=SAVE_H.gh;var box=$('#donebox');box.className='done bad';box.hidden=false;
   box.innerHTML='<b>Η δημοσίευση δεν έγινε.</b><p style="margin:6px 0 0">'+(e.msg||esc(ghErr(e)))+(e.status===409||e.status===422?' Οι αλλαγές σας είναι ακόμη εδώ. Πατήστε ξανά «Δημοσίευση στο site» σε λίγο.':'')+'</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})});
 }
 $('#save').addEventListener('click',function(){
