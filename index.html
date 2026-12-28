@@ -2357,11 +2357,12 @@ function news(){
  hg.innerHTML=L.join('');hg.setAttribute('data-n',String(L.length));
  /* Στο κινητό οι αναρτήσεις φαίνονται ως λίστα: το είδος (Ανακοίνωση, Άρθρο, Νέα) μπαίνει πάνω από τον τίτλο */
  [].forEach.call(document.querySelectorAll('.artcard'),function(c){var t=c.getAttribute('data-type'),b=c.querySelector('.artbody');if(t&&b&&!b.querySelector('.hnt')){var x=document.createElement('span');x.className='hnt';x.textContent=t;b.insertBefore(x,b.firstChild)}})})();
-/* Κοινοποίηση άρθρου: στο κινητό ανοίγει το μενού κοινοποίησης της συσκευής· στον υπολογιστή εμφανίζονται κουμπιά για Viber, WhatsApp, Facebook, email και αντιγραφή συνδέσμου */
+/* Κοινοποίηση άρθρου: στο κινητό ανοίγει το μενού κοινοποίησης της συσκευής· στον υπολογιστή εμφανίζονται πάντα κουμπιά για Viber, WhatsApp, Facebook, email και αντιγραφή συνδέσμου, ακόμη κι αν το πρόγραμμα περιήγησης (Chrome, Edge) έχει δικό του μενού. Κινητό = κύριος χειρισμός με το δάχτυλο, όχι Windows */
+function shareMenu(){return !!navigator.share&&matchMedia('(pointer:coarse)').matches&&!/Windows NT|CrOS/.test(navigator.userAgent||'')}
 function shareURL(id){return __U.root+'nea/'+encodeURIComponent(id)+'.html'}
 function shareBox(a){var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
  u=shareURL(a.id),t=a.title||document.title,ut=encodeURIComponent(t+' '+u);
- if(navigator.share)return '<div class="pshare"><button type="button" class="rbtn ghostd" data-share="'+esc(a.id)+'">'+SV+'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Κοινοποίηση</button><span class="pshare-m" role="status" aria-live="polite"></span></div>';
+ if(shareMenu())return '<div class="pshare"><button type="button" class="rbtn ghostd" data-share="'+esc(a.id)+'">'+SV+'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Κοινοποίηση</button><span class="pshare-m" role="status" aria-live="polite"></span></div>';
  function o(href,ic,lab,ext){return '<a class="shbtn" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+SV+ic+'</svg>'+lab+'</a>'}
  return '<div class="pshare"><span class="pshare-l">'+esc(PH('art.share'))+'</span><div class="shopts">'
   +o('viber://forward?text='+ut,'<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>','Viber')
