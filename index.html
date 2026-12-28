@@ -320,6 +320,8 @@ nav{flex:1}
 .seal{flex:none;line-height:0;padding:6px 0}.seal img{height:clamp(66px,8.3vw,97px);width:auto;display:block}
 @media (max-width:900px){.logo{order:1}.seal{order:2}nav{order:3;flex:1 0 100%}}
 img{border-radius:14px}.reel img{border-radius:0}.lb img{border-radius:14px}.seal img{border-radius:0}
+/* Φωτογραφία μέσα σε πλαίσιο που την κόβει: ίδια στρογγυλάδα με το πλαίσιο, αλλιώς φαίνεται το χρώμα του πλαισίου στις γωνίες */
+.th>img,.artimg>img,.epi>img{border-radius:inherit}.pvideo img{border-radius:0}
 .carw{position:relative;padding:0 52px}
 .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
@@ -1381,7 +1383,7 @@ details.q .a p,details.q .a li{max-width:80ch}
 .mfr:nth-child(4n+3){transform:rotate(1.5deg)}
 .mfr:nth-child(4n+4){transform:rotate(-2deg) translateY(10px)}
 .mfr:hover,.mfr:focus-within{box-shadow:0 4px 8px rgba(22,50,58,.08),0 18px 36px rgba(22,50,58,.2);position:relative;z-index:2}
-.mfr .th{width:100%;border-radius:9px;cursor:zoom-in}
+.mfr .th{width:100%;border-radius:9px;cursor:zoom-in;background:#fff}
 .mgrid.n1,.mgrid.n3{grid-template-columns:minmax(0,1fr)}
 .mgrid.n3 .mfr:first-child{grid-column:1/-1}
 .mgrid.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
