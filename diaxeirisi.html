@@ -2,6 +2,16 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
+<!--
+  Η ΔΙΑΧΕΙΡΙΣΗ ΤΟΥ SITE (οδηγίες: README.md και _odigos στο GitHub)
+
+  Διαβάζει το index.html από το GitHub, δείχνει φόρμες για το περιεχόμενο και με τη «Δημοσίευση στο site» γράφει τα αρχεία πίσω.
+  Αυτό το αρχείο ανεβαίνει απευθείας στο GitHub, πάντα με το ίδιο όνομα.
+
+  Με τη σειρά: 1) εμφάνιση (CSS)  2) οι οθόνες (HTML)  3) λειτουργίες (JavaScript)
+  Κάθε κομμάτι έχει τίτλο σε σχόλιο. Αναζητήστε =====
+  Όλες οι συναρτήσεις είναι στο ίδιο επίπεδο: πριν προσθέσετε μία, ελέγξτε ότι το όνομα δεν υπάρχει ήδη.
+-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com https://i.ytimg.com; font-src 'self' blob: data: https://raw.githubusercontent.com; media-src 'self' blob: data: https:; connect-src 'self' blob: data: https://script.google.com https://script.googleusercontent.com https://api.github.com https://raw.githubusercontent.com https://www.youtube.com https://i.ytimg.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style id="afs">html{display:none!important}</style><script>if(window.self===window.top){var _a=document.getElementById("afs");_a.parentNode.removeChild(_a)}else{try{window.top.location=window.self.location.href}catch(e){}}</script>
@@ -92,7 +102,7 @@ textarea{min-height:240px;resize:vertical;line-height:1.6}
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,40px);background:var(--ink);color:#fff}
 .savebar span{font-weight:600}
 .savebar .btn{border-color:var(--sun)}
-.done{margin-top:18px;padding:18px 20px;border-radius:16px;background:#e9f6ee;border:1px solid #bfe3cb}
+.done{margin-top:18px;padding:18px 20px;border-radius:16px;background:#e9f6ee;border:1px solid #bfe3cb}#donebox{scroll-margin:110px 0 100px}
 .done ol{margin:8px 0 0;padding-left:1.3em}
 .conn{display:grid;gap:14px;margin-top:18px}
 .conn .f{display:grid;gap:6px}
@@ -2810,8 +2820,7 @@ function publish(btn,again){
  .then(function(t){return api('git/commits',{method:'POST',body:{message:summary(),tree:t.sha,parents:[GH.head]}})})
  .then(function(c){return api('git/refs/heads/'+GH.branch,{method:'PATCH',body:{sha:c.sha,force:false}}).then(function(){return c})})
  .then(function(c){GH.head=c.sha;indexText=html;C0=clone(C);tplNew=false;newImg={};newPdf={};dirty=0;pubOn(false);stats();btn.innerHTML=SAVE_H.gh;renderAll();
-  var site=siteBase();
-  var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Δημοσιεύτηκε!'+(again?' (μαζί με αλλαγές που είχε κάνει άλλος στο μεταξύ)':'')+'</b><p style="margin:6px 0 0">Συνήθως σε 1–2 λεπτά οι αλλαγές φαίνονται στο site: <a href="'+site+'#nea" target="_blank" rel="noopener">άνοιγμα του site ↗</a>. Αν δεν τις δείτε, ανανεώστε τη σελίδα σε λίγα λεπτά.</p>'+(miss.length?'<p style="margin:10px 0 0;color:#9a3412"><b>Προσοχή:</b> το site χρειάζεται '+(miss.length===1?'ένα αρχείο που δεν υπάρχει':'αρχεία που δεν υπάρχουν')+' στο GitHub: '+miss.map(esc).join(', ')+'. Ανεβάστε '+(miss.length===1?'το':'τα')+' στο GitHub με «Add file → Upload files».</p>':'');box.scrollIntoView({behavior:'smooth',block:'nearest'})})
+  var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Η δημοσίευση ήταν επιτυχής'+(again?' (μαζί με αλλαγές που είχε κάνει άλλος στο μεταξύ)':'')+'.</b><p style="margin:6px 0 0">Οι αλλαγές θα φαίνονται στο site σε λίγα λεπτά.</p>'+(miss.length?'<p style="margin:10px 0 0;color:#9a3412"><b>Προσοχή:</b> το site χρειάζεται '+(miss.length===1?'ένα αρχείο που δεν υπάρχει':'αρχεία που δεν υπάρχουν')+' στο GitHub: '+miss.map(esc).join(', ')+'. Ανεβάστε '+(miss.length===1?'το':'τα')+' στο GitHub με «Add file → Upload files».</p>':'');box.scrollIntoView({behavior:'smooth',block:'nearest'})})
  .catch(function(e){if(e.retry){publish(btn,true);return}pubOn(false);btn.disabled=false;btn.innerHTML=SAVE_H.gh;var box=$('#donebox');box.className='done bad';box.hidden=false;
   box.innerHTML='<b>Η δημοσίευση δεν έγινε.</b><p style="margin:6px 0 0">'+(e.msg||esc(ghErr(e)))+(e.status===409||e.status===422?' Οι αλλαγές σας είναι ακόμη εδώ. Πατήστε ξανά «Δημοσίευση στο site» σε λίγο.':'')+'</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})});
 }
