@@ -650,6 +650,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 /* Λογότυπα στις «Βασικές φωτογραφίες» */
 .imgt.logo{display:grid;place-items:center;background:#fff;background-image:linear-gradient(45deg,#eef3f4 25%,transparent 25%,transparent 75%,#eef3f4 75%),linear-gradient(45deg,#eef3f4 25%,transparent 25%,transparent 75%,#eef3f4 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.icpv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}.ict{display:inline-flex;max-width:100%;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:#f3f7f8;font-size:.82rem}.ict img{width:16px;height:16px}.ica img{display:block;width:48px;height:48px;border-radius:11px;box-shadow:0 1px 5px rgba(22,50,58,.3)}
 .imgt.logo img{width:auto;height:auto;max-width:78%;max-height:78%;object-fit:contain;aspect-ratio:auto}
 
 .tarr{color:var(--sea);font-size:1.4rem;font-weight:800}
@@ -2372,6 +2373,7 @@ function drawStfImg(){var box=$('#stfImgList');if(!box)return;var L=IMGS.filter(
 
 /* ---------- Λογότυπα ----------
    C.img.logo (Κατασκήνωση) και C.img.logom (Μητρόπολη) = {f,x,w,h[,alt]}· το logo έχει και ic:{s,b,a} (εικονίδια του site).
+   C.img.icon (Μικρό εικονίδιο, προαιρετικό) = {f,x,w,h,ic:{s,b,a}}· όταν υπάρχει, μπαίνει αυτό στα εικονίδια αντί για του logo.
    Στη δημοσίευση η αρχική σφραγίδα (μέσα στο index.html) κρατιέται στο data-d0, ώστε η «Επαναφορά» να τη φέρνει πίσω. */
 var LOGO_ICONS=[['s','<link rel="icon" type="image/png" sizes="32x32" href="','assets/favicon-32.png'],['b','<link rel="icon" type="image/png" sizes="192x192" href="','assets/icon-192.png'],['a','<link rel="apple-touch-icon" href="','assets/apple-touch-icon.png']];
 function logoTag(h,k){var m=String(h||'').match(new RegExp('<img\\b[^>]*\\bdata-img="'+k+'"[^>]*>'));return m?m[0]:''}
@@ -2384,9 +2386,9 @@ function logoApply(h,U){if(typeof h!=='string'||!C)return h;
    else if(d0){t=t.replace(/\sdata-d0="[^"]*"/,'');t=t.replace(/\bsrc="[^"]*"/,function(){return 'src="'+d0[1]+'"'})}
    if(sl)t=t.replace(/\balt="[^"]*"/,function(){return 'alt="'+esc(imgDesc(sl))+'"'});
    return t})});
- var o=(C.img||{}).logo||{},ic=o.f&&o.ic?o.ic:null;
+ var o=(C.img||{}).logo||{},own=(C.img||{}).icon||{},lic=o.f&&o.ic?o.ic:null,ic=own.f&&own.ic?own.ic:lic;
  LOGO_ICONS.forEach(function(r){var p=ic&&ic[r[0]]&&ic[r[0]].f?U(ic[r[0]]):r[2];h=h.replace(new RegExp('('+rxq(r[1])+')[^"]*(")'),function(_,a,b){return a+esc(p)+b})});
- var p192=ic&&ic.b&&ic.b.f?U(ic.b):'assets/icon-192.png';
+ var p192=lic&&lic.b&&lic.b.f?U(lic.b):'assets/icon-192.png';
  if(/^(assets|photos)\//.test(p192))h=h.replace(/("logo"\s*:\s*"https?:\/\/[^"]*?\/)(?:assets\/icon-192\.png|photos\/[\w-]+\.(?:png|webp))(")/,function(_,a,b){return a+p192+b});
  return h}
 (function(){var _ia=imgApply;imgApply=function(h,U){return logoApply(_ia(h,U),U)}})();
@@ -2394,28 +2396,38 @@ function logoApply(h,U){if(typeof h!=='string'||!C)return h;
 (function(){var _is=imgSet;imgSet=function(k,o){if(o&&!o.f)delete o.ic;return _is(k,o)}})();
 (function(){var _ic=imgCard;imgCard=function(sl){var h=_ic(sl);if(!sl.logo)return h;
  return h.replace('class="imgt"','class="imgt logo"').replace('>Αλλαγμένη<','>Αλλαγμένο<').replace('>Αλλαγή φωτογραφίας<','>Αλλαγή λογοτύπου<').replace('>Επαναφορά αρχικής<','>Επαναφορά αρχικού<').replace('<summary>Περιγραφή της φωτογραφίας</summary>','<summary>Περιγραφή του λογοτύπου</summary>').replace('accept="image/*"','accept="image/png,image/webp,image/svg+xml,image/jpeg,image/*"')}})();
-(function(){var _di=drawImg;drawImg=function(){var r=_di.apply(this,arguments),d=document.querySelector('details.imgg[data-imgg=logos] summary p');if(d){var n=['logo','logom'].filter(function(k){return imgCh((C.img||{})[k])}).length;d.textContent='2 λογότυπα'+(n?' · '+n+(n===1?' αλλαγμένο':' αλλαγμένα'):'')}return r}})();
-IMGG.unshift(['logos','Λογότυπα','Φαίνονται πάνω και κάτω σε κάθε σελίδα του site. Το λογότυπο της Κατασκήνωσης γίνεται και το μικρό εικονίδιο του site (στην καρτέλα του browser και στην οθόνη του κινητού).']);
-[['logo','Λογότυπο της Κατασκήνωσης','Πάνω αριστερά σε κάθε σελίδα, κάτω στο footer και στη λίστα «για τη βαλίτσα». Γίνεται και το εικονίδιο του site.','Σφραγίδα της Κατασκήνωσης «ΘΑΒΩΡ»'],
+(function(){var _di=drawImg;drawImg=function(){var r=_di.apply(this,arguments),d=document.querySelector('details.imgg[data-imgg=logos] summary p');if(d){var n=['logo','logom','icon'].filter(function(k){return imgCh((C.img||{})[k])}).length;d.textContent='2 λογότυπα και το μικρό εικονίδιο'+(n?' · '+n+(n===1?' αλλαγμένο':' αλλαγμένα'):'')}return r}})();
+IMGG.unshift(['logos','Λογότυπα','Φαίνονται πάνω και κάτω σε κάθε σελίδα του site. Στο «Μικρό εικονίδιο» βάζετε, αν θέλετε, πιο απλό σχέδιο για την καρτέλα του browser και την οθόνη του κινητού.']);
+[['logo','Λογότυπο της Κατασκήνωσης','Πάνω αριστερά σε κάθε σελίδα, κάτω στο footer και στη λίστα «για τη βαλίτσα». Γίνεται και το μικρό εικονίδιο, αν δεν έχετε βάλει δικό του.','Σφραγίδα της Κατασκήνωσης «ΘΑΒΩΡ»'],
  ['logom','Λογότυπο της Μητρόπολης','Πάνω δεξιά σε κάθε σελίδα (στον υπολογιστή) και κάτω στο footer.','Σφραγίδα Ιεράς Μητροπόλεως Αργολίδος']].reverse().forEach(function(r){
  var sl={k:r[0],l:r[1],w:r[2],alt:r[3],logo:1,pg:'logos',tip:'Καλύτερα τετράγωνο, με διάφανο φόντο (PNG ή SVG). Αν δεν είναι τετράγωνο, μπαίνει στο κέντρο, χωρίς να κοπεί.'};
  Object.defineProperty(sl,'d',{get:function(){return logoDef(r[0])},enumerable:true});IMGS.unshift(sl)});
+/* Μικρό εικονίδιο: δικό του σχέδιο· χωρίς αυτό ακολουθεί το λογότυπο */
+(function(){var sl={k:'icon',l:'Μικρό εικονίδιο',w:'Στην καρτέλα του browser και στην οθόνη του κινητού.',alt:'',logo:1,pg:'logos',tip:'Τετράγωνο, με απλό σχέδιο και χωρίς μικρά γράμματα (PNG ή SVG). Αν δεν βάλετε, ακολουθεί το λογότυπο της Κατασκήνωσης.'};
+ function eff(z){var I=C.img||{},o=I.icon&&I.icon.f&&I.icon.ic||I.logo&&I.logo.f&&I.logo.ic;return o&&o[z]&&o[z].f?src(o[z]):imgDefURL(z==='s'?'assets/favicon-32.png':z==='a'?'assets/apple-touch-icon.png':'assets/icon-192.png')}
+ Object.defineProperty(sl,'d',{get:function(){return 'assets/icon-192.png'},enumerable:true});
+ IMGS.splice(2,0,sl);
+ var _ic=imgCard;imgCard=function(x){var h=_ic(x);if(x.k!=='icon')return h;
+  if(!imgCh((C.img||{}).icon))h=h.replace(/(<div class="imgt[^"]*"><img src=")[^"]*/,function(_,a){return a+esc(eff('b'))});
+  return h.replace('>Αλλαγή λογοτύπου<','>Αλλαγή εικονιδίου<').replace('>Επαναφορά αρχικού<','>Επαναφορά<').replace(/<details class="imgd">[\s\S]*?<\/details>/,function(){return '<div class="icpv" aria-hidden="true"><span class="ict"><img src="'+esc(eff('s'))+'" alt="">Κατασκήνωση…</span><span class="ica"><img src="'+esc(eff('a'))+'" alt=""></span></div>'})}})();
+/* γεμάτη εικόνα (χωρίς διάφανες γωνίες) → πιάνει όλο το εικονίδιο του κινητού, χωρίς λευκό περιθώριο */
+function logoFull(B){if(Math.abs(B.w-B.h)>Math.max(B.w,B.h)*.02)return false;var d=logoCanvas(B,64).getContext('2d').getImageData(0,0,64,64).data;return [[1,1],[62,1],[1,62],[62,62]].every(function(q){return d[(q[1]*64+q[0])*4+3]>250})}
 function logoSrc(file){if(/svg/i.test(file.type)||/\.svg$/i.test(file.name||''))return viaImg(file).then(function(im){var w=im.naturalWidth||im.width||0,h=im.naturalHeight||im.height||0;if(!w||!h)w=h=600;return {im:im,w:w,h:h,vec:1}});
  return bitmap(file).then(function(b){return {im:b,w:b.width,h:b.height}})}
 function logoCanvas(B,S,bg,pad){var c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');x.imageSmoothingQuality='high';if(bg){x.fillStyle=bg;x.fillRect(0,0,S,S)}
  var inner=S*(1-2*(pad||0)),r=Math.min(inner/B.w,inner/B.h),w=B.w*r,h=B.h*r;x.drawImage(B.im,(S-w)/2,(S-h)/2,w,h);return c}
 function blobOf(c,type,q){return new Promise(function(res){c.toBlob(res,type,q)})}
-function logoProc(file,withIcons){return logoSrc(file).then(function(B){if(!B.w||!B.h)throw new Error('empty');
+function logoProc(file,withIcons,own){return logoSrc(file).then(function(B){if(!B.w||!B.h)throw new Error('empty');
  var S=B.vec?600:Math.max(64,Math.min(600,Math.max(B.w,B.h))),c=logoCanvas(B,S);
  return blobOf(c,'image/webp',.92).then(function(b){return b&&b.type==='image/webp'?{b:b,x:'webp'}:blobOf(c,'image/png').then(function(p){return {b:p,x:'png'}})}).then(function(M){
   if(!M.b)throw new Error('encode');var f=rid();newImg[f]={b:M.b,t:M.b};var o={f:f,x:M.x,w:S,h:S};if(!withIcons)return o;
-  var J=[['s',32,'',0],['b',192,'',0],['a',180,'#ffffff',.08]];
+  var J=[['s',32,'',0],['b',192,'',0],['a',180,'#ffffff',own&&logoFull(B)?0:.08]];
   return Promise.all(J.map(function(j){return blobOf(logoCanvas(B,j[1],j[2],j[3]),'image/png')})).then(function(L){o.ic={};L.forEach(function(b,i){if(!b)return;var g=rid();newImg[g]={b:b,t:b};o.ic[J[i][0]]={f:g,x:'png'}});return o})})})}
-window.addEventListener('change',function(e){var up=e.target.closest&&e.target.closest('[data-imgup="logo"],[data-imgup="logom"]');if(!up)return;e.stopImmediatePropagation();
+window.addEventListener('change',function(e){var up=e.target.closest&&e.target.closest('[data-imgup="logo"],[data-imgup="logom"],[data-imgup="icon"]');if(!up)return;e.stopImmediatePropagation();
  var k=up.getAttribute('data-imgup'),f=up.files&&up.files[0];if(!f)return;
  if(!/^image\//.test(f.type)&&!/\.(svg|png|webp|jpe?g)$/i.test(f.name||'')){alert('Επιλέξτε αρχείο εικόνας (PNG, SVG, WebP ή JPG).');return}
  var card=up.closest('.imgc');if(card)card.classList.add('busy');
- logoProc(f,k==='logo').then(function(p){var o=Object.assign({},(C.img||{})[k]||{});delete o.ic;Object.assign(o,p);imgSet(k,o)}).catch(function(){if(card)card.classList.remove('busy');alert('Το λογότυπο δεν μπόρεσε να ανοίξει. Δοκιμάστε άλλο αρχείο (PNG, SVG ή JPG).')})},true);
+ logoProc(f,k!=='logom',k==='icon').then(function(p){var o=Object.assign({},(C.img||{})[k]||{});delete o.ic;Object.assign(o,p);imgSet(k,o)}).catch(function(){if(card)card.classList.remove('busy');alert((k==='icon'?'Το εικονίδιο':'Το λογότυπο')+' δεν μπόρεσε να ανοίξει. Δοκιμάστε άλλο αρχείο (PNG, SVG ή JPG).')})},true);
 
 /* ===================== Αναίρεση όλων ===================== */
 function cNorm(o){if(Array.isArray(o))return o.map(cNorm);if(o&&typeof o==='object'){var r={};Object.keys(o).sort().forEach(function(k){var v=cNorm(o[k]);if(v==null||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))return;r[k]=v});return r}return o}
