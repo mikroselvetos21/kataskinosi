@@ -1620,6 +1620,10 @@ nav a{border-radius:10px}
 .cform :is(input[type=text],input[type=tel],textarea){padding:15px 17px;border-width:1px;border-color:#e2d5b8;border-radius:10px}
 .cform .fld :is(input,textarea.grow){min-height:58px;padding-left:44px;padding-right:12px}
 .fld.fld-top svg{top:29px}
+.cform select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-height:58px;padding:15px 44px;border:1px solid #e2d5b8;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f777d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;color:var(--ink);font:inherit;font-weight:400;font-size:1rem;text-overflow:ellipsis;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.cform select:hover{border-color:#b6cbd0}
+.cform select:focus{outline:none;border-color:var(--sea-d);box-shadow:0 0 0 4px rgba(255,197,49,.38)}
+.cform .lt{overflow-wrap:anywhere}
 .cform .segs{gap:10px}
 .cform .segs span{min-height:54px;border-width:1px;border-radius:10px}
 .cform .segs input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--ink);box-shadow:none}
@@ -2096,6 +2100,18 @@ var PLABEL={agoria:'Περίοδος αγοριών',koritsia:'Περίοδος 
 [].slice.call(f.querySelectorAll('textarea.grow')).forEach(function(t){function fit(){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}t.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()});t.addEventListener('input',function(){if(/\s/.test(t.value)){var p=t.selectionStart,o=t.value.length;t.value=t.value.replace(/\s+/g,'');p-=o-t.value.length;t.setSelectionRange(p,p)}fit()});window.addEventListener('resize',fit);f.addEventListener('reset',function(){setTimeout(fit,0)});document.addEventListener('viewshow',function(){setTimeout(fit,0)});fit()});
 f.addEventListener('change',function(e){if(e.target.name==='period'){var fs=f.querySelector('.seg');if(fs)fs.classList.remove('bad')}});
 var msg=document.getElementById('fmsg'),mt=null;
+/* cf-extra: επιπλέον πεδία από τη Διαχείριση, C.form.x = [{i:id, l:τίτλος, t:'sel' για λίστα, o:[επιλογές], r:υποχρεωτικό, h:κρυφό}]· μπαίνουν πριν από το «Μήνυμα» */
+var XF=[];(function(){var X=[],ta=f.elements.msg,at=ta&&ta.closest('label.f');try{X=(JSON.parse(document.getElementById('site-content').textContent).form||{}).x||[]}catch(e){}
+ if(!at||!Array.isArray(X))return;
+ X.slice(0,8).forEach(function(o){if(!o||o.h||typeof o.l!=='string'||!o.l.trim())return;var sel=o.t==='sel',op=sel&&Array.isArray(o.o)?o.o.filter(function(v){return typeof v==='string'&&v.trim()}):[];if(sel&&!op.length)return;
+  var w=document.createElement('label');w.className='f';w.innerHTML='<span class="lt"><span></span>'+(o.r?' <span class="req" aria-hidden="true">*</span>':'')+'</span><span class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(sel?'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>':'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>')+'</svg></span>';
+  w.querySelector('.lt span').textContent=o.l.trim();var el=document.createElement(sel?'select':'input');
+  if(sel){el.add(new Option('Επιλέξτε',''));op.forEach(function(v){el.add(new Option(v.trim(),v.trim()))})}else{el.type='text';el.maxLength=200}
+  el.name='x_'+o.i;el.required=!!o.r;w.querySelector('.fld').appendChild(el);at.parentNode.insertBefore(w,at);XF.push({l:o.l.trim(),el:el})});
+ /* παλιό script (πριν από το 1.9): τα πεδία φεύγουν μέσα στο μήνυμα, που δέχεται έως 3.000 χαρακτήρες */
+ if(XF.length){var n=XF.reduce(function(a,x){return a+x.l.length+3+(x.el.maxLength>0?x.el.maxLength:Math.max.apply(null,[].map.call(x.el.options,function(q){return q.value.length})))},2);ta.maxLength=Math.max(1000,Math.floor((3000-n)/100)*100)}})();
+function xVals(){return XF.map(function(x){return {l:x.l,v:x.el.value.trim()}})}
+function xText(){return xVals().filter(function(x){return x.v}).map(function(x){return x.l+': '+x.v+'\n'}).join('')}
 /* μετρητής χαρακτήρων στο «Μήνυμα» */
 (function(){var ta=f.elements.msg,mc=document.getElementById('msgCnt');if(!ta||!mc)return;var mx=ta.maxLength>0?ta.maxLength:3000;function cnt(){var n=ta.value.length;mc.textContent=n.toLocaleString('el-GR')+' / '+mx.toLocaleString('el-GR');mc.classList.toggle('near',n>=mx*0.9)}ta.addEventListener('input',cnt);f.addEventListener('reset',function(){setTimeout(cnt,0)});cnt()})();
 /* Η ειδοποίηση επιτυχούς αποστολής μένει 5 δευτερόλεπτα και μετά σβήνει */
@@ -2126,7 +2142,7 @@ f.addEventListener('submit',async function(e){e.preventDefault();msgClear();var 
 [].slice.call(f.querySelectorAll('[required]')).forEach(function(el){if(el.type==='radio'){var none=!f.querySelector('input[name="'+el.name+'"]:checked');var fs=el.closest('.seg');if(fs)fs.classList.toggle('bad',none);if(none){ok=false;miss=true}return}var empty=el.type==='checkbox'?!el.checked:!el.value.trim(),bad=empty;if(empty)miss=true;if(el.name==='email'&&!empty&&!/^\S+@\S+\.\S+$/.test(el.value.trim())){bad=true;be=true}if(el.name==='phone'&&!empty&&!okPhone(el.value)){bad=true;bp=true}if(el.name==='name'&&!empty&&!okName(el.value)){bad=true;bn=true}if(el.maxLength>0&&el.value.length>el.maxLength){bad=true;bl=true}el.classList.toggle('bad',bad);if(bad)ok=false});
 var sj=f.elements.subject;if(sj&&sj.maxLength>0&&sj.value.length>sj.maxLength){sj.classList.add('bad');ok=false;bl=true}
 ['name','email','phone'].forEach(function(n){var el=f.elements[n];if(!el||el.required||el.disabled)return;var x=el.value.trim();if(!x)return;if(n==='name'?!okName(x):n==='email'?!/^\S+@\S+\.\S+$/.test(x):!okPhone(x)){el.classList.add('bad');ok=false;if(n==='name')bn=true;else if(n==='email')be=true;else bp=true}});
-if(!ok){var t=[];if(miss){var rq=PH('cf.req'),pi=f.querySelector('input[name=period]');if(!(pi&&pi.required&&!pi.disabled))rq=rq.replace(/επιλέξτε περίοδο,\s*/,'');t.push(rq)};if(bn)t.push(PH('cf.name'));if(bp)t.push(PH('cf.tel'));if(be)t.push(PH('cf.mail'));if(bl)t.push(PH('cf.long'));msg.style.color='#c00000';msg.textContent=t.join(' ');return}
+if(!ok){var t=[];if(miss){var rq=PH('cf.req'),pi=f.querySelector('input[name=period]');if(!(pi&&pi.required&&!pi.disabled))rq=rq.replace(/επιλέξτε περίοδο,\s*/,'');t.push(rq)};if(bn)t.push(PH('cf.name'));if(bp)t.push(PH('cf.tel'));if(be)t.push(PH('cf.mail'));if(bl)t.push(PH('cf.long').replace('3.000',(f.elements.msg.maxLength>0?f.elements.msg.maxLength:3000).toLocaleString('el-GR')));msg.style.color='#c00000';msg.textContent=t.join(' ');return}
 if(f.elements.botcheck&&f.elements.botcheck.checked)return;
 if(!t0||Date.now()-t0<3000){msg.style.color='#c00000';msg.textContent=PH('cf.wait');return}
 if(left()>0){msg.style.color='#c00000';msg.textContent='Μπορείτε να στείλετε νέο μήνυμα σε '+Math.ceil(left()/1000)+' δευτερόλεπτα.';return}
@@ -2147,7 +2163,7 @@ btn.disabled=true;msg.style.color='var(--ink)';msg.textContent='Αποστολή
 var needAct=false,tooMany=false;
 try{
 var okSend=false;
-var payload=JSON.stringify({period:PL,name:v('name'),email:v('email'),phone:v('phone'),message:v('msg')});
+var payload=JSON.stringify({period:PL,name:v('name'),email:v('email'),phone:v('phone'),message:(XF.length&&xText()?xText()+'\n':'')+v('msg')});
 /* κρατάμε και το μήνυμα της υπηρεσίας για να ξέρουμε γιατί απέτυχε */
 function post(url,body,ms){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},ms);
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:body,signal:ac?ac.signal:undefined}).then(function(r){return r.json().catch(function(){return {success:false,message:'HTTP '+r.status}})}).then(function(d){return {ok:!!d&&(d.success===true||d.success==='true'),m:String(d&&d.message||'')}}).catch(function(x){return {ok:false,m:x&&x.name==='AbortError'?'timeout':'network'}}).finally(function(){clearTimeout(tm)})}
@@ -2157,7 +2173,7 @@ var GS=(function(){try{var u=(JSON.parse(document.getElementById('site-content')
 function postGS(url,body,ms){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},ms);
  return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow',signal:ac?ac.signal:undefined}).then(function(r){return r.json().catch(function(){return {ok:false,error:'HTTP '+r.status}})}).then(function(d){return {ok:!!d&&d.ok===true,m:String(d&&d.error||'')}}).catch(function(x){return {ok:false,m:x&&x.name==='AbortError'?'timeout':'network'}}).finally(function(){clearTimeout(tm)})}
 var res;
-if(GS){res=[await postGS(GS,JSON.stringify({action:'send',period:per,to:CFTO,name:P.name,email:P.email,phone:P.phone,subject:v('subject'),message:P.message,consent:!!(f.elements.ok&&f.elements.ok.checked),botcheck:!!(f.elements.botcheck&&f.elements.botcheck.checked)}),25000)]}
+if(GS){res=[await postGS(GS,JSON.stringify({action:'send',period:per,to:CFTO,name:P.name,email:P.email,phone:P.phone,subject:v('subject'),message:P.message,text:XF.length?v('msg'):undefined,extra:XF.length?xVals():undefined,consent:!!(f.elements.ok&&f.elements.ok.checked),botcheck:!!(f.elements.botcheck&&f.elements.botcheck.checked)}),25000)]}
 else throw new Error('no script');
 okSend=res.some(function(x){return x.ok});
 var why=res.filter(function(x){return !x.ok}).map(function(x){return x.m}).join(' | ');if(why)try{console.warn('Google Script:',why)}catch(e4){}
@@ -2165,7 +2181,7 @@ needAct=/activ/i.test(why);tooMany=/too_many/.test(why);
 if(okSend){lastSent=Date.now();try{localStorage.setItem(LK,String(lastSent))}catch(e3){}t0=0;f.reset();msg.style.color='#1a7a3a';msg.textContent=PH('cf.ok');mt=setTimeout(function(){msg.classList.add('out');mt=setTimeout(function(){msg.textContent='';msg.classList.remove('out')},400)},4600);cool();return}
 throw new Error('fail')
 }catch(err){
-var body='Αφορά: '+PL+'\nΟνοματεπώνυμο: '+v('name')+'\nEmail: '+v('email')+'\nΤηλέφωνο: '+v('phone')+'\n\n'+v('msg');
+var body='Αφορά: '+PL+'\nΟνοματεπώνυμο: '+v('name')+'\nEmail: '+v('email')+'\nΤηλέφωνο: '+v('phone')+'\n'+xText()+'\n'+v('msg');
 var mt2='mailto:'+TOS.join(',')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
 /* δεν ανοίγουμε μόνοι μας το πρόγραμμα email (σε πολλά κινητά δεν κάνει τίποτα)· δίνουμε δύο καθαρές επιλογές και το μήνυμα μένει στη φόρμα */
 msg.style.color='#c00000';msg.textContent='';var tx=document.createElement('span');tx.textContent=tooMany?'Έχετε ήδη στείλει αρκετά μηνύματα την τελευταία ώρα. Θα τα δούμε και θα σας απαντήσουμε· αν χρειάζεται κάτι ακόμα, δοκιμάστε ξανά σε μία ώρα ή αντιγράψτε το μήνυμα:':'Το μήνυμα δεν έφυγε αυτή τη φορά. '+(TOS.length?'Δοκιμάστε ξανά σε λίγο ή στείλτε το από το δικό σας email:':'Δοκιμάστε ξανά σε λίγο· για να μη χαθεί, μπορείτε να αντιγράψετε το μήνυμα:');msg.appendChild(tx);
