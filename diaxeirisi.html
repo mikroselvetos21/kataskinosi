@@ -1512,7 +1512,7 @@ $('#tpl').addEventListener('change',function(){var f=this.files&&this.files[0];t
  var sus=/thavor_gh|api\.github\.com|github_pat_/i.test(t);
  if(sus){alert('Αυτό το αρχείο περιέχει κώδικα που προσπαθεί να διαβάσει το κλειδί πρόσβασης ή να μιλήσει απευθείας με το GitHub. Δεν φορτώθηκε.\n\nΜη χρησιμοποιήσετε αυτό το αρχείο και ενημερώστε τον υπεύθυνο του site.');return}
  if(nw.length&&!confirm('Προσοχή: το νέο σχέδιο συνδέεται με διευθύνσεις που δεν υπήρχαν πριν:\n\n'+nw.slice(0,12).join('\n')+'\n\nΣυνεχίστε μόνο αν το αρχείο σάς το έστειλε κάποιος που εμπιστεύεστε. Να φορτωθεί;'))return;
- if(!tplNew)indexText0=indexText;indexText=t;tplNew=true;dirty++;stats();var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Το νέο σχέδιο φορτώθηκε.</b><p style="margin:6px 0 0">Οι αναρτήσεις σας διατηρούνται. Πατήστε «'+SAVE_LBL[MODE]+'» για να εφαρμοστεί.</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})})});
+ if(!tplNew)indexText0=indexText;msgSeed(indexText,t);indexText=t;tplNew=true;dirty++;stats();drawImg();var box=$('#donebox');box.className='done';box.hidden=false;box.innerHTML='<b>Το νέο σχέδιο φορτώθηκε.</b><p style="margin:6px 0 0">Οι αναρτήσεις σας διατηρούνται. Πατήστε «'+SAVE_LBL[MODE]+'» για να εφαρμοστεί.</p>';box.scrollIntoView({behavior:'smooth',block:'nearest'})})});
 
 /* ---------- Φόρμα ανάρτησης ---------- */
 function openEd(a){
@@ -2065,11 +2065,23 @@ IMGS.push(
  {k:'why1',bg:1,nw:1,d:'--parea',mx:1800,l:'Γιατί ΘΑΒΩΡ · μεγάλη φωτογραφία',w:'Η μεγάλη κυματιστή φωτογραφία δίπλα στο κείμενο «Γιατί Κατασκήνωση ΘΑΒΩΡ;». Τώρα δείχνει μια προσωρινή.',tip:'Όρθια φωτογραφία μιας παρέας, με τα πρόσωπα στη μέση και λίγο πιο πάνω: οι άκρες κόβονται και το κάτω μέρος σβήνει.',alt:'Παιχνίδι στα γήπεδα της Κατασκήνωσης'},
  {k:'why2',bg:1,nw:1,d:'--p0898',mx:1200,l:'Γιατί ΘΑΒΩΡ · μικρή αριστερά',w:'Η μικρή γερτή φωτογραφία μπροστά από τη μεγάλη, αριστερά.',tip:'Οριζόντια φωτογραφία. Αν δεν βάλετε δική της, δείχνει την πρώτη κυλιόμενη.',alt:'Ηλιοβασίλεμα στο Όρος Φαρμακάς'},
  {k:'why3',bg:1,nw:1,d:'--p0065',mx:1200,l:'Γιατί ΘΑΒΩΡ · μικρή δεξιά',w:'Η μικρή γερτή φωτογραφία μπροστά από τη μεγάλη, δεξιά.',tip:'Οριζόντια φωτογραφία. Αν δεν βάλετε δική της, δείχνει την τέταρτη κυλιόμενη.',alt:'Η Κατασκήνωση από ψηλά'});
+IMGS.push(
+ {k:'msg1',bg:1,nw:1,d:'--minyma',mx:1800,l:'Μήνυμα Μητροπολίτη · μεγάλη φωτογραφία',w:'Η μεγάλη κυματιστή φωτογραφία δίπλα στο «Μήνυμα του Μητροπολίτη».',tip:'Όρθια φωτογραφία, με το κύριο θέμα στη μέση: οι άκρες κόβονται και το κάτω μέρος σβήνει.',alt:'Η Κατασκήνωση μέσα στο δάσος, από ψηλά'},
+ {k:'msg2',bg:1,nw:1,d:'--p0898',mx:1200,l:'Μήνυμα Μητροπολίτη · μικρή αριστερά',w:'Η μικρή γερτή φωτογραφία κάτω αριστερά, μπροστά από τη μεγάλη.',tip:'Οριζόντια φωτογραφία. Αν δεν βάλετε δική της, δείχνει την πρώτη κυλιόμενη.',alt:'Ηλιοβασίλεμα στο Όρος Φαρμακάς'},
+ {k:'msg3',bg:1,nw:1,d:'--p0064',mx:1200,l:'Μήνυμα Μητροπολίτη · μικρή δεξιά',w:'Η μικρή γερτή φωτογραφία δεξιά, μπροστά από τη μεγάλη.',tip:'Οριζόντια φωτογραφία. Αν δεν βάλετε δική της, δείχνει τη δεύτερη κυλιόμενη.',alt:'Τα γήπεδα της Κατασκήνωσης'});
+/* Όταν περνά για πρώτη φορά το σχέδιο με τις θέσεις msg1-3: μπαίνουν οι φωτογραφίες που υπήρχαν ήδη στο μήνυμα,
+   αλλιώς δύο από τα άλμπουμ (το βουνό και το εκκλησάκι), αν υπάρχουν ακόμη */
+function msgSeed(old,nw){if(old.indexOf('data-img="msg1"')>=0||nw.indexOf('data-img="msg1"')<0)return;
+ var I=C.img||{},m=I.mitro||{},L=(m.L||[]).filter(function(p){return p&&p.f}),P={};if(I.msg1||I.msg2||I.msg3)return;
+ if(L.length)L.slice(0,3).forEach(function(p,i){P['msg'+(i+1)]=clone(p)});
+ else [['msg1','20261126-5mwyhd','Το βουνό πάνω από την Κατασκήνωση'],['msg2','20261126-dyjy28','Εκκλησάκι μέσα στον βράχο, με αναμμένα καντήλια']].forEach(function(r){
+  Object.keys(C.albums||{}).forEach(function(k){(C.albums[k]||[]).forEach(function(p){if(p&&p.f===r[1])P[r[0]]=Object.assign(clone(p),{alt:r[2],sa:1})})})});
+ if(Object.keys(P).length)C.img=Object.assign({},I,P)}
 /* nw: θέση που υπάρχει μόνο στο νεότερο σχέδιο· με παλιότερο index.html δεν εμφανίζεται */
-function imgHas(sl){return !sl.nw||indexText.indexOf('data-img="'+sl.k+'"')>=0}
-var IMGPG={hero:'oles',p1:'arxiki',p2:'arxiki',p3:'arxiki',p4:'arxiki',why1:'arxiki',why2:'arxiki',why3:'arxiki',mitro:'arxiki',kc1:'kat',kc2:'kat',kc3:'kat',kc4:'kat',kc5:'kat',omad:'steleh',mag:'steleh',cert:'egrafes'};
+function imgHas(sl){if(sl.k==='mitro')return indexText.indexOf('data-img="msg1"')<0;return !sl.nw||indexText.indexOf('data-img="'+sl.k+'"')>=0}
+var IMGPG={hero:'oles',p1:'arxiki',p2:'arxiki',p3:'arxiki',p4:'arxiki',why1:'arxiki',why2:'arxiki',why3:'arxiki',msg1:'arxiki',msg2:'arxiki',msg3:'arxiki',mitro:'arxiki',kc1:'kat',kc2:'kat',kc3:'kat',kc4:'kat',kc5:'kat',omad:'steleh',mag:'steleh',cert:'egrafes'};
 IMGS.forEach(function(sl){sl.pg=IMGPG[sl.k]});
-var GAL_MAX=8,VMAP={'--parea':'assets/p0028.webp','--hero':'assets/hero.jpg','--p0898':'assets/p0898.webp','--p0064':'assets/p0064.webp','--p0028':'assets/p0028.webp','--p0065':'assets/p0065.webp'};
+var GAL_MAX=8,VMAP={'--minyma':'assets/hero.jpg','--parea':'assets/p0028.webp','--hero':'assets/hero.jpg','--p0898':'assets/p0898.webp','--p0064':'assets/p0064.webp','--p0028':'assets/p0028.webp','--p0065':'assets/p0065.webp'};
 function imgCh(o){return !!(o&&(o.f||(o.L&&o.L.length)))}
 function imgDesc(sl){var o=(C.img||{})[sl.k]||{};return o.alt!=null?o.alt:(sl.alt||(sl.ar?sl.ar[0][1]:''))}
 /* Μεσαία μεγέθη μέσα στο index.html. Μπαίνουν μόνο στη δημοσίευση (buildIndex) και μόνο αν το σχέδιο τα υποστηρίζει (<style id="picsm">).
@@ -2118,7 +2130,7 @@ function drawImg(){var box=$('#imgList');if(!box)return;$('#imgOld').hidden=!(in
  box.innerHTML=IMGG.map(function(g){var L=IMGS.filter(function(sl){return sl.pg===g[0]&&imgHas(sl)});if(!L.length)return '';var nch=L.filter(function(sl){return imgCh((C.img||{})[sl.k])}).length,ng=L.filter(function(sl){return sl.gal}).length,np=L.length-ng,sm=[];
   if(np)sm.push(np+(np===1?' φωτογραφία':' φωτογραφίες'));if(ng)sm.push(ng+(ng===1?' συλλογή':' συλλογές'));if(nch)sm.push(nch+(nch===1?' αλλαγμένη':' αλλαγμένες'));
   return '<details class="sec dsec imgg" data-imgg="'+g[0]+'"'+(IMGopen[g[0]]?' open':'')+'><summary class="sech"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg></span><div><h3>'+esc(g[1])+'</h3><p>'+esc(sm.join(' · '))+'</p></div><span class="dchev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></summary><div class="dbody">'+(g[2]?'<p class="hint">'+esc(g[2])+'</p>':'')+(g[0]==='steleh'?'<p><button type="button" class="btn" data-gostaff>Ονόματα και φωτογραφίες του Αρχηγείου ›</button></p>':'')+'<div class="imgl">'+L.map(imgCard).join('')+'</div></div></details>'}).join('')}
-function imgGo(k){showTab('img');var c=document.querySelector('[data-imgk="'+k+'"]'),d=c&&c.closest('details');if(d)d.open=true;setTimeout(function(){hFlash(c)},60)}
+function imgGo(k){if(k==='mitro'&&indexText.indexOf('data-img="msg1"')>=0)k='msg1';showTab('img');var c=document.querySelector('[data-imgk="'+k+'"]'),d=c&&c.closest('details');if(d)d.open=true;setTimeout(function(){hFlash(c)},60)}
 function galSet(k,L){var o=Object.assign({},(C.img||{})[k]||{});if(L&&L.length)o.L=L;else delete o.L;imgSet(k,o)}
 document.addEventListener('change',function(e){var g=e.target.closest&&e.target.closest('[data-galup]');if(!g)return;var k=g.getAttribute('data-galup'),sl=IMGS.filter(function(x){return x.k===k})[0],F=[].slice.call(g.files||[]).filter(function(f){return /^image\//.test(f.type)});if(!sl||!F.length)return;
  var cur=(((C.img||{})[k]||{}).L||[]).slice(),room=GAL_MAX-cur.length;if(F.length>room){alert('Κάθε συλλογή δέχεται έως '+GAL_MAX+' φωτογραφίες. Θα προστεθούν οι πρώτες '+room+'.');F=F.slice(0,room)}
@@ -2133,11 +2145,11 @@ document.addEventListener('change',function(e){var up=e.target.closest&&e.target
  if(up){var k=up.getAttribute('data-imgup'),sl=IMGS.filter(function(x){return x.k===k})[0],f=up.files&&up.files[0];if(!sl||!f)return;
   if(!/^image\//.test(f.type)){alert('Επιλέξτε αρχείο φωτογραφίας (π.χ. JPG ή PNG).');return}
   var card=up.closest('.imgc');if(card)card.classList.add('busy');
-  proc(f,'',sl.mx,sl.md,sl.ms).then(function(p){var o=withM(Object.assign({},(C.img||{})[k]||{}),p);o.f=p.f;o.x=p.x;o.w=p.w;o.h=p.h;imgSet(k,o)}).catch(function(){if(card)card.classList.remove('busy');alert('Η φωτογραφία δεν μπόρεσε να ανοίξει. Δοκιμάστε άλλο αρχείο (JPG ή PNG).')});return}
+  proc(f,'',sl.mx,sl.md,sl.ms).then(function(p){var o=withM(Object.assign({},(C.img||{})[k]||{}),p);if(o.sa){delete o.sa;delete o.alt}o.f=p.f;o.x=p.x;o.w=p.w;o.h=p.h;imgSet(k,o)}).catch(function(){if(card)card.classList.remove('busy');alert('Η φωτογραφία δεν μπόρεσε να ανοίξει. Δοκιμάστε άλλο αρχείο (JPG ή PNG).')});return}
  var al=e.target.closest&&e.target.closest('[data-imgalt]');
  if(al){var k2=al.getAttribute('data-imgalt'),s2=IMGS.filter(function(x){return x.k===k2})[0],v=al.value.replace(/\s+/g,' ').trim(),o2=Object.assign({},(C.img||{})[k2]||{}),def=s2.alt||(s2.ar?s2.ar[0][1]:'');
-  if(!v||v===def)delete o2.alt;else o2.alt=v;if(JSON.stringify(o2)!==JSON.stringify((C.img||{})[k2]||{}))imgSet(k2,o2)}});
-document.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('[data-imgreset]');if(!r)return;var k=r.getAttribute('data-imgreset'),o=Object.assign({},(C.img||{})[k]||{});delete o.f;delete o.x;delete o.w;delete o.h;delete o.m;delete o.L;imgSet(k,o)});
+  if(v!==o2.alt)delete o2.sa;if(!v||v===def)delete o2.alt;else o2.alt=v;if(JSON.stringify(o2)!==JSON.stringify((C.img||{})[k2]||{}))imgSet(k2,o2)}});
+document.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('[data-imgreset]');if(!r)return;var k=r.getAttribute('data-imgreset'),o=Object.assign({},(C.img||{})[k]||{});delete o.f;delete o.x;delete o.w;delete o.h;delete o.m;delete o.L;if(o.sa){delete o.sa;delete o.alt}imgSet(k,o)});
 /* ---------- Αρχική οθόνη: «Τι θέλετε να κάνετε;» ---------- */
 function showHome(){if(draft)return;hsClear();$('#home').hidden=false;$('#navrow').hidden=true;$('#tabsnav').hidden=true;['arts','albs','reg','form','staff','txt','img','legal','ann','look','lay','old'].forEach(function(k){$('#tab-'+k).hidden=true});$('#donebox').hidden=true;homeUpd();window.scrollTo(0,0)}
 function showTab(k){$('#home').hidden=true;$('#navrow').hidden=false;$('#tabsnav').hidden=true;var b=document.querySelector('.tabs [data-tab="'+k+'"]');if(b)b.click();window.scrollTo(0,0)}
@@ -3237,7 +3249,7 @@ HSEC.push(['Εμφάνιση: χρώματα και γράμματα','Εμφά�
  ['Σελίδες και μενού','Σελίδες & ενότητες','μενού σελίδες απόκρυψη κρύψω σβήσω διαγραφή σειρά στελέχη κουμπί σελίδας',hSec('lay','#lyNavD')],
  ['Ενότητες κάθε σελίδας','Σελίδες & ενότητες','ενότητες σειρά μετακίνηση απόκρυψη σβήσιμο διαγραφή ενότητας',hSec('lay','#lySecD')],
  ['Προεπισκόπηση όλου του site','Προεπισκόπηση','προεπισκόπηση δοκιμή πώς θα φαίνεται κινητό υπολογιστής λάπτοπ',function(){fpvOpen('')}],
- ['Μητροπολίτης: φωτογραφία ή καρουζέλ','Βασικές φωτογραφίες','μητροπολίτης δεσπότης φωτογραφία καρουζέλ πολλές φωτογραφίες',function(){imgGo('mitro')}]);
+ ['Μητροπολίτης: φωτογραφίες','Βασικές φωτογραφίες','μητροπολίτης δεσπότης φωτογραφία καρουζέλ πολλές φωτογραφίες',function(){imgGo('mitro')}]);
 
 /* ---------- «Στελέχη»: φαίνεται στη Διαχείριση μόνο όσο φαίνεται η σελίδα στο site· τα email είναι στη «Φόρμα Επικοινωνίας» ---------- */
 function stfHid(){try{return navHid('steleh')}catch(e){return false}}
