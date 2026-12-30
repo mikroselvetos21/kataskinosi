@@ -2255,7 +2255,7 @@ t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function()
 (function(){
 var R=document.querySelector('.reel'),st=document.getElementById('reel');if(!R||!st)return;
 var slides=[].slice.call(st.querySelectorAll('.slide')),n=slides.length,caps=R.querySelector('.caps'),box=R.querySelector('.rdots');
-var cur=0,dots=[],cs=[],calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,stopped=calm,hover=false,focus=false,away=false;
+var cur=0,dots=[],cs=[],calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,stopped=calm,hover=false,focus=false,away=false,hid=document.hidden,held=[];
 slides.forEach(function(sl,i){
  sl.setAttribute('aria-roledescription','slide');sl.setAttribute('aria-label',(i+1)+' από '+n);
  var fc=sl.querySelector('figcaption'),c=document.createElement('div');c.className='cap';if(fc)c.innerHTML=fc.innerHTML;caps.appendChild(c);cs.push(c);
@@ -2276,7 +2276,7 @@ function go(i){
  void box.offsetWidth;if(dots[cur])dots[cur].classList.add('on');
 }
 function sync(){
- R.classList.toggle('paused',stopped||focus||away);R.classList.toggle('still',stopped);
+ R.classList.toggle('paused',stopped||focus||away||hid);R.classList.toggle('still',stopped);
  caps.setAttribute('aria-live',stopped?'polite':'off');
 }
 R.addEventListener('click',function(e){var b=e.target.closest('[data-rv]');if(b)go(cur+Number(b.getAttribute('data-rv')))});
@@ -2289,7 +2289,14 @@ st.addEventListener('pointerdown',function(e){x0=e.clientX});
 st.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45)go(cur+(dx<0?1:-1))});
 st.addEventListener('pointercancel',function(){x0=null});
 if(window.IntersectionObserver)new IntersectionObserver(function(es){away=!es[0].isIntersecting;sync()}).observe(R);
-document.addEventListener('visibilitychange',function(){away=document.hidden;sync()});
+/* Άλλη καρτέλα: ο browser αφήνει τον χρόνο των κινήσεων να τρέχει κρυφά, και στην επιστροφή η φωτογραφία θα πηδούσε.
+   Παγώνουμε κάθε κίνηση (μπάρα, ζουμ, σβήσιμο) εκεί που βρίσκεται και συνεχίζουμε στο πρώτο καρέ μετά την επιστροφή */
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden){requestAnimationFrame(function(){if(document.hidden)return;hid=false;sync();held.forEach(function(a){if(a.playState==='paused')a.play()});held=[]});return}
+ var A=R.getAnimations?R.getAnimations({subtree:true}).filter(function(a){return a.playState==='running'}).map(function(a){return [a,a.currentTime]}):[];
+ hid=true;sync();if(A.length)R.getAnimations({subtree:true});
+ A.forEach(function(h){var a=h[0];if(a.transitionProperty){a.pause();held.push(a)}if(h[1]!==null)a.currentTime=h[1]});
+});
 go(0);sync();
 })();
 /* Νέα: οι κενοί σύνδεσμοι των δειγμάτων άρθρων δεν οδηγούν πουθενά μέχρι να μπουν τα πραγματικά άρθρα */
