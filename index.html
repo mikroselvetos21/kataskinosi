@@ -1868,11 +1868,10 @@ nav a{border-radius:10px}
  .view .kitc.acc h3{border:0;padding-bottom:0}
 }
 .kpts{gap:4px}
-/* ===== Ξεκαθάρισμα στην Αρχική και στην Επικοινωνία: νέα, φόρμα και χάρτης χωρίς κουτιά ===== */
+/* ===== Ξεκαθάρισμα στην Αρχική και στην Επικοινωνία: φόρμα και χάρτης χωρίς κουτιά· τα νέα κρατούν τις κάρτες τους ===== */
 /* Αρχική */
 #v-arxiki .pf-who{background:none;padding:0;font-size:1rem}
-#v-arxiki .pf-who svg,#v-arxiki .artdate svg{display:none}
-#v-arxiki .artcard{box-shadow:none!important}
+#v-arxiki .pf-who svg{display:none}
 /* Επικοινωνία */
 #v-epikoinonia :is(.cmap,.cform){box-shadow:none}
 #v-epikoinonia .mapgate{background:#eef5f7}
@@ -1880,14 +1879,10 @@ nav a{border-radius:10px}
 #v-epikoinonia .mg-pin{width:auto;height:auto;background:none;box-shadow:none;color:var(--sea-d)}
 #v-epikoinonia .mg-pin svg{width:34px;height:34px;stroke-width:1.6}
 #v-epikoinonia .cform .btn{box-shadow:none}
-#v-arxiki .hnews .artcard{background:none;border:0;border-radius:0;overflow:visible}
-#v-arxiki .hnews .artcard .artimg{border-radius:12px;overflow:hidden}
-#v-arxiki .hnews .artcard .artbody{background:none;border:0;padding:18px 0 0}
 #v-epikoinonia :is(.cmap,.cform){background:none;border:0;border-radius:0;padding:0}
 #v-epikoinonia :is(.cmap,.cform)::before,#v-epikoinonia :is(.cmap,.cform)::after{display:none}
 #v-epikoinonia .contact{gap:clamp(40px,5vw,72px)}
 #v-epikoinonia .mapgate{background:#fbf5e9}
-@media (max-width:700px){#v-arxiki .hnews{gap:0}#v-arxiki .hnews .artcard{padding:14px 0;border-top:1px solid rgba(22,50,58,.16)}#v-arxiki .hnews .artcard:last-child{border-bottom:1px solid rgba(22,50,58,.16)}#v-arxiki .hnews .artcard .artbody{padding:0}}
 </style>
 <style id="theme">body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}:root{--bfont:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
 <script>/* Οι γραμματοσειρές του τίτλου και των κειμένων ζητούνται αμέσως, όποιες κι αν έχουν επιλεγεί στη Διαχείριση → Εμφάνιση → Γράμματα */
