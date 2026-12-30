@@ -781,7 +781,7 @@ linear-gradient(150deg,#e3f1f6,#e8f3ea 55%,#f4eee2)}
 html:not(.pics) .slide div.ph[style],html:not(.pics) .tmpf,html:not(.pics) .hbg::before{opacity:0}
 .slide div.ph[style],.tmpf,.hbg::before{transition:opacity .6s ease}
 /* Μενού κινητού/tablet: κουμπί ☰ που ανοίγει μενού σε όλη την οθόνη */
-.mreg,.burger,.mhead,.mfoot{display:none}
+.mreg,.burger,.mhead{display:none}
 @media (max-width:1140px){
 .top .wrap{flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;padding:8px clamp(16px,5vw,40px)}
 .top .seal{order:0;padding:4px 0}.top .seal img{height:58px}
@@ -793,7 +793,6 @@ opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s 
 html.mopen .top nav#mnav{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
 html.mopen{overflow:hidden}html.mopen .top{z-index:1000}
 .mhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
-.mseal img{height:58px;width:auto;display:block}
 .mclose{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer}
 .top nav#mnav a{padding:14px 18px;border-radius:16px;font-size:1.2rem;white-space:normal}
 .top nav#mnav a.reglink{margin-top:14px;text-align:center;background:var(--reg,#c00000);border-color:var(--reg,#c00000);color:#fff}
@@ -933,7 +932,7 @@ footer.site-f .wrap{position:relative;z-index:1;max-width:1200px}
 .top .logo .lcap{display:block;text-align:center;font-size:.66rem;font-weight:700;letter-spacing:.12em;line-height:1.25;color:var(--sea-d);white-space:nowrap}
 .top .logo img{display:block;flex:none;width:clamp(88px,7.4vw,112px);height:auto;border-radius:0}
 @media (min-width:1141px){.top .wrap{justify-content:space-between;padding-left:clamp(16px,4vw,180px);padding-right:clamp(16px,4vw,180px)}.top nav{order:1}.top .seal{order:2}.top .seal img{height:clamp(88px,7.4vw,112px)}}
-@media (max-width:1140px){.top .logo{order:0}.top .seal{display:none}.top .logo img{width:68px}.top .logo{gap:3px}.top .logo .lcap{font-size:.56rem;letter-spacing:.1em}.mseal img{height:84px}}
+@media (max-width:1140px){.top .logo{order:0}.top .seal{display:none}.top .logo img{width:68px}.top .logo{gap:3px}.top .logo .lcap{font-size:.56rem;letter-spacing:.1em}}
 @media (max-width:370px){.top .logo img{width:62px}}
 
 /* Footer: σφραγίδα Κατασκήνωσης και σφραγίδα Μητρόπολης δίπλα δίπλα */
@@ -1084,41 +1083,30 @@ details.q .a p,details.q .a li{max-width:80ch}
 }
 
 /* ===== Μενού κινητού (νέα εμφάνιση) =====
-   Πάνω: το λογότυπο της Κατασκήνωσης όπως στην κεφαλίδα + «Χ». Μετά οι σελίδες σε λίστα με διαχωριστικά και βελάκι,
-   η τρέχουσα με κίτρινη μπάρα. Το κουμπί «Εγγραφές». Κάτω: η Μητρόπολη με επιστροφή στην ιστοσελίδα της. */
+   Πάνω: το λογότυπο της Κατασκήνωσης όπως στην κεφαλίδα + «Χ». Μετά οι σελίδες με τα γράμματα των τίτλων,
+   η τρέχουσα με κίτρινη μπάρα, και το κουμπί «Εγγραφές». */
 @media (max-width:1140px){
  .top nav#mnav{gap:0;padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
- .top nav#mnav .mhead{margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+ .top nav#mnav .mhead{margin:0 0 18px}
  .mlogo{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0}
  .mlogo .lcap{display:block;font-size:.56rem;font-weight:700;letter-spacing:.1em;white-space:nowrap;line-height:1.25;text-align:center;color:var(--sea-d)}
  .mlogo img{display:block;width:68px;height:auto}
- .top nav#mnav>a:not(.reglink){position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 6px 0 18px;border-radius:0;border-bottom:1px solid var(--line);background:none;font-size:1.16rem;font-weight:700;color:var(--ink)}
- .top nav#mnav>a:not(.reglink)::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-top:2.2px solid currentColor;border-right:2.2px solid currentColor;transform:rotate(45deg);opacity:.35}
+ .top nav#mnav>a:not(.reglink){position:relative;display:flex;align-items:center;min-height:58px;padding:0 6px 0 18px;border-radius:0;background:none;font-family:var(--trad);font-size:1.7rem;font-weight:var(--hw2,700);line-height:1.2;color:var(--ink)}
  .top nav#mnav>a:not(.reglink)::before{content:"";position:absolute;left:0;top:50%;width:4px;height:0;margin-top:0;border-radius:4px;background:var(--sun);transition:height .2s ease,margin-top .2s ease}
  .top nav#mnav>a[aria-current=page]:not(.reglink){background:none;color:var(--sea-d)}
  .top nav#mnav>a[aria-current=page]:not(.reglink)::before{height:26px;margin-top:-13px}
- .top nav#mnav>a[aria-current=page]:not(.reglink)::after{opacity:1}
  .top nav#mnav>a:not(.reglink):active{background:var(--alt,#FDF8F0)}
- .top nav#mnav a.reglink{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:22px 0 28px;padding:0 18px;border-radius:16px;font-size:1.16rem;font-weight:700;box-shadow:0 8px 20px rgba(192,0,0,.22)}
- .top nav#mnav a.reglink::after{content:"→";font-weight:700}
- .top nav#mnav .mfoot{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:22px}
- .top nav#mnav .mfoot{border-top:1px solid var(--line);margin-top:auto}
- .mfoot .mseal img{height:56px;width:auto;display:block}
- .mft{display:flex;flex-direction:column;gap:3px;min-width:0}
- .mcap{font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--sea-d)}
- .top nav#mnav a.mback{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;font-size:.92rem;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(11,106,138,.35);text-underline-offset:3px}
- .top nav#mnav a.mback::after{content:" ↗";color:var(--sea-d);text-decoration:none}
+ .top nav#mnav a.reglink{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:22px 0 28px;padding:0 18px;border-radius:16px;font-family:var(--trad);font-size:1.5rem;font-weight:var(--hw2,700)}
  /* ήπια εμφάνιση: οι γραμμές μπαίνουν η μία μετά την άλλη */
- html.mopen .top nav#mnav>a,html.mopen .top nav#mnav>.mfoot{animation:mIn .32s cubic-bezier(.2,0,.3,1) both}
+ html.mopen .top nav#mnav>a{animation:mIn .32s cubic-bezier(.2,0,.3,1) both}
  html.mopen .top nav#mnav>a:nth-of-type(2){animation-delay:.03s}html.mopen .top nav#mnav>a:nth-of-type(3){animation-delay:.06s}
  html.mopen .top nav#mnav>a:nth-of-type(4){animation-delay:.09s}html.mopen .top nav#mnav>a:nth-of-type(5){animation-delay:.12s}
  html.mopen .top nav#mnav>a:nth-of-type(6){animation-delay:.15s}html.mopen .top nav#mnav>a:nth-of-type(7){animation-delay:.18s}
- html.mopen .top nav#mnav>.mfoot{animation-delay:.22s}
 }
 @keyframes mIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:370px){.mlogo img{width:62px}}
-@media (max-width:1140px) and (max-height:720px){.top nav#mnav .mhead{margin-bottom:8px;padding-bottom:10px}.top nav#mnav>a:not(.reglink){min-height:50px}.top nav#mnav a.reglink{min-height:52px;margin:16px 0 20px}.top nav#mnav .mfoot{padding-top:16px}.mfoot .mseal img{height:48px}}
-@media (prefers-reduced-motion:reduce){html.mopen .top nav#mnav>a,html.mopen .top nav#mnav>.mfoot{animation:none}}
+@media (max-width:1140px) and (max-height:720px){.top nav#mnav .mhead{margin-bottom:8px}.top nav#mnav>a:not(.reglink){min-height:50px;font-size:1.55rem}.top nav#mnav a.reglink{min-height:52px;margin:16px 0 20px}}
+@media (prefers-reduced-motion:reduce){html.mopen .top nav#mnav>a{animation:none}}
 
 /* Καρφιτσωμένη ανάρτηση: κίτρινη σήμανση πάνω δεξιά στη φωτογραφία */
 .artimg .artpin{position:absolute;right:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 9px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:.78rem;font-weight:700;line-height:1.2;box-shadow:0 4px 14px rgba(22,50,58,.18)}
@@ -1322,7 +1310,7 @@ details.q .a p,details.q .a li{max-width:80ch}
 .xdd a:hover,.xdd a:focus-visible{background:var(--alt,#FDF8F0);outline:none}
 .xdd a[aria-current=page]{background:var(--sun);color:var(--on-sun,#16323a)}
 @media (min-width:1141px){#mnav>a.msub{display:none}#mnav>a.hassub::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55}}
-@media (max-width:1140px){.top nav#mnav>a.msub:not(.reglink){min-height:44px;padding-left:38px;font-size:1.02rem;font-weight:600;color:var(--ink)}.top nav#mnav>a.msub:not(.reglink)::before{left:22px}.xdd{display:none!important}}
+@media (max-width:1140px){.top nav#mnav>a.msub:not(.reglink){min-height:44px;padding-left:38px;font-family:inherit;font-size:1.02rem;font-weight:600;color:var(--ink)}.top nav#mnav>a.msub:not(.reglink)::before{left:22px}.xdd{display:none!important}}
 .xpage .xsec .xbody,.xpage .xsec .xq,.xpage .xsec .xph{margin-left:auto;margin-right:auto;max-width:780px}
 .xpage .xsec details.q{max-width:780px;margin:10px 0}
 .xpage .xsec .xq{margin-top:14px}
@@ -1903,7 +1891,6 @@ window.PHF=function(k,y,d){var t=PH(k);if(!y)t=t.replace(/\s*(του\s+)?\{ΕΤ�
 <a class="mreg" data-tf="ui.nav.egrafes" href="#egrafes" data-go>Εγγραφές</a><button type="button" class="burger" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav id="mnav" aria-label="Κύριο μενού">
 <div class="mhead"><span class="mlogo" aria-hidden="true"></span><button type="button" class="mclose" aria-label="Κλείσιμο μενού"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><a data-t="ui.nav.arxiki" data-tt="t" href="#" data-go>Αρχική</a><a data-t="ui.nav.kat" data-tt="t" href="#kat" data-go>Η Κατασκήνωση</a><a data-t="ui.nav.steleh" data-tt="t" href="#steleh" data-go>Τα Στελέχη</a><a data-t="ui.nav.polymesa" data-tt="t" href="#fotografies" data-go>Φωτογραφίες</a><a data-t="ui.nav.nea" data-tt="t" href="#nea" data-go>Τα Νέα μας</a><a data-t="ui.nav.epikoinonia" data-tt="t" href="#epikoinonia" data-go>Επικοινωνία</a><a class="reglink" data-t="ui.nav.egrafes" data-tt="t" href="#egrafes" data-go>Εγγραφές</a>
-<div class="mfoot"><span class="mseal" aria-hidden="true"></span><span class="mft"><span class="mcap" data-t="ui.mcap" data-tt="t">ΙΕΡΑ ΜΗΤΡΟΠΟΛΙΣ ΑΡΓΟΛΙΔΟΣ</span><a class="mback" data-t="ui.mback" data-tt="t" href="https://imargolidos.gr" target="_blank" rel="noopener">Επιστροφή στην ιστοσελίδα της Μητροπόλεως</a></span></div>
 </nav>
 </div></div>
 
@@ -2344,7 +2331,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('.artcard a
 document.addEventListener('click',function(e){var b=e.target.closest('.mg-btn');if(!b)return;var box=b.closest('.mapbox');if(!box)return;var f=document.createElement('iframe');f.src=box.getAttribute('data-map');f.title=box.getAttribute('data-title')||'Χάρτης με την τοποθεσία της Κατασκήνωσης';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;box.innerHTML='';box.appendChild(f);f.focus()});
 /* Μενού κινητού: άνοιγμα/κλείσιμο, Esc, κλείσιμο μόλις επιλεγεί σελίδα */
 (function(){var h=document.documentElement,bt=document.querySelector('.burger'),nv=document.getElementById('mnav');if(!bt||!nv)return;
-var ms=nv.querySelector('.mseal'),sl=document.querySelector('.top .seal img');if(ms&&sl){var c=sl.cloneNode();c.alt='';ms.appendChild(c)}
 var ml=nv.querySelector('.mlogo'),lg=document.querySelector('.top .logo');if(ml&&lg)[].slice.call(lg.childNodes).forEach(function(n){var k=n.cloneNode(true);if(k.removeAttribute)k.removeAttribute('id');if(k.tagName==='IMG')k.alt='';ml.appendChild(k)});
 function open(){h.classList.add('mopen');window.__ovOpen&&__ovOpen('menu',function(){close(true,'pop')});bt.setAttribute('aria-expanded','true');var a=nv.querySelector('a');setTimeout(function(){(nv.querySelector('a[aria-current=page]')||a).focus()},50)}
 function close(back,how){if(!h.classList.contains('mopen'))return;h.classList.remove('mopen');if(window.__ovClose){if(how==='drop')__ovDrop('menu');else if(!how)__ovClose('menu')}bt.setAttribute('aria-expanded','false');if(back)bt.focus()}
