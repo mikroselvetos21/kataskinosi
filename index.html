@@ -1905,6 +1905,24 @@ nav a{border-radius:10px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){#v-kat .kmedia>.rw.rall>.car>.kslide.kslide:hover{box-shadow:var(--polsn)}}
 @media (max-width:860px){#v-kat .kmedia>.rw.rall{margin-top:6px;margin-bottom:26px}}
 #v-kat .kmedia>.rw.rall+.maplink{margin-top:34px}
+/* ===== Άλμπουμ, νέα και περίοδοι στο ίδιο ύφος ===== */
+/* Φωτογραφίες: οι κάρτες των άλμπουμ είναι καθαρές polaroid, με τον τίτλο στο λευκό περιθώριο */
+#v-fotografies .pmgrid .pm{border:0;border-radius:2px;background:#fff;padding:12px 12px 0;box-shadow:var(--pols);overflow:visible}
+#v-fotografies .pmgrid .pmph{border-radius:0;aspect-ratio:1/.86}
+#v-fotografies .pmgrid .pm h3{justify-content:center;text-align:center;padding:14px 6px 18px}
+@media (max-width:560px){#v-fotografies .pmgrid .pm{padding:7px 7px 0}#v-fotografies .pmgrid .pm h3{padding:10px 2px 12px}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){#v-fotografies .pmgrid .pm{transition:box-shadow .3s ease,translate .3s ease}#v-fotografies .pmgrid .pm:hover{translate:0 -5px;box-shadow:var(--polsh)}}
+/* Νέα χωρίς φωτογραφία: βουνά και ήλιος */
+.artcard.live .artimg:not(:has(>img))>svg{display:none}
+.artcard.live .artimg:not(:has(>img)){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='215' cy='100' r='27' fill='%23ffc531'/%3E%3Cpath fill='%239cc7d1' d='M0 165C50 130 85 95 130 100S205 150 250 140 340 95 400 125V250H0Z'/%3E%3Cpath fill='%234f97aa' d='M0 195C60 165 110 170 165 185S290 150 400 180V250H0Z'/%3E%3Cpath fill='%230b6a8a' d='M0 225C80 200 150 215 220 220S340 200 400 212V250H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(180deg,#fdf0cf,#dcedf0 70%)}
+/* Άρθρο: η μεγάλη φωτογραφία σε σχήμα φύλλου (δύο απέναντι γωνίες πολύ στρογγυλές) */
+#v-arthro .zbox:has(>.pcover),#v-arthro .pcover.pcover{border-radius:clamp(70px,17vw,130px) 14px}
+#v-arthro .zbox:has(>.pcover){background:none}
+/* Περίοδοι στην Αρχική: κύμα χαμηλά και τίτλος με τα γράμματα των τίτλων */
+.pf-f.pf-f::after{display:block;left:0;right:0;bottom:0;width:auto;height:34%;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.14' d='M0 45C60 10 120 5 190 25S320 60 400 20V100H0Z'/%3E%3Cpath fill='%23fff' fill-opacity='.16' d='M0 75C70 45 140 50 210 65S330 85 400 55V100H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.pf-n.pf-n{font-family:"Alegreya T",Georgia,serif;font-size:1.95rem}
+@media (max-width:900px){.pf-n.pf-n{font-size:1.5rem}}
+@media (max-width:400px){.pf-n.pf-n{font-size:1.36rem}}
 </style>
 <style>/* ===== Επικοινωνία: οι δύο χάρτες είναι εικόνες του site (assets/xartis-*.webp)· τίποτα δεν φορτώνει από την Google, μόνο με πάτημα ανοίγει νέα καρτέλα ===== */
 #v-epikoinonia .mapimg{display:block;text-decoration:none;min-height:0}
