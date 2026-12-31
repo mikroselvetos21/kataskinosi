@@ -1943,6 +1943,17 @@ nav a{border-radius:10px}
 .pf-n.pf-n{font-family:"Alegreya T",Georgia,serif;font-size:1.95rem}
 @media (max-width:900px){.pf-n.pf-n{font-size:1.5rem}}
 @media (max-width:400px){.pf-n.pf-n{font-size:1.36rem}}
+/* Κανένα τίναγμα. 1: η παλιά μεγέθυνση της φωτογραφίας (.zph::before) έμπαινε στο πρώτο πέρασμα του ποντικιού, απότομα.
+   2: όσο είναι σηκωμένη, πιάνει και τον χώρο από κάτω, αλλιώς στην κάτω άκρη ανεβοκατεβαίνει.
+   3: στα άλμπουμ το πλαίσιο έχει από την αρχή το σχήμα της φωτογραφίας (--ar) */
+#v-kat .rall>.car>.kslide.kslide{overflow:visible;isolation:auto}
+#v-kat .rall>.car>.kslide.kslide::before{content:none}
+[id^="v-pm-"] .album .th{overflow:visible}
+[id^="v-pm-"] .album .th img{aspect-ratio:auto var(--ar,4/3)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .kwhy>.kmini:hover::after,.kpol>.kret:hover::after,#v-kat .rall>.car>.kslide:hover::after,[id^="v-pm-"] .album .th:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--w,0)*.17cqw + 7px)}
+ #v-kat .rall>.car[data-n="1"]>.kslide:hover::after{height:calc(11cqw + 7px)}
+}
 </style>
 <style>/* ===== Επικοινωνία: οι δύο χάρτες είναι εικόνες του site (assets/xartis-*.webp)· τίποτα δεν φορτώνει από την Google, μόνο με πάτημα ανοίγει νέα καρτέλα ===== */
 #v-epikoinonia .mapimg{display:block;text-decoration:none;min-height:0}
@@ -2519,7 +2530,7 @@ function sanitize(html){
 function exh(h){var d=new DOMParser().parseFromString(h||'','text/html'),P=[].slice.call(d.querySelectorAll('p')).map(function(p){return p.textContent}).join(' ');return P||d.body.textContent||''}
 function ex(t){var bl=String(t||'').replace(/\r/g,'').split(/\n\s*\n/),pp=bl.filter(function(b){b=b.trim();return b&&!/^##\s/.test(b)&&!b.split('\n').every(function(l){return /^\s*[-•]\s+/.test(l)})});var x=(pp.length?pp:bl).join(' ').replace(/\*\*/g,'').replace(/^##\s+/gm,'').replace(/^\s*[-•]\s+/gm,'').replace(/\s+/g,' ').trim();if(x.length>170){x=x.slice(0,170);x=x.slice(0,x.lastIndexOf(' ')>100?x.lastIndexOf(' '):170).replace(/[,.;:·\s]+$/,'')+'…'}return x}
 function tcls(t){return t==='Ανακοίνωση'?' t-an':t==='Άρθρο'?' t-ar':''}
-function th(p){return '<button type="button" class="th"><img src="'+ph(p,1)+'" data-full="'+ph(p)+'" alt="'+esc(p.c||p.alt||'')+'"'+(p.c?' data-cap="'+esc(p.c)+'"':'')+' loading="lazy" decoding="async"></button>'}
+function th(p){return '<button type="button" class="th"><img'+(p.w>0&&p.h>0?' style="--ar:'+(+p.w)+'/'+(+p.h)+'"':'')+' src="'+ph(p,1)+'" data-full="'+ph(p)+'" alt="'+esc(p.c||p.alt||'')+'"'+(p.c?' data-cap="'+esc(p.c)+'"':'')+' loading="lazy" decoding="async"></button>'}
 function card(a){var p=(a.photos||[])[0],X=a.html!=null?exh(a.html):a.text;return '<article class="artcard live'+(a.pin?' pinned':'')+'" data-type="'+esc(a.type)+'"><div class="artimg">'+(p?'<img src="'+ph(p,1)+'" alt="" loading="lazy" decoding="async">':PIC)+'<span class="arttag">'+esc(a.type)+'</span>'+(a.pin?PIN:'')+(vids(a).length?'<span class="vbadge" role="img" aria-label="Με βίντεο" title="Με βίντεο">'+PLAY+'</span>':'')+'</div><div class="artbody"><span class="hnt">'+esc(a.type)+'</span><p class="artdate">'+CAL+esc(fmt(a.date))+'</p><h3><a class="artlnk" href="#arthro-'+esc(a.id)+'" data-go>'+esc(a.title)+'</a></h3><p class="arttext">'+esc(ex(X))+'</p></div></article>'}
 function news(){
  if(!A.length)return; /* χωρίς άρθρα μένουν οι ενδεικτικές κάρτες */
