@@ -1561,6 +1561,15 @@ nav a{border-radius:10px}
 @container (max-width:465px){.cform .segs:not(.two){grid-template-columns:minmax(0,1fr)}.cform .segs span{font-size:.92rem}}
 .cform .fsend .btn{width:100%;min-height:56px;justify-content:center}
 .view .cform .fmsg{flex-basis:100%}
+/* Μήνυμα επιτυχίας: μένει όσο μετράει το κουμπί (30 δευτ.) */
+.view .cform .fmsg.ok{text-align:center;line-height:1.5;font-weight:600;font-size:.98rem;animation:fmok .45s ease both}
+.view .cform .fmsg.ok span:first-child::before{content:"";display:inline-block;width:24px;height:24px;margin-right:9px;vertical-align:-6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='11' fill='%232f7d4f'/%3E%3Cpath d='m7.4 12.4 3.1 3.1 6.2-6.7' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes fmok{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.view .cform .fmsg.ok{animation:none}}
+@container (max-width:520px){.view .cform .fmsg.ok{font-size:.92rem}}
+.view .cform .fmsg.ok{padding:4px 0;background:none}
+.cform .fmsg.ok span,.cform .btn.sent span{display:inline-block}
+.view .cform .fmsg.go{padding:4px 0;background:none;text-align:center;line-height:1.5}
 .cform .seg legend{margin-bottom:9px;font-size:.88rem}
 .cform .chk{padding:0;border-radius:0;background:none}
 @container (max-width:520px){.cform form{gap:20px}}
@@ -2262,8 +2271,10 @@ function xVals(){return XF.map(function(x){return {l:x.l,v:x.el.value.trim()}})}
 function xText(){return xVals().filter(function(x){return x.v}).map(function(x){return x.l+': '+x.v+'\n'}).join('')}
 /* μετρητής χαρακτήρων στο «Μήνυμα» */
 (function(){var ta=f.elements.msg,mc=document.getElementById('msgCnt');if(!ta||!mc)return;var mx=ta.maxLength>0?ta.maxLength:3000;function cnt(){var n=ta.value.length;mc.textContent=n.toLocaleString('el-GR')+' / '+mx.toLocaleString('el-GR');mc.classList.toggle('near',n>=mx*0.9)}ta.addEventListener('input',cnt);f.addEventListener('reset',function(){setTimeout(cnt,0)});cnt()})();
-/* Η ειδοποίηση επιτυχούς αποστολής μένει 5 δευτερόλεπτα και μετά σβήνει */
-function msgClear(){clearTimeout(mt);msg.classList.remove('out')}
+/* Η ειδοποίηση επιτυχούς αποστολής μένει 30 δευτερόλεπτα (WAIT) και μετά σβήνει */
+function msgClear(){clearTimeout(mt);msg.classList.remove('out','ok','go')}
+/* κάθε πρόταση μένει ενωμένη, ώστε στο κινητό η γραμμή να αλλάζει ανάμεσά τους */
+function okText(el){el.textContent='';(PH('cf.ok').match(/[^.!;]+[.!;]*/g)||[]).forEach(function(x){x=x.trim();if(!x)return;var i=document.createElement('span');i.textContent=x;if(el.firstChild)el.appendChild(document.createTextNode(' '));el.appendChild(i)})}
 var t0=0,LK='cf_last',WAIT=30000;function start(){if(!t0)t0=Date.now()}
 /* Μετά από κάθε αποστολή, νέο μήνυμα μπορεί να σταλεί μετά από 30 δευτερόλεπτα· το κουμπί δείχνει την αντίστροφη μέτρηση */
 var SB=f.querySelector('button[type=submit]'),SBH=SB.innerHTML,lastSent=0,ct=null;try{lastSent=Number(localStorage.getItem(LK)||0)}catch(e0){}
@@ -2307,7 +2318,7 @@ var T=(CFTO?[CFTO==='b'?MB.agoria:MB.koritsia]:per==='geniko'?[MB.agoria,MB.kori
 T=T.filter(function(r){if(seen0[r.k])return false;seen0[r.k]=1;return true});
 var TOS=[];
 var subj='['+PL+'] '+(v('subject')||PH('cf.subject'));
-btn.disabled=true;msg.style.color='var(--ink)';msg.textContent='Αποστολή...';
+btn.disabled=true;msg.style.color='var(--ink)';msg.classList.add('go');msg.textContent='Αποστολή...';
 var needAct=false,tooMany=false;
 try{
 var okSend=false;
@@ -2326,9 +2337,9 @@ else throw new Error('no script');
 okSend=res.some(function(x){return x.ok});
 var why=res.filter(function(x){return !x.ok}).map(function(x){return x.m}).join(' | ');if(why)try{console.warn('Google Script:',why)}catch(e4){}
 needAct=/activ/i.test(why);tooMany=/too_many/.test(why);
-if(okSend){lastSent=Date.now();try{localStorage.setItem(LK,String(lastSent))}catch(e3){}t0=0;f.reset();msg.style.color='#1a7a3a';msg.textContent=PH('cf.ok');mt=setTimeout(function(){msg.classList.add('out');mt=setTimeout(function(){msg.textContent='';msg.classList.remove('out')},400)},4600);cool();return}
+if(okSend){lastSent=Date.now();try{localStorage.setItem(LK,String(lastSent))}catch(e3){}t0=0;f.reset();msg.style.color='#256341';msg.classList.remove('go');msg.classList.add('ok');okText(msg);mt=setTimeout(function(){msg.classList.add('out');mt=setTimeout(function(){msg.textContent='';msg.classList.remove('out','ok')},400)},WAIT-400);cool();return}
 throw new Error('fail')
-}catch(err){
+}catch(err){msg.classList.remove('go');
 var body='Αφορά: '+PL+'\nΟνοματεπώνυμο: '+v('name')+'\nEmail: '+v('email')+'\nΤηλέφωνο: '+v('phone')+'\n'+xText()+'\n'+v('msg');
 var mt2='mailto:'+TOS.join(',')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
 /* δεν ανοίγουμε μόνοι μας το πρόγραμμα email (σε πολλά κινητά δεν κάνει τίποτα)· δίνουμε δύο καθαρές επιλογές και το μήνυμα μένει στη φόρμα */
