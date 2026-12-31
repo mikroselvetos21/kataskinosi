@@ -1854,7 +1854,20 @@ nav a{border-radius:10px}
 .kwhy>.m1{--w:var(--a);--r:-2.5deg}.kwhy>.m2{--w:var(--b);--r:2deg}.kwhy>.m3{--w:var(--c);--r:2deg}
 .zz .kwhy>.kmini{--w:32;--r:2deg}
 .zz li:nth-child(even) .kwhy>.kmini{--r:-2deg}
-@media (max-width:860px){.zz .kwhy>.kmini{--w:36}}
+/* Κινητό: οι μικρές polaroid στη σειρά κάτω από τη μεγάλη, πατούν μόνο στην ξεθωριασμένη άκρη της */
+@media (max-width:900px){
+ :is(.namesec,.msg3) .kshape{margin-bottom:25cqw}
+ :is(.namesec,.msg3) .kwhy>.kmini.kmini{--w:31;top:auto;right:auto}
+ :is(.namesec,.msg3) .kwhy>.kmini.m1{left:1%;bottom:2.5cqw}
+ :is(.namesec,.msg3) .kwhy>.kmini.m3{left:34.5%;bottom:-2cqw;--r:1.5deg}
+ :is(.namesec,.msg3) .kwhy>.kmini.m2{left:68%;bottom:3.5cqw}
+}
+@media (max-width:860px){
+ .zz .kwhy>.kshape{margin-bottom:24cqw}
+ .zz li .kwhy.kwhy>.kmini{--w:34;bottom:0}
+ .zz li:nth-child(odd) .kwhy.kwhy>.kmini{left:65%}
+ .zz li:nth-child(even) .kwhy.kwhy>.kmini{left:1%}
+}
 /* «Πρόσβαση»: τέσσερις σε διαφορετικά μεγέθη, με αέρα ανάμεσα */
 .kpol{display:block;position:relative;aspect-ratio:1/1.14;max-width:540px;padding:0}
 .kpol>.kret{position:absolute;width:calc(var(--w)*1%)}
