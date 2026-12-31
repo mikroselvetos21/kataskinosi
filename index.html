@@ -1846,7 +1846,7 @@ nav a{border-radius:10px}
 #v-epikoinonia .mapgate{background:#fbf5e9}
 /* ===== Καθαρή polaroid: όλες οι γερτές φωτογραφίες. Λεπτό λευκό πλαίσιο, λίγο πιο φαρδύ κάτω, απαλή σκιά, μικρή κλίση.
    --w: πλάτος σε % του χώρου, --r: κλίση· από το --w βγαίνει και το πάχος του πλαισίου */
-:root{--pols:0 0 0 1px rgba(22,50,58,.06),0 1px 3px rgba(22,50,58,.14),0 12px 26px -6px rgba(22,50,58,.32);--polsh:0 0 0 1px rgba(22,50,58,.05),0 3px 6px rgba(22,50,58,.12),0 22px 38px -8px rgba(22,50,58,.36)}
+:root{--polsn:0 0 0 1px rgba(22,50,58,.05),0 3px 6px rgba(22,50,58,.14),0 16px 24px -10px rgba(22,50,58,.42);--pols:0 0 0 1px rgba(22,50,58,.06),0 1px 3px rgba(22,50,58,.14),0 12px 26px -6px rgba(22,50,58,.32);--polsh:0 0 0 1px rgba(22,50,58,.05),0 3px 6px rgba(22,50,58,.12),0 22px 38px -8px rgba(22,50,58,.36)}
 .kwhy,.kpol,#v-kat .kmedia>.rw{container-type:inline-size}
 .kwhy>.kmini,.kpol>.kret,#v-kat .rw>.car>.kslide,#v-kat .kmedia>.rw>.car>.kslide{border-style:solid;border-color:#fff;border-radius:2px;box-shadow:var(--pols)}
 .kwhy>.kmini,.kpol>.kret{aspect-ratio:1/1.13;transform:rotate(var(--r));border-width:calc(var(--w)*.045cqw) calc(var(--w)*.045cqw) calc(var(--w)*.17cqw)}
@@ -1857,13 +1857,13 @@ nav a{border-radius:10px}
 .zz .kwhy>.kmini{--w:32;--r:2deg}
 .zz li:nth-child(even) .kwhy>.kmini{--r:-2deg}
 @media (max-width:860px){.zz .kwhy>.kmini{--w:36}}
-/* «Πρόσβαση»: τέσσερις σε διαφορετικά μεγέθη, απλωμένες η μία λίγο πάνω στην άλλη */
-.kpol{display:block;position:relative;aspect-ratio:1;max-width:540px;padding:0}
+/* «Πρόσβαση»: τέσσερις σε διαφορετικά μεγέθη, με αέρα ανάμεσα */
+.kpol{display:block;position:relative;aspect-ratio:1/1.14;max-width:540px;padding:0}
 .kpol>.kret{position:absolute;width:calc(var(--w)*1%)}
-.kpol>.r1{--w:53;--r:-2.5deg;left:0;top:0}
-.kpol>.r2{--w:44;--r:2deg;right:0;top:4%;z-index:2}
-.kpol>.r3{--w:42;--r:1.5deg;left:7%;bottom:0;z-index:3}
-.kpol>.r4{--w:51;--r:-1.5deg;right:1%;bottom:-3%;z-index:4}
+.kpol>.r1{--w:49;--r:-2deg;left:0;top:0}
+.kpol>.r2{--w:43;--r:2deg;right:1%;top:4%}
+.kpol>.r3{--w:42;--r:1.5deg;left:5%;bottom:5%}
+.kpol>.r4{--w:49;--r:-1.5deg;right:0;bottom:0}
 /* καρουζέλ στην «Η Κατασκήνωση»: ίδιο πλαίσιο, πλατιά φωτογραφία */
 #v-kat .rw>.car>.kslide,#v-kat .kmedia>.rw>.car>.kslide{border-width:10px 10px 38px;--r:-1.2deg;transform:rotate(var(--r));box-shadow:0 0 0 1px rgba(22,50,58,.06),0 1px 3px rgba(22,50,58,.14),0 12px 18px -8px rgba(22,50,58,.36)}
 #v-kat .rw>.car>.kslide:is([data-k="2"],[data-k="3"]),#v-kat .rw>.kcar>.kslide:is(:nth-child(4n+2),:nth-child(4n+3)){--r:1.2deg}
@@ -1877,30 +1877,32 @@ nav a{border-radius:10px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
  .kwhy>.kmini,.kpol>.kret,[id^="v-pm-"] .album .th{transition:box-shadow .3s ease,translate .3s ease}
  .kwhy>.kmini:hover,.kpol>.kret:hover,[id^="v-pm-"] .album .th:hover{translate:0 -5px;box-shadow:var(--polsh)}
- .kpol>.kret:hover{z-index:5}
+ .kpol>.kret:hover{box-shadow:var(--polsn)}
  #v-kat .rw>.car>.kslide{transition:translate .3s ease}
  #v-kat .rw>.car>.kslide:hover{translate:0 -5px}
 }
-/* Τοποθεσία, Εγκαταστάσεις, Δραστηριότητες: όλες οι φωτογραφίες μαζί. Έως 4 απλωμένες σαν στοίβα, από 5 σε σειρές (data-n: πόσες είναι) */
+/* Τοποθεσία, Εγκαταστάσεις, Δραστηριότητες: όλες οι φωτογραφίες μαζί. Χωρίς επικάλυψη: έως 4 σε ελεύθερη διάταξη, από 5 σε σειρές (data-n: πόσες είναι) */
 #v-kat .kmedia>.rw.rall{max-width:540px}
 #v-kat .kmedia>.rw.rall>.car{display:block;position:relative;margin:0;padding:0;overflow:visible;scroll-snap-type:none}
 #v-kat .kmedia>.rw.rall>.car:not(.kcar)>.kslide{position:absolute;margin:0;width:calc(var(--w)*1%);aspect-ratio:1/1.13;border-width:calc(var(--w)*.045cqw) calc(var(--w)*.045cqw) calc(var(--w)*.17cqw);box-shadow:var(--pols)}
 #v-kat .kmedia>.rw.rall>.car[data-n="1"]>.kslide.kslide{position:relative;--w:100;--r:-1.2deg;aspect-ratio:1/.88;border-width:2.6cqw 2.6cqw 11cqw}
-.rall>.car[data-n="2"]{aspect-ratio:1/.94}
-.rall>.car[data-n="3"]{aspect-ratio:1/.98}
-.rall>.car[data-n="4"]{aspect-ratio:1/1.02}
-#v-kat .rall>.car>.kslide:nth-child(1){--w:56;--r:-2deg;left:0;top:0}
-#v-kat .rall>.car>.kslide:nth-child(2){--w:45;--r:2deg;right:0;top:5%;z-index:2}
-#v-kat .rall>.car>.kslide:nth-child(3){--w:49;--r:-1deg;left:29%;bottom:0;z-index:3}
-#v-kat .rall>.car[data-n="2"]>.kslide:nth-child(2){--w:54;top:auto;bottom:0}
-#v-kat .rall>.car[data-n="4"]>.kslide:nth-child(1){--w:53}
-#v-kat .rall>.car[data-n="4"]>.kslide:nth-child(3){--w:42;--r:1.5deg;left:6%}
-#v-kat .rall>.car[data-n="4"]>.kslide:nth-child(4){--w:51;--r:-1.5deg;right:1%;bottom:-2%;z-index:4}
-#v-kat .kmedia>.rw.rall>.car:is([data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"]){display:flex;flex-wrap:wrap;justify-content:center;gap:2.5cqw 1.5cqw}
-#v-kat .kmedia>.rw.rall>.car:is([data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"])>.kslide.kslide{position:relative;inset:auto;flex:none;--w:32}
-#v-kat .kmedia>.rw.rall>.car:is([data-n="5"],[data-n="8"])>.kslide.kslide:nth-child(-n+2),#v-kat .kmedia>.rw.rall>.car[data-n="7"]>.kslide.kslide:nth-child(-n+4){--w:45}
+.rall>.car[data-n="2"]{aspect-ratio:1/.62}
+.rall>.car[data-n="3"]{aspect-ratio:1/.75}
+.rall>.car[data-n="4"]{aspect-ratio:1/1.14}
+#v-kat .rall>.car>.kslide:nth-child(1){--w:49;--r:-2deg;left:0;top:0}
+#v-kat .rall>.car>.kslide:nth-child(2){--w:43;--r:2deg;right:1%;top:4%}
+#v-kat .rall>.car>.kslide:nth-child(3){--w:42;--r:1.5deg;left:5%;bottom:5%}
+#v-kat .rall>.car>.kslide:nth-child(4){--w:49;--r:-1.5deg;right:0;bottom:0}
+#v-kat .rall>.car[data-n="2"]>.kslide:nth-child(1){--w:50}
+#v-kat .rall>.car[data-n="2"]>.kslide:nth-child(2){--w:45;top:auto;bottom:0}
+#v-kat .rall>.car[data-n="3"]>.kslide:nth-child(1){--w:62;--r:-1.5deg;top:2%}
+#v-kat .rall>.car[data-n="3"]>.kslide:nth-child(2){--w:31.5;right:1.5%;top:0}
+#v-kat .rall>.car[data-n="3"]>.kslide:nth-child(3){--w:31.5;--r:-1.5deg;left:auto;right:0;bottom:0}
+#v-kat .kmedia>.rw.rall>.car:is([data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"]){display:flex;flex-wrap:wrap;justify-content:center;gap:3.6cqw 2.6cqw}
+#v-kat .kmedia>.rw.rall>.car:is([data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"])>.kslide.kslide{position:relative;inset:auto;flex:none;--w:31}
+#v-kat .kmedia>.rw.rall>.car:is([data-n="5"],[data-n="8"])>.kslide.kslide:nth-child(-n+2),#v-kat .kmedia>.rw.rall>.car[data-n="7"]>.kslide.kslide:nth-child(-n+4){--w:43}
 #v-kat .rall>.car>.kslide:nth-child(5){--r:1.5deg}#v-kat .rall>.car>.kslide:nth-child(6){--r:-1.5deg}#v-kat .rall>.car>.kslide:nth-child(7){--r:1.8deg}#v-kat .rall>.car>.kslide:nth-child(8){--r:-1.2deg}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){#v-kat .kmedia>.rw.rall>.car>.kslide.kslide:hover{z-index:5;box-shadow:var(--polsh)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){#v-kat .kmedia>.rw.rall>.car>.kslide.kslide:hover{box-shadow:var(--polsn)}}
 @media (max-width:860px){#v-kat .kmedia>.rw.rall{margin-top:6px;margin-bottom:26px}}
 #v-kat .kmedia>.rw.rall+.maplink{margin-top:34px}
 </style>
