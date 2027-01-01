@@ -1827,6 +1827,21 @@ nav a{border-radius:10px}
  .kwhy>.kmini:hover::after,.kpol>.kret:hover::after,#v-kat .rall>.car>.kslide:hover::after,[id^="v-pm-"] .album .th:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--w,0)*.17cqw + 7px)}
  #v-kat .rall>.car[data-n="1"]>.kslide:hover::after{height:calc(11cqw + 7px)}
 }
+/* ===== Κύκλοι που γυρίζουν αργά πίσω από το περιεχόμενο: «Γιατί ΘΑΒΩΡ» και πρώτη ενότητα κάθε σελίδας (τους βάζει το script «Κύκλοι»).
+   --d: μέγεθος, --x/--y: το κέντρο τους. Σταματούν για όποιον έχει ζητήσει λιγότερη κίνηση */
+.rings{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--d:640px;--x:calc(100% - 250px);--y:min(50%,340px);--k1:#c4673a;--k2:#6b7b4a}
+.view>section:has(>.rings){isolation:isolate}
+.rings>svg{position:absolute;width:var(--d);height:var(--d);left:calc(var(--x) - var(--d)/2);top:calc(var(--y) - var(--d)/2);fill:none;animation:ringt 120s linear infinite}
+.rings .r1{stroke:var(--k1);stroke-width:2;stroke-dasharray:5 15;opacity:.3}
+.rings .r2{stroke:var(--k2);stroke-width:2;stroke-dasharray:3 17;opacity:.22}
+.rings .r3,.rings .r4{stroke:var(--k1);stroke-width:1.5;opacity:.22}
+.rings .r4{stroke:var(--k2)}
+@keyframes ringt{to{transform:rotate(360deg)}}
+/* σελίδες με στενό κείμενο: πιο δεξιά, για να μην περνούν πίσω από τα γράμματα */
+:is(#v-gdpr,#v-arthro,[id^="v-pm-"],.xpage) .rings{--x:max(100% - 250px,50% + 720px)}
+@media (max-width:760px){.rings.rings.rings{--d:440px!important;--x:calc(100% - 80px)!important;--y:min(50%,300px)!important;opacity:.85}}
+@media print{.rings{display:none}}
+@media (prefers-reduced-motion:reduce){.rings>svg{animation:none}}
 </style>
 <style>/* ===== Επικοινωνία: οι δύο χάρτες είναι εικόνες του site (assets/xartis-*.webp)· τίποτα δεν φορτώνει από την Google, μόνο με πάτημα ανοίγει νέα καρτέλα ===== */
 #v-epikoinonia .mapimg{display:block;text-decoration:none;min-height:0}
@@ -1886,7 +1901,7 @@ var i=new Image();function ok(){p.__in=1;p.classList.remove('lz');__arw('p')}i.s
 <div class="kwhy"><div class="kshape"><div class="kbig kph" data-img="msg1" role="img" aria-label="Το βουνό πάνω από την Κατασκήνωση" style="background-image:url('photos/20261126-5mwyhd.webp')"></div></div><div class="kmini m1 kph" data-img="msg2" role="img" aria-label="Εκκλησάκι μέσα στον βράχο, με αναμμένα καντήλια" style="background-image:url('photos/20261126-dyjy28.webp')"></div><div class="kmini m2 kph" data-img="msg3" role="img" aria-label="Τα γήπεδα της Κατασκήνωσης" style="background-image:var(--p0064)"></div><div class="kmini m3 kph" data-img="msg4" role="img" aria-label="Ακτίνες ήλιου μέσα από τα σύννεφα, πάνω από τα βουνά" style="background-image:url('photos/20261125-eojs8y.webp')"></div></div>
 <article class="msg"><p data-t="arxiki.hbnihmo" data-tt="h">Παράλληλα καθώς λαμβάνεις κάποιες ευθύνες απέναντι στον εαυτό σου, όπως είναι το προσωπικό σου νοικοκυριό, αλλά και απέναντι στους άλλους, όπως είναι η κοινή ώρα του φαγητού, η ξεκούραση, το ομαδικό παιχνίδι, αποκτάς πολύτιμες εμπειρίες για την μετέπειτα ζωή σου. Ακόμη συμμετέχοντας στη λειτουργική ζωή της εκκλησίας μας, γεύεσαι την ουσία της Πίστης μας. Δοκιμάζεις την εμπειρία της ενότητας και της αδελφοσύνης. Με δύο λόγια η κατασκήνωση είναι ο χώρος, όπου κάθε παιδί παίζοντας μαθαίνει την ζωή.</p><p data-t="arxiki.h7bftgb" data-tt="h">Ο Μητροπολίτης, οι αρχηγοί, και τα στελέχη της κατασκήνωσης σε περιμένουμε και σου ευχόμαστε, Καλή Κατασκήνωση!!!</p><p class="sign" data-t="arxiki.h1h34h30" data-tt="h">Με θερμές ευχές,<br><b>Ο Αργολίδος Νεκτάριος</b></p></article>
 </div></section>
-<section class="namesec" id="a-thavor" data-sid="a-thavor"><div class="name3"><div class="nametxt"><h2 data-t="arxiki.t1b13axf" data-tt="t">Γιατί Κατασκήνωση «ΘΑΒΩΡ»;</h2><p data-t="arxiki.h1t601gg" data-tt="h">Η ονομασία «Θαβώρ» αντλεί την έμπνευσή της από το ευλογημένο Όρος της Μεταμορφώσεως του Σωτήρος, συμβολίζοντας το πνευματικό φως, την εσωτερική αλλαγή και την ανάταση της ψυχής.</p><p data-t="arxiki.hhoaqqi" data-tt="h">Στην κατασκήνωση της Ιεράς Μητροπόλεως Αργολίδος, στο Όρος Φαρμακά, το «Θαβώρ» γίνεται ένας ζωντανός χώρος συνάντησης της νεολαίας με την πίστη, τη φύση και την αυθεντική συντροφικότητα.</p><p data-t="arxiki.hmylyra" data-tt="h">Όπως στο ιστορικό βουνό οι Μαθητές βίωσαν την αποκάλυψη της Αλήθειας, έτσι και οι μικροί μας κατασκηνωτές καλούνται να ανακαλύψουν τα ταλέντα τους, να θωρακίσουν το ήθος τους και να μεταμορφώσουν την καθημερινότητά τους μέσα από τη χαρά, το παιχνίδι και την ομαδική ζωή.</p></div><div class="kwhy"><div class="kshape"><div class="kbig kph" data-img="why1" role="img" aria-label="Παιχνίδι στα γήπεδα της Κατασκήνωσης" style="background-image:var(--parea)"></div></div><div class="kmini m1 kph" data-img="why2" role="img" aria-label="Ηλιοβασίλεμα στο Όρος Φαρμακάς" style="background-image:var(--p0898)"></div><div class="kmini m2 kph" data-img="why3" role="img" aria-label="Η Κατασκήνωση από ψηλά" style="background-image:var(--p0065)"></div><div class="kmini m3 kph" data-img="why4" role="img" aria-label="Τα γήπεδα της Κατασκήνωσης" style="background-image:var(--p0064)"></div></div></div></section>
+<section class="namesec" id="a-thavor" data-sid="a-thavor"><div class="rings" aria-hidden="true"><svg viewBox="0 0 600 600"><circle class="r1" cx="300" cy="300" r="250"/><circle class="r2" cx="300" cy="300" r="292"/><circle class="r3" cx="110" cy="130" r="32"/><circle class="r4" cx="500" cy="480" r="18"/></svg></div><div class="name3"><div class="nametxt"><h2 data-t="arxiki.t1b13axf" data-tt="t">Γιατί Κατασκήνωση «ΘΑΒΩΡ»;</h2><p data-t="arxiki.h1t601gg" data-tt="h">Η ονομασία «Θαβώρ» αντλεί την έμπνευσή της από το ευλογημένο Όρος της Μεταμορφώσεως του Σωτήρος, συμβολίζοντας το πνευματικό φως, την εσωτερική αλλαγή και την ανάταση της ψυχής.</p><p data-t="arxiki.hhoaqqi" data-tt="h">Στην κατασκήνωση της Ιεράς Μητροπόλεως Αργολίδος, στο Όρος Φαρμακά, το «Θαβώρ» γίνεται ένας ζωντανός χώρος συνάντησης της νεολαίας με την πίστη, τη φύση και την αυθεντική συντροφικότητα.</p><p data-t="arxiki.hmylyra" data-tt="h">Όπως στο ιστορικό βουνό οι Μαθητές βίωσαν την αποκάλυψη της Αλήθειας, έτσι και οι μικροί μας κατασκηνωτές καλούνται να ανακαλύψουν τα ταλέντα τους, να θωρακίσουν το ήθος τους και να μεταμορφώσουν την καθημερινότητά τους μέσα από τη χαρά, το παιχνίδι και την ομαδική ζωή.</p></div><div class="kwhy"><div class="kshape"><div class="kbig kph" data-img="why1" role="img" aria-label="Παιχνίδι στα γήπεδα της Κατασκήνωσης" style="background-image:var(--parea)"></div></div><div class="kmini m1 kph" data-img="why2" role="img" aria-label="Ηλιοβασίλεμα στο Όρος Φαρμακάς" style="background-image:var(--p0898)"></div><div class="kmini m2 kph" data-img="why3" role="img" aria-label="Η Κατασκήνωση από ψηλά" style="background-image:var(--p0065)"></div><div class="kmini m3 kph" data-img="why4" role="img" aria-label="Τα γήπεδα της Κατασκήνωσης" style="background-image:var(--p0064)"></div></div></div></section>
 <section id="a-nea" class="hnsec" data-sid="a-nea"><div class="wrap"><h2 data-t="arxiki.tva5d1r" data-tt="t">Τα Νέα μας</h2><div class="artgrid hnews"></div><p class="hnall"><a class="rbtn ghostd" data-t="ui.ar.all" data-tt="t" href="#nea" data-go>Όλα τα νέα</a></p></div></section>
 </div>
 <div class="view" id="v-epikoinonia"><div class="hero2"><div class="hbg" aria-hidden="true"></div><div class="hin"><h1 data-t="ui.h1.epikoinonia" data-tt="t">Επικοινωνία</h1><p class="hsub" data-t="epikoinonia.h1a8yh85" data-tt="h">Είμαστε εδώ για κάθε απορία σας</p></div></div><div class="page-h"><div class="wrap"><h1 data-t="ui.h1.epikoinonia" data-tt="t">Επικοινωνία</h1></div></div><section data-sid="epikoinonia-0" data-sname="Στοιχεία επικοινωνίας, χάρτης και φόρμα"><div class="wrap"><div class="contact">
@@ -3092,6 +3107,20 @@ function run(){[].forEach.call(document.querySelectorAll('#v-egrafes .steps .sbo
  if(!h.id)h.id='acc-'+i;t.type='button';t.className='acc-b';t.setAttribute('aria-labelledby',h.id);t.setAttribute('aria-expanded','false');w.appendChild(t);b.classList.add('acc');
  t.addEventListener('click',function(){t.setAttribute('aria-expanded',b.classList.toggle('open')?'true':'false')})})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
+</script>
+<script>
+/* Κύκλοι: ένα αντίγραφο από το «Γιατί ΘΑΒΩΡ» πηγαίνει στην πρώτη ενότητα της σελίδας που βλέπει ο επισκέπτης.
+   Βρίσκει μόνο του ποια είναι πρώτη, ακόμη κι αν αλλάξει η σειρά από τη Διαχείριση */
+(function(){
+var m=document.querySelector('main'),o=document.querySelector('.rings'),w=0;if(!m||!o)return;
+var r=o.cloneNode(true);r.classList.add('first');
+function put(){w=0;var v=m.querySelector('.view.on');if(!v)return;
+ var s=[].filter.call(v.children,function(c){return c.tagName==='SECTION'&&!c.classList.contains('reel')&&!c.hasAttribute('data-layhide')&&c.offsetHeight})[0];
+ if(!s||s.contains(o)){if(r.parentNode)r.parentNode.removeChild(r);return}
+ if(r.parentNode!==s)s.insertBefore(r,s.firstChild)}
+function ask(){if(!w)w=setTimeout(put,0)}
+document.addEventListener('viewshow',ask);if(window.MutationObserver)new MutationObserver(ask).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-layhide']});put();
+})();
 </script>
 </body>
 </html>
