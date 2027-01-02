@@ -1839,13 +1839,17 @@ nav a{border-radius:10px}
 .rings .r4{stroke:var(--k2)}
 /* εμφανίζονται σιγά σιγά, λίγο μετά τις φωτογραφίες που έχουν μπροστά τους, ποτέ πριν */
 .view>section:has(.fade)>.rings{opacity:0}
-.view>section:has(:is(.kwhy,.artgrid,.artgrid>*,.pmgrid,.pmgrid>*).fade.in)>.rings{opacity:1;animation:ringin .9s ease .5s backwards}
+.view>section:has(:is(.kwhy,.artgrid,.artgrid>*,.pmgrid,.pmgrid>*,.album>*,.album~*).fade.in)>.rings{opacity:1;animation:ringin .9s ease .5s backwards}
 @keyframes ringin{from{opacity:0}}
 @keyframes ringt{to{transform:rotate(360deg)}}
 /* σελίδες με στενό κείμενο: πιο δεξιά, για να μην περνούν πίσω από τα γράμματα */
-:is(#v-gdpr,#v-arthro,[id^="v-pm-"],.xpage) .rings{--x:max(100% - 250px,50% + 720px)}
-:is(#v-gdpr,#v-arthro,[id^="v-pm-"],.xpage) .rings.l{--x:min(250px,50% - 720px)}
-@media (max-width:760px){.rings.rings.rings{--d:440px!important;--x:calc(100% - 80px)!important;--y:min(50%,300px)!important}.rings>svg{opacity:.85}.rings.rings.rings.l{--x:80px!important}}
+:is(#v-gdpr,#v-arthro,.xpage) .rings{--x:max(100% - 250px,50% + 720px)}
+:is(#v-gdpr,#v-arthro,.xpage) .rings.l{--x:min(250px,50% - 720px)}
+/* μέσα στα άλμπουμ: μικρότεροι, δίπλα στις φωτογραφίες, γιατί η ενότητα είναι χαμηλή */
+[id^="v-pm-"] .rings{--d:400px;--x:calc(50% + 420px);--y:min(50% + 50px,340px);animation-delay:.9s!important}
+[id^="v-pm-"] .rings.l{--x:calc(50% - 420px)}
+[id^="v-pm-"] .back{background:#fff}
+@media (max-width:760px){.rings.rings.rings{--d:440px!important;--x:calc(100% - 80px)!important;--y:min(50%,300px)!important}[id^="v-pm-"] .rings.rings.rings.rings{--d:320px!important;--x:calc(100% - 50px)!important;--y:min(50% + 110px,360px)!important}[id^="v-pm-"] .rings.rings.rings.l.l{--x:50px!important}.rings>svg{opacity:.85}.rings.rings.rings.l{--x:80px!important}}
 @media print{.rings{display:none}}
 @media (prefers-reduced-motion:reduce){.rings>svg{animation:none}.view>section>.rings.rings{opacity:1!important;animation:none!important}}
 </style>
@@ -3115,17 +3119,28 @@ function run(){[].forEach.call(document.querySelectorAll('#v-egrafes .steps .sbo
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 </script>
 <script>
-/* Κύκλοι: μπαίνουν μόνο στις ενότητες του ONLY, όπου πέφτουν πίσω από φωτογραφίες.
+/* Κύκλοι: μπαίνουν μόνο στις ενότητες του ONLY και μέσα στα άλμπουμ (ALB), όπου πέφτουν πίσω από φωτογραφίες.
    Την πλευρά τη δίνει το χρώμα της ενότητας, όποια σειρά ή χρώμα κι αν μπει από τη Διαχείριση: λευκό αριστερά, κάθε άλλο δεξιά */
 (function(){
-var ONLY=['a-minima','a-thavor','a-nea','nea-0','fotografies-0'],m=document.querySelector('main'),w=0;if(!m)return;
+var ONLY=['a-minima','a-thavor','a-nea','nea-0','fotografies-0'],ALB=/^v-pm-/,m=document.querySelector('main'),w=0;if(!m)return;
 var t=document.createElement('div');t.className='rings';t.setAttribute('aria-hidden','true');t.innerHTML='<svg viewBox="0 0 600 600"><circle class="r1" cx="300" cy="300" r="250"/><circle class="r2" cx="300" cy="300" r="292"/><circle class="r3" cx="110" cy="130" r="32"/><circle class="r4" cx="500" cy="480" r="18"/></svg>';
 function put(){w=0;var v=m.querySelector('.view.on');if(!v)return;
- [].forEach.call(v.children,function(s){if(s.tagName!=='SECTION'||ONLY.indexOf(s.getAttribute('data-sid'))<0)return;
+ [].forEach.call(v.children,function(s){if(s.tagName!=='SECTION'||!ALB.test(v.id)&&ONLY.indexOf(s.getAttribute('data-sid'))<0)return;
   var r=s.firstElementChild;if(!r||!r.classList.contains('rings')){r=t.cloneNode(true);s.insertBefore(r,s.firstChild)}
   var c=(getComputedStyle(s).backgroundColor.match(/[0-9.]+/g)||[]).map(Number);r.classList.toggle('l',c[3]===0||Math.min(c[0],c[1],c[2])>=252)})}
 function ask(){if(!w)w=setTimeout(put,30)}
 document.addEventListener('viewshow',ask);if(window.MutationObserver)new MutationObserver(ask).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-layhide','data-cbg']});put();
+/* Άλλη καρτέλα: παγώνουν στη θέση τους. Στην επιστροφή συνεχίζουν από εκεί και παίρνουν ταχύτητα μέσα σε RAMP χιλιοστά, χωρίς άλμα */
+var held=[],gen=0,RAMP=1600;
+document.addEventListener('visibilitychange',function(){var n=++gen;
+ if(document.hidden){
+  held.forEach(function(h){h[1]=h[0].currentTime});
+  if(!held.length)[].forEach.call(m.querySelectorAll('.view.on .rings>svg'),function(g){(g.getAnimations?g.getAnimations():[]).forEach(function(a){if(a.playState==='running'&&a.currentTime!==null)held.push([a,a.currentTime])})});
+  held.forEach(function(h){h[0].pause();h[0].currentTime=h[1]});return}
+ var L=held,t0=0;
+ requestAnimationFrame(function step(t){if(n!==gen)return;if(!t0)t0=t;var d=t-t0;
+  if(d>=RAMP){L.forEach(function(h){h[0].currentTime=h[1]+RAMP/2+d-RAMP;h[0].play()});held=[];return}
+  L.forEach(function(h){h[0].currentTime=h[1]+d*d/(2*RAMP)});requestAnimationFrame(step)})});
 })();
 </script>
 </body>
