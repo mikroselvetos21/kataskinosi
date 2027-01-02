@@ -1837,13 +1837,17 @@ nav a{border-radius:10px}
 .rings .r2{stroke:var(--k2);stroke-width:3;stroke-dasharray:3 17;opacity:.65}
 .rings .r3,.rings .r4{stroke:var(--k1);stroke-width:2.2;opacity:.65}
 .rings .r4{stroke:var(--k2)}
+/* εμφανίζονται σιγά σιγά, λίγο μετά τις φωτογραφίες που έχουν μπροστά τους, ποτέ πριν */
+.view>section:has(.fade)>.rings{opacity:0}
+.view>section:has(:is(.kwhy,.artgrid,.artgrid>*,.pmgrid,.pmgrid>*).fade.in)>.rings{opacity:1;animation:ringin .9s ease .5s backwards}
+@keyframes ringin{from{opacity:0}}
 @keyframes ringt{to{transform:rotate(360deg)}}
 /* σελίδες με στενό κείμενο: πιο δεξιά, για να μην περνούν πίσω από τα γράμματα */
 :is(#v-gdpr,#v-arthro,[id^="v-pm-"],.xpage) .rings{--x:max(100% - 250px,50% + 720px)}
 :is(#v-gdpr,#v-arthro,[id^="v-pm-"],.xpage) .rings.l{--x:min(250px,50% - 720px)}
-@media (max-width:760px){.rings.rings.rings{--d:440px!important;--x:calc(100% - 80px)!important;--y:min(50%,300px)!important;opacity:.85}.rings.rings.rings.l{--x:80px!important}}
+@media (max-width:760px){.rings.rings.rings{--d:440px!important;--x:calc(100% - 80px)!important;--y:min(50%,300px)!important}.rings>svg{opacity:.85}.rings.rings.rings.l{--x:80px!important}}
 @media print{.rings{display:none}}
-@media (prefers-reduced-motion:reduce){.rings>svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.rings>svg{animation:none}.view>section>.rings.rings{opacity:1!important;animation:none!important}}
 </style>
 <style>/* ===== Επικοινωνία: οι δύο χάρτες είναι εικόνες του site (assets/xartis-*.webp)· τίποτα δεν φορτώνει από την Google, μόνο με πάτημα ανοίγει νέα καρτέλα ===== */
 #v-epikoinonia .mapimg{display:block;text-decoration:none;min-height:0}
