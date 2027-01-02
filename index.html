@@ -1832,10 +1832,10 @@ nav a{border-radius:10px}
 .rings{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--d:640px;--x:calc(100% - 250px);--y:min(50%,340px);--k1:#c4673a;--k2:#6b7b4a}
 .rings.l{--x:250px}
 .view>section:has(>.rings){isolation:isolate}
-.rings>svg{position:absolute;width:var(--d);height:var(--d);left:calc(var(--x) - var(--d)/2);top:calc(var(--y) - var(--d)/2);fill:none;animation:ringt 120s linear infinite}
-.rings .r1{stroke:var(--k1);stroke-width:2;stroke-dasharray:5 15;opacity:.3}
-.rings .r2{stroke:var(--k2);stroke-width:2;stroke-dasharray:3 17;opacity:.22}
-.rings .r3,.rings .r4{stroke:var(--k1);stroke-width:1.5;opacity:.22}
+.rings>svg{position:absolute;width:var(--d);height:var(--d);left:calc(var(--x) - var(--d)/2);top:calc(var(--y) - var(--d)/2);fill:none;animation:ringt 80s linear infinite}
+.rings .r1{stroke:var(--k1);stroke-width:3;stroke-dasharray:7 13;opacity:.75}
+.rings .r2{stroke:var(--k2);stroke-width:3;stroke-dasharray:3 17;opacity:.65}
+.rings .r3,.rings .r4{stroke:var(--k1);stroke-width:2.2;opacity:.65}
 .rings .r4{stroke:var(--k2)}
 @keyframes ringt{to{transform:rotate(360deg)}}
 /* σελίδες με στενό κείμενο: πιο δεξιά, για να μην περνούν πίσω από τα γράμματα */
@@ -3111,13 +3111,13 @@ function run(){[].forEach.call(document.querySelectorAll('#v-egrafes .steps .sbo
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 </script>
 <script>
-/* Κύκλοι: μπαίνουν σε κάθε ενότητα της σελίδας που βλέπει ο επισκέπτης (όχι στο μεγάλο καρουζέλ).
+/* Κύκλοι: μπαίνουν μόνο στις ενότητες του ONLY, όπου πέφτουν πίσω από φωτογραφίες.
    Την πλευρά τη δίνει το χρώμα της ενότητας, όποια σειρά ή χρώμα κι αν μπει από τη Διαχείριση: λευκό αριστερά, κάθε άλλο δεξιά */
 (function(){
-var m=document.querySelector('main'),w=0;if(!m)return;
+var ONLY=['a-minima','a-thavor','a-nea','nea-0','fotografies-0'],m=document.querySelector('main'),w=0;if(!m)return;
 var t=document.createElement('div');t.className='rings';t.setAttribute('aria-hidden','true');t.innerHTML='<svg viewBox="0 0 600 600"><circle class="r1" cx="300" cy="300" r="250"/><circle class="r2" cx="300" cy="300" r="292"/><circle class="r3" cx="110" cy="130" r="32"/><circle class="r4" cx="500" cy="480" r="18"/></svg>';
 function put(){w=0;var v=m.querySelector('.view.on');if(!v)return;
- [].forEach.call(v.children,function(s){if(s.tagName!=='SECTION'||s.classList.contains('reel'))return;
+ [].forEach.call(v.children,function(s){if(s.tagName!=='SECTION'||ONLY.indexOf(s.getAttribute('data-sid'))<0)return;
   var r=s.firstElementChild;if(!r||!r.classList.contains('rings')){r=t.cloneNode(true);s.insertBefore(r,s.firstChild)}
   var c=(getComputedStyle(s).backgroundColor.match(/[0-9.]+/g)||[]).map(Number);r.classList.toggle('l',c[3]===0||Math.min(c[0],c[1],c[2])>=252)})}
 function ask(){if(!w)w=setTimeout(put,30)}
