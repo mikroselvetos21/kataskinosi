@@ -3130,17 +3130,14 @@ function put(){w=0;var v=m.querySelector('.view.on');if(!v)return;
   var c=(getComputedStyle(s).backgroundColor.match(/[0-9.]+/g)||[]).map(Number);r.classList.toggle('l',c[3]===0||Math.min(c[0],c[1],c[2])>=252)})}
 function ask(){if(!w)w=setTimeout(put,30)}
 document.addEventListener('viewshow',ask);if(window.MutationObserver)new MutationObserver(ask).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-layhide','data-cbg']});put();
-/* Άλλη καρτέλα: παγώνουν στη θέση τους. Στην επιστροφή συνεχίζουν από εκεί και παίρνουν ταχύτητα μέσα σε RAMP χιλιοστά, χωρίς άλμα */
-var held=[],gen=0,RAMP=1600;
+/* Άλλη καρτέλα: παγώνουν στη θέση τους. Στην επιστροφή συνεχίζουν από εκεί αμέσως, με κανονική ταχύτητα: ούτε άλμα ούτε αργό ξεκίνημα */
+var held=[],gen=0;
 document.addEventListener('visibilitychange',function(){var n=++gen;
  if(document.hidden){
   held.forEach(function(h){h[1]=h[0].currentTime});
   if(!held.length)[].forEach.call(m.querySelectorAll('.view.on .rings>svg'),function(g){(g.getAnimations?g.getAnimations():[]).forEach(function(a){if(a.playState==='running'&&a.currentTime!==null)held.push([a,a.currentTime])})});
   held.forEach(function(h){h[0].pause();h[0].currentTime=h[1]});return}
- var L=held,t0=0;
- requestAnimationFrame(function step(t){if(n!==gen)return;if(!t0)t0=t;var d=t-t0;
-  if(d>=RAMP){L.forEach(function(h){h[0].currentTime=h[1]+RAMP/2+d-RAMP;h[0].play()});held=[];return}
-  L.forEach(function(h){h[0].currentTime=h[1]+d*d/(2*RAMP)});requestAnimationFrame(step)})});
+ requestAnimationFrame(function(){if(n!==gen)return;held.forEach(function(h){h[0].currentTime=h[1];h[0].play()});held=[]})});
 })();
 </script>
 </body>
